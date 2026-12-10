@@ -4,30 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOYSTRIBE — Find Your Space. Build Your Tribe.</title>
+  <meta name="description" content="BOYSTRIBE Pune — 18+ student community for verified PG & Hostel listings, study communities, mutual-follow private chat, and live student jobs & news." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- GOOGLE ADSENSE SCRIPT (Replace ca-pub-0000000000000000 with your AdSense ID after approval) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #080a0f;
-      --surface: #111520;
-      --surface-2: #181e2d;
-      --surface-3: #20283b;
+      --bg: #07090e;
+      --surface: #111622;
+      --surface-2: #182032;
+      --surface-3: #212c44;
       --border: rgba(255,255,255,0.09);
-      --text: #f7f4ee;
+      --text: #f8f5ef;
       --muted: #98a2b3;
       --accent: #f97316;
-      --accent-soft: rgba(249,115,22,0.14);
+      --accent-soft: rgba(249,115,22,0.15);
       --teal: #14b8a6;
-      --teal-soft: rgba(20,184,166,0.14);
-      --shadow: 0 18px 42px rgba(0,0,0,0.45);
+      --teal-soft: rgba(20,184,166,0.15);
+      --purple: #8b5cf6;
+      --shadow: 0 18px 44px rgba(0,0,0,0.48);
     }
     body.light {
       --bg: #f4f3ef;
       --surface: #ffffff;
       --surface-2: #eeece6;
-      --surface-3: #e4e1d8;
+      --surface-3: #e3e0d7;
       --border: rgba(15,23,42,0.09);
       --text: #111318;
       --muted: #5b6475;
@@ -37,42 +41,47 @@
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at top right, rgba(249,115,22,0.09), transparent 42%), var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(249,115,22,0.13), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(20,184,166,0.11), transparent 38%),
+        var(--bg);
       color: var(--text);
-      padding-bottom: 86px;
+      padding-bottom: 88px;
     }
     h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
 
+    /* HEADER */
     header {
       position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(16px); background: rgba(17,21,32,0.92);
-      border-bottom: 1px solid var(--border); padding: 11px 14px;
+      backdrop-filter: blur(16px); background: rgba(17,22,34,0.92);
+      border-bottom: 1px solid var(--border); padding: 10px 14px;
     }
-    body.light header { background: rgba(255,255,255,0.93); }
-    .nav-wrap { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
-    .menu-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer;
-      display: grid; place-items: center;
+    body.light header { background: rgba(255,255,255,0.94); }
+    .nav-wrap { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-group { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 35px; height: 35px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+    .brand {
+      display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px;
+      cursor: pointer; user-select: none;
+    }
     .logo-mark {
       width: 32px; height: 32px; border-radius: 9px;
       background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px;
+      box-shadow: 0 6px 16px rgba(249,115,22,0.35);
     }
     .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 70; background: rgba(4,6,10,0.72);
-      backdrop-filter: blur(4px);
-    }
+    /* DRAWER */
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(4,6,10,0.74); backdrop-filter: blur(4px); }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 75;
       background: var(--surface); border-right: 1px solid var(--border);
-      padding: 18px 14px; display: flex; flex-direction: column; gap: 6px;
-      box-shadow: var(--shadow); overflow-y: auto;
+      padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
     }
     .drawer-item {
       display: flex; align-items: center; justify-content: space-between;
@@ -80,8 +89,9 @@
       border: 1px solid transparent; background: transparent; color: var(--text);
       font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
-    .drawer-item:hover, .drawer-item.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(249,115,22,0.25); }
+    .drawer-item:hover, .drawer-item.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(249,115,22,0.28); }
 
+    /* UI COMPONENTS */
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
@@ -94,7 +104,7 @@
       border-radius: 12px; padding: 10px 12px; outline: none;
     }
     select.compact { width: auto; padding: 6px 9px; font-size: 12px; font-weight: 600; }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .btn {
       font: inherit; font-size: 13px; font-weight: 700; border-radius: 12px;
       padding: 10px 14px; border: 1px solid var(--border); background: var(--surface-2);
@@ -103,15 +113,21 @@
     .btn:hover { background: var(--surface-3); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; }
+    .btn-whatsapp { background: #22c55e; color: #052e16; border: none; font-weight: 800; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
     .link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
 
-    main { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    main { max-width: 1020px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
-    .hero { background: linear-gradient(145deg, rgba(249,115,22,0.15), rgba(20,184,166,0.07)), var(--surface); border-color: rgba(249,115,22,0.28); }
+    .creative-hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(249,115,22,0.22) 0%, rgba(139,92,246,0.14) 52%, rgba(20,184,166,0.16) 100%), var(--surface);
+      border: 1px solid rgba(249,115,22,0.34);
+    }
     .grid-2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
     .grid-3 { display: grid; gap: 10px; grid-template-columns: 1fr; }
-    @media(min-width: 680px) {
+    @media(min-width: 700px) {
       .grid-2 { grid-template-columns: 1fr 1fr; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
@@ -120,13 +136,43 @@
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .hidden { display: none !important; }
 
+    /* AD BANNER SLOT */
+    .ad-slot {
+      border: 1px dashed rgba(249,115,22,0.38);
+      background: linear-gradient(90deg, rgba(249,115,22,0.07), rgba(20,184,166,0.07));
+      border-radius: 14px; padding: 12px; text-align: center;
+    }
+
+    /* ROOM CARD */
+    .room-card { cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease; }
+    .room-card:hover { transform: translateY(-2px); border-color: rgba(249,115,22,0.45); }
+    .room-title-big { font-size: 18px; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
+    .room-addr-small { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+
+    /* AVATAR GRID */
+    .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+    .avatar-opt {
+      background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px;
+      padding: 8px 4px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .avatar-opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .avatar-circle {
+      width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 4px;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff;
+    }
+
+    /* PROGRESS BAR */
+    .progress-wrap { width: 100%; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #f97316, #14b8a6); transition: width 0.3s ease; }
+
+    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      backdrop-filter: blur(18px); background: rgba(17,21,32,0.95);
+      backdrop-filter: blur(18px); background: rgba(17,22,34,0.95);
       border-top: 1px solid var(--border); padding: 8px 6px;
     }
     body.light .bottom-nav { background: rgba(255,255,255,0.96); }
-    .bottom-inner { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .bottom-inner { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
       font: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 4px;
@@ -134,48 +180,50 @@
     }
     .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
 
+    /* MODALS */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 80; background: rgba(4,6,10,0.86);
-      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 80; background: rgba(4,6,10,0.88);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
     }
     .tabs-inline { display: flex; gap: 6px; margin-bottom: 12px; }
     .tabs-inline button { flex: 1; }
     .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; }
-    .sos-box { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); border-radius: 12px; padding: 12px; font-size: 13px; }
   </style>
 </head>
 <body>
 
-  <!-- SIDE HAMBURGER MENU DRAWER -->
+  <!-- SIDE HAMBURGER MENU -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="drawer hidden">
     <div class="row" style="margin-bottom:8px;">
-      <div class="brand"><div class="logo-mark">BT</div><div>BOYSTRIBE</div></div>
+      <div class="brand" onclick="goBack()"><div class="logo-mark">BT</div><div>BOYSTRIBE</div></div>
       <button class="btn btn-sm" onclick="toggleDrawer(false)">✕</button>
     </div>
-    <p class="muted" style="margin:0 0 8px;font-size:12px;">Pune &amp; Maharashtra 18+ Youth Network</p>
-    <button class="drawer-item active" data-tab="home" onclick="goTab('home')">Home Dashboard <span>→</span></button>
-    <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')">Rooms &amp; PG Finder <span>→</span></button>
-    <button class="drawer-item" data-tab="chat" onclick="goTab('chat')">Live Open Chat <span>→</span></button>
-    <button class="drawer-item" data-tab="help" onclick="goTab('help')">Local Help Drop <span>→</span></button>
-    <button class="drawer-item" data-tab="news" onclick="goTab('news')">Hot News &amp; Jobs <span>→</span></button>
-    <button class="drawer-item" data-tab="profile" onclick="goTab('profile')">Member ID &amp; Verification <span>→</span></button>
+    <p class="muted" style="margin:0 0 8px;font-size:12px;">Pune &amp; Maharashtra 18+ Student Network</p>
+    <button class="drawer-item active" data-tab="home" onclick="goTab('home')">Home Creative Hub <span>→</span></button>
+    <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')">Rooms &amp; PG Directory <span>→</span></button>
+    <button class="drawer-item" data-tab="chat" onclick="goTab('chat')">Communities &amp; Private Chat <span>→</span></button>
+    <button class="drawer-item" data-tab="news" onclick="goTab('news')">Auto News &amp; Jobs Feed <span>→</span></button>
+    <button class="drawer-item" data-tab="profile" onclick="goTab('profile')">My Profile &amp; Avatars <span>→</span></button>
     <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:8px 0;">
     <div class="stat-box" style="font-size:12px;">
-      <strong>Emergency Help (India):</strong><br/>
-      Call <strong>112</strong> (Police / Medical / Ambulance)
+      <strong>Emergency Help (India):</strong><br/>Call <strong>112</strong> immediately.
     </div>
   </aside>
 
-  <!-- COMPLETE LOGIN / SIGNUP / FORGOT PIN MODAL -->
+  <!-- ACCOUNT LOGIN / SIGNUP / FORGOT PIN MODAL -->
   <div id="authModal" class="modal-bg">
-    <div class="card" style="max-width:440px;width:100%;max-height:92vh;overflow-y:auto;">
+    <div class="modal-card">
       <div class="row" style="margin-bottom:6px;">
-        <span class="pill">18+ INDIA ONLY • SECURE PASS</span>
+        <span class="pill">18+ INDIA ONLY • INSTANT PASS</span>
         <button class="btn btn-sm" onclick="guestMode()">✕ Guest</button>
       </div>
-      <h2 id="modalHeading" style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
-      <p id="modalSub" class="muted" style="margin-top:0;">Instant <strong>BT-IND</strong> Member ID with PIN &amp; Security Recovery.</p>
+      <h2 style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
+      <p class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step (no extra details asked during signup).</p>
 
       <div class="tabs-inline">
         <button id="tabSignupBtn" class="btn btn-primary" onclick="setMode('signup')">New ID</button>
@@ -186,13 +234,13 @@
       <div style="display:grid;gap:10px;">
         <div id="signupBox" style="display:grid;gap:10px;">
           <input id="regName" placeholder="Full Name (e.g. Kamlesh Wagh)" />
-          <input id="regCity" value="Pune" placeholder="City (e.g. Pune / Katraj)" />
+          <input id="regCity" value="Pune" placeholder="City (e.g. Pune)" />
           <select id="regQuestion">
-            <option value="Your favourite bike or car?">Security Q: Your favourite bike or car?</option>
-            <option value="Your college or school name?">Security Q: Your college or school name?</option>
-            <option value="Your childhood nickname?">Security Q: Your childhood nickname?</option>
+            <option value="Your favourite bike or car?">Recovery Q: Your favourite bike or car?</option>
+            <option value="Your college or school name?">Recovery Q: Your college or school name?</option>
+            <option value="Your childhood nickname?">Recovery Q: Your childhood nickname?</option>
           </select>
-          <input id="regAnswer" placeholder="Security Answer (for PIN recovery)" />
+          <input id="regAnswer" placeholder="Recovery Answer (for Forgot PIN)" />
         </div>
 
         <div id="loginBox" class="hidden" style="display:grid;gap:10px;">
@@ -200,8 +248,8 @@
         </div>
 
         <div id="forgotBox" class="hidden" style="display:grid;gap:10px;">
-          <input id="forgotId" placeholder="Your Member ID (BT-IND-000001) OR Full Name" />
-          <input id="forgotAnswer" placeholder="Your Security Answer (e.g. pulsar / pune)" />
+          <input id="forgotId" placeholder="Member ID (BT-IND-000001) OR Full Name" />
+          <input id="forgotAnswer" placeholder="Your Recovery Answer" />
         </div>
 
         <input id="pinInput" type="password" maxlength="6" inputmode="numeric" placeholder="Create 4-Digit Secret PIN (e.g. 1234)" />
@@ -221,490 +269,101 @@
     </div>
   </div>
 
-  <!-- CREATED / RESET ID POPUP -->
-  <div id="idSuccessModal" class="modal-bg hidden">
-    <div class="card" style="max-width:400px;width:100%;text-align:center;">
-      <span class="pill ok" id="successTag">ACCOUNT SAVED IN DATABASE</span>
-      <h2 id="createdCodeText" style="margin:12px 0 4px;font-size:26px;">BT-IND-000001</h2>
-      <p class="muted" id="createdPinText">Save your Member ID and PIN safely.</p>
-      <div style="display:flex;gap:8px;margin-top:14px;">
-        <button class="btn" style="flex:1;" onclick="copyMyId()">Copy ID</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="closeSuccessModal()">Enter App</button>
+  <!-- POST-LOGIN OPTIONAL PROFILE COMPLETION POPUP (1% TO 100%) -->
+  <div id="completeProfileModal" class="modal-bg hidden">
+    <div class="modal-card">
+      <div class="row">
+        <span class="pill ok">WELCOME TO BOYSTRIBE</span>
+        <button class="btn btn-sm" onclick="closeCompletePopup()">Skip for Now</button>
+      </div>
+      <h2 id="welcomePopupTitle" style="margin:10px 0 4px;">Your ID: BT-IND-000001</h2>
+      <p class="muted" style="margin-top:0;">Complete your profile (optional) to reach 100% and unlock better roommate &amp; study matches.</p>
+
+      <div class="row" style="font-size:12px;font-weight:700;">
+        <span>Profile Completion</span>
+        <span id="popupPctText" style="color:var(--teal);">25%</span>
+      </div>
+      <div class="progress-wrap"><div id="popupPctBar" class="progress-fill" style="width:25%;"></div></div>
+
+      <div style="display:grid;gap:9px;margin-top:10px;">
+        <input id="popCollege" placeholder="College / Institute (e.g. Bharati Vidyapeeth, Pune)" oninput="calcPopupProgress()" />
+        <input id="popCourse" placeholder="Course / Stream (e.g. B.Tech / B.Com / MPSC)" oninput="calcPopupProgress()" />
+        <input id="popHometown" placeholder="Hometown (e.g. Nashik / Satara / Pune)" oninput="calcPopupProgress()" />
+        <input id="popSkills" placeholder="Interests / Skills (e.g. Coding, Video Editing, Cricket)" oninput="calcPopupProgress()" />
+        <input id="popBio" placeholder="Short Bio (e.g. Looking for 1 BHK flatmate near Katraj)" oninput="calcPopupProgress()" />
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn" style="flex:1;" onclick="closeCompletePopup()">Fill Later</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="saveOptionalDetails()">Save Details</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- TOP HEADER -->
+  <!-- ROOM FULL DETAIL WINDOW + REWARDED AD UNLOCK MODAL -->
+  <div id="roomDetailModal" class="modal-bg hidden">
+    <div class="modal-card" style="max-width:540px;">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="pill" id="detTypeBadge">PG / Hostel</span>
+        <button class="btn btn-sm" onclick="closeRoomDetail()">← Back to Rooms</button>
+      </div>
+
+      <h2 id="detTitle" style="margin:6px 0 4px;font-size:22px;">Room Name</h2>
+      <p id="detAddress" class="muted" style="margin:0 0 12px;">Full Address</p>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="stat-box">
+          <span class="muted">Monthly Rent</span>
+          <h3 id="detRent" style="margin:4px 0 0;color:var(--accent);">₹5,000 / month</h3>
+        </div>
+        <div class="stat-box">
+          <span class="muted">Security Deposit</span>
+          <h3 id="detDeposit" style="margin:4px 0 0;color:var(--teal);">₹5,000</h3>
+        </div>
+        <div class="stat-box">
+          <span class="muted">Available Beds</span>
+          <h3 id="detBeds" style="margin:4px 0 0;">2 Beds</h3>
+        </div>
+        <div class="stat-box">
+          <span class="muted">Area &amp; City</span>
+          <h3 id="detArea" style="margin:4px 0 0;">Katraj, Pune</h3>
+        </div>
+      </div>
+
+      <div class="stat-box" style="margin-bottom:14px;">
+        <strong>Google Maps Location:</strong>
+        <p class="muted" style="margin:4px 0 8px;">Check exact distance from your college or bus stop.</p>
+        <a id="detMapsLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-teal" style="display:inline-block;text-decoration:none;">Open in Google Maps ↗</a>
+      </div>
+
+      <!-- SCROLL DOWN: REWARDED AD UNLOCK FOR CONTACT & WHATSAPP -->
+      <div class="card" style="background:var(--surface-2);padding:14px;">
+        <div id="contactLockedBox">
+          <span class="pill">OWNER CONTACT &amp; WHATSAPP</span>
+          <p class="muted" style="margin:6px 0 10px;">Watch a quick 5-second sponsor ad to unlock direct Owner Phone Number and WhatsApp chat.</p>
+          <button id="watchAdUnlockBtn" class="btn btn-primary" style="width:100%;" onclick="startAdToUnlockContact()">Watch Short Ad to Unlock Contact &amp; WhatsApp</button>
+          <div id="adCountdownBox" class="hidden" style="margin-top:10px;text-align:center;">
+            <div class="ad-slot">
+              <span class="pill ok">SPONSORED AD</span>
+              <p style="margin:6px 0;font-weight:700;">BOYSTRIBE Student Partner Ad</p>
+              <!-- Google AdSense Unit -->
+              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0000000000000000" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+              <p id="adTimerText" style="color:var(--accent);font-weight:800;margin:8px 0 0;">Unlocking contact in 5 seconds...</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="contactUnlockedBox" class="hidden">
+          <span class="pill ok">CONTACT UNLOCKED</span>
+          <h3 id="detPhoneText" style="margin:8px 0;">+91 9876543210</h3>
+          <div style="display:flex;gap:8px;">
+            <a id="detCallBtn" href="#" class="btn" style="flex:1;text-align:center;text-decoration:none;">Call Owner</a>
+            <a id="detWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;text-align:center;text-decoration:none;">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER WITH BACK BUTTON & CLICKABLE LOGO -->
   <header>
-    <div class="nav-wrap">
-      <div class="brand-group">
-        <button class="menu-btn" onclick="toggleDrawer(true)" title="Open Menu">☰</button>
-        <div class="brand"><div class="logo-mark">BT</div><div>BOYSTRIBE</div></div>
-      </div>
-      <div class="controls">
-        <span class="pill ok" id="memberBadge">Guest</span>
-        <select class="compact" onchange="changeLang(this.value)">
-          <option value="en">EN</option>
-          <option value="mr">मराठी</option>
-          <option value="hi">हिन्दी</option>
-        </select>
-        <button class="btn btn-sm" onclick="document.body.classList.toggle('light')">Theme</button>
-        <button class="btn btn-sm btn-primary" id="headerAuthBtn" onclick="openAuth('login')">Login / ID</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- HOME VIEW -->
-    <section id="view-home" class="view">
-      <div class="card hero">
-        <div class="row">
-          <span class="pill">FIND YOUR SPACE • BUILD YOUR TRIBE</span>
-          <span class="muted" id="dbStatus">Connecting...</span>
-        </div>
-        <h1 id="heroTitle" style="margin:10px 0 6px;font-size:25px;">Find Your Space. Build Your Tribe.</h1>
-        <p class="muted" id="heroSub" style="margin-bottom:14px;">18+ community for Pune &amp; Maharashtra students — verified rooms, PGs, open chat, help drop, and campus jobs.</p>
-        <div class="row" style="justify-content:flex-start;">
-          <button class="btn btn-primary" onclick="goTab('rooms')">Find Rooms &amp; PGs</button>
-          <button class="btn" onclick="goTab('chat')">Open Chat</button>
-          <button class="btn" onclick="goTab('news')">News &amp; Jobs</button>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top:12px;">
-        <div class="stat-box"><span class="muted">Active Rooms</span><h2 id="statRooms" style="margin:4px 0 0;">0</h2></div>
-        <div class="stat-box"><span class="muted">Live Chat Posts</span><h2 id="statChats" style="margin:4px 0 0;">0</h2></div>
-        <div class="stat-box"><span class="muted">Open Help Drops</span><h2 id="statHelps" style="margin:4px 0 0;">0</h2></div>
-      </div>
-
-      <div class="grid-2" style="margin-top:12px;">
-        <div class="card"><span class="pill">ROOMS &amp; PGs</span><h3 style="margin:10px 0 4px;">Budget &amp; Area Filter</h3><p class="muted">Filter Katraj, Bharati Vidyapeeth &amp; Pune stays by rent.</p><button class="btn btn-sm" onclick="goTab('rooms')">Explore Rooms →</button></div>
-        <div class="card"><span class="pill">OPEN CHAT</span><h3 style="margin:10px 0 4px;">Multi-Room Chat</h3><p class="muted">Switch between Pune General, Rooms, and Jobs channels.</p><button class="btn btn-sm" onclick="goTab('chat')">Join Chat →</button></div>
-        <div class="card"><span class="pill">HELP DROP</span><h3 style="margin:10px 0 4px;">2–25 km Peer Support</h3><p class="muted">Ask nearby students for shifting or admission help.</p><button class="btn btn-sm" onclick="goTab('help')">Request Help →</button></div>
-        <div class="card"><span class="pill">HOT NEWS &amp; JOBS</span><h3 style="margin:10px 0 4px;">Student Opportunities</h3><p class="muted">Part-time jobs, internships, and local Pune alerts.</p><button class="btn btn-sm" onclick="goTab('news')">View Feed →</button></div>
-      </div>
-    </section>
-
-    <!-- ROOMS VIEW -->
-    <section id="view-rooms" class="view hidden">
-      <div class="card">
-        <h3 style="margin:0 0 12px;">Post a Room or PG</h3>
-        <div class="grid-2">
-          <input id="rTitle" placeholder="Title (e.g. 2 BHK Shared near Katraj Dairy)" />
-          <input id="rArea" placeholder="Area (e.g. Katraj, Pune)" />
-          <input id="rRent" type="number" placeholder="Monthly Rent ₹ (e.g. 4500)" />
-          <input id="rBeds" type="number" placeholder="Available Beds (e.g. 2)" />
-        </div>
-        <button class="btn btn-primary" style="margin-top:12px;" onclick="createRoom()">Publish Room Listing</button>
-      </div>
-
-      <div class="card" style="margin-top:12px;">
-        <div class="grid-2">
-          <input id="filterArea" placeholder="Search by area (e.g. Katraj, Swargate)..." oninput="renderFilteredRooms()" />
-          <select id="filterMaxRent" onchange="renderFilteredRooms()">
-            <option value="999999">Any Monthly Budget</option>
-            <option value="3500">Under ₹3,500 / month</option>
-            <option value="5500">Under ₹5,500 / month</option>
-            <option value="8000">Under ₹8,000 / month</option>
-          </select>
-        </div>
-      </div>
-      <div id="roomsContainer" class="grid-2" style="margin-top:12px;"></div>
-    </section>
-
-    <!-- CHAT VIEW -->
-    <section id="view-chat" class="view hidden">
-      <div class="card">
-        <div class="row" style="margin-bottom:10px;">
-          <h3 style="margin:0;">Open Community Chat</h3>
-          <select id="chatChannel" class="compact" onchange="loadData()">
-            <option value="pune-general">#pune-general</option>
-            <option value="katraj-rooms">#katraj-rooms</option>
-            <option value="jobs-internships">#jobs-internships</option>
-          </select>
-        </div>
-        <div id="chatMessages" style="max-height:320px;overflow-y:auto;display:grid;gap:8px;margin-bottom:12px;"></div>
-        <div style="display:flex;gap:8px;">
-          <input id="chatText" placeholder="Write a message (auto-moderated)..." onkeydown="if(event.key==='Enter') postChat()" />
-          <button class="btn btn-primary" onclick="postChat()">Send</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- HELP DROP VIEW -->
-    <section id="view-help" class="view hidden">
-      <div class="sos-box"><strong>Safety Note:</strong> In any medical or life-threatening emergency in India, call <strong>112</strong> immediately.</div>
-      <div class="card" style="margin-top:12px;">
-        <h3 style="margin-top:0;">Post a Help Drop</h3>
-        <div class="grid-2">
-          <input id="hTitle" placeholder="Describe what help you need" />
-          <input id="hArea" placeholder="Area (e.g. Bharati Vidyapeeth Gate)" />
-          <select id="hCat"><option>Room / Shifting</option><option>College / Admission</option><option>Local Directions</option><option>Job / Skill Referral</option></select>
-          <button class="btn btn-primary" onclick="createHelp()">Post Help Request</button>
-        </div>
-      </div>
-      <div id="helpContainer" class="grid-2" style="margin-top:12px;"></div>
-    </section>
-
-    <!-- HOT NEWS & JOBS VIEW -->
-    <section id="view-news" class="view hidden">
-      <div class="card">
-        <h3 style="margin:0 0 12px;">Post Campus News or Part-Time Job</h3>
-        <div class="grid-2">
-          <input id="nTitle" placeholder="Headline (e.g. Part-time Video Editor / Internship in Pune)" />
-          <select id="nTag"><option>Part-Time Job</option><option>Campus News</option><option>Room Alert</option><option>Event / Meetup</option></select>
-        </div>
-        <input id="nSummary" style="margin-top:10px;" placeholder="Short details, stipend/rent, or contact info..." />
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="createNews()">Publish Update</button>
-      </div>
-      <div id="newsContainer" class="grid-2" style="margin-top:12px;"></div>
-    </section>
-
-    <!-- PROFILE & VERIFICATION VIEW -->
-    <section id="view-profile" class="view hidden">
-      <div class="card">
-        <span class="pill" id="profBadge">MEMBER PASS</span>
-        <h2 id="profName" style="margin:10px 0 4px;">Guest User</h2>
-        <p class="muted" id="profMeta">Create an account or log in to unlock posting and verification.</p>
-        <div class="row" style="margin-top:14px;justify-content:flex-start;">
-          <button class="btn btn-primary" id="profLoginBtn" onclick="openAuth('signup')">Create ID / Login</button>
-          <button class="btn hidden" id="profCopyBtn" onclick="copyMyId()">Copy Member ID</button>
-          <button class="btn hidden" id="profResetBtn" onclick="openAuth('forgot')">Change PIN</button>
-          <button class="btn hidden" id="profLogoutBtn" onclick="logoutMember()">Logout</button>
-        </div>
-      </div>
-
-      <div id="verifyCard" class="card hidden" style="margin-top:12px;">
-        <span class="pill ok">STUDENT TRUST BADGE</span>
-        <h3 style="margin:8px 0 4px;">Apply for Verified Student Tag</h3>
-        <p class="muted">Add your Pune/Maharashtra college name so roommates and peers know you are a genuine student.</p>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <input id="collegeInput" placeholder="College Name (e.g. Bharati Vidyapeeth, Katraj)" />
-          <button class="btn btn-primary" onclick="saveCollege()">Save</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <div class="bottom-inner">
-      <button class="nav-btn active" data-tab="home" onclick="goTab('home')">Home</button>
-      <button class="nav-btn" data-tab="rooms" onclick="goTab('rooms')">Rooms</button>
-      <button class="nav-btn" data-tab="chat" onclick="goTab('chat')">Chat</button>
-      <button class="nav-btn" data-tab="news" onclick="goTab('news')">News/Jobs</button>
-      <button class="nav-btn" data-tab="profile" onclick="goTab('profile')">Account</button>
-    </div>
-  </nav>
-
-  <script>
-    const SUPABASE_URL = 'https://hdpfvgqlxkkabdhfcsnq.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_b63OtA1KzAtUo22z0jgJRw_kwrDOm-B';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let mode = 'signup';
-    let member = JSON.parse(localStorage.getItem('bt_member') || 'null');
-    let allRooms = [];
-
-    const i18n = {
-      en: { heroTitle: 'Find Your Space. Build Your Tribe.', heroSub: '18+ community for Pune & Maharashtra students — verified rooms, PGs, open chat, help drop, and campus jobs.' },
-      mr: { heroTitle: 'तुमची जागा शोधा. तुमचा समुदाय घडवा.', heroSub: 'पुणे आणि महाराष्ट्रातील १८+ विद्यार्थी व तरुणांसाठी रूम, PG, ओपन चॅट आणि पार्ट-टाईम जॉब्स.' },
-      hi: { heroTitle: 'अपनी जगह खोजें। अपना ट्राइब बनाएं।', heroSub: 'पुणे और महाराष्ट्र के 18+ छात्रों के लिए रूम, PG, ओपन चैट और पार्ट-टाइम जॉब्स।' }
-    };
-
-    function changeLang(l) {
-      document.getElementById('heroTitle').textContent = i18n[l].heroTitle;
-      document.getElementById('heroSub').textContent = i18n[l].heroSub;
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById('sideDrawer').classList.toggle('hidden', !open);
-      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
-    }
-
-    function openAuth(targetMode = 'signup') {
-      setMode(targetMode);
-      document.getElementById('authModal').classList.remove('hidden');
-    }
-
-    function guestMode() {
-      document.getElementById('authModal').classList.add('hidden');
-    }
-
-    function setMode(m) {
-      mode = m;
-      document.getElementById('signupBox').classList.toggle('hidden', m !== 'signup');
-      document.getElementById('loginBox').classList.toggle('hidden', m !== 'login');
-      document.getElementById('forgotBox').classList.toggle('hidden', m !== 'forgot');
-      document.getElementById('loginForgotLinkRow').classList.toggle('hidden', m !== 'login');
-
-      document.getElementById('tabSignupBtn').className = m === 'signup' ? 'btn btn-primary' : 'btn';
-      document.getElementById('tabLoginBtn').className = m === 'login' ? 'btn btn-primary' : 'btn';
-      document.getElementById('tabForgotBtn').className = m === 'forgot' ? 'btn btn-primary' : 'btn';
-
-      const pinEl = document.getElementById('pinInput');
-      const btn = document.getElementById('submitAuthBtn');
-      if (m === 'signup') {
-        pinEl.placeholder = 'Create 4-Digit Secret PIN (e.g. 1234)';
-        btn.textContent = 'Create Account & Get ID';
-      } else if (m === 'login') {
-        pinEl.placeholder = 'Enter Your 4-Digit Secret PIN';
-        btn.textContent = 'Login Now';
-      } else {
-        pinEl.placeholder = 'Set New 4-Digit PIN';
-        btn.textContent = 'Reset PIN & Login';
-      }
-      document.getElementById('statusMsg').textContent = '';
-    }
-
-    async function submitAuth() {
-      const msg = document.getElementById('statusMsg');
-      const btn = document.getElementById('submitAuthBtn');
-      msg.textContent = '';
-
-      if (!document.getElementById('ageCheck').checked) {
-        msg.textContent = 'Please tick the 18+ confirmation checkbox first.';
-        return;
-      }
-      const pin = document.getElementById('pinInput').value.trim();
-      if (pin.length < 4) {
-        msg.textContent = 'Enter at least a 4-digit PIN.';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Connecting...';
-
-      try {
-        if (mode === 'signup') {
-          const display_name = document.getElementById('regName').value.trim();
-          const city = document.getElementById('regCity').value.trim() || 'Pune';
-          const security_question = document.getElementById('regQuestion').value;
-          const security_answer = document.getElementById('regAnswer').value.trim();
-          if (!display_name || !security_answer) {
-            msg.textContent = 'Enter your name and security answer (for PIN recovery).';
-            return;
-          }
-
-          const { data, error } = await sb.from('tribe_members').insert([{
-            display_name, city, pin_code: pin, security_question, security_answer
-          }]).select().single();
-
-          if (error) { msg.textContent = 'Database Error: ' + error.message; return; }
-          member = data;
-          localStorage.setItem('bt_member', JSON.stringify(member));
-          document.getElementById('authModal').classList.add('hidden');
-          document.getElementById('successTag').textContent = 'ACCOUNT SAVED IN DATABASE';
-          document.getElementById('createdCodeText').textContent = member.member_code;
-          document.getElementById('createdPinText').textContent = `Name: ${member.display_name} • PIN: ${pin}`;
-          document.getElementById('idSuccessModal').classList.remove('hidden');
-
-        } else if (mode === 'login') {
-          const identifier = document.getElementById('loginId').value.trim();
-          if (!identifier) { msg.textContent = 'Enter your Member ID or Name.'; return; }
-
-          const { data, error } = await sb.from('tribe_members')
-            .select('member_code, display_name, city, is_verified_student, college_name')
-            .or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`)
-            .eq('pin_code', pin)
-            .limit(1);
-
-          if (error) { msg.textContent = 'Login Error: ' + error.message; return; }
-          if (!data || data.length === 0) { msg.textContent = 'Invalid ID/Name or PIN. Click "Forgot PIN?" below to reset.'; return; }
-
-          member = data[0];
-          localStorage.setItem('bt_member', JSON.stringify(member));
-          document.getElementById('authModal').classList.add('hidden');
-
-        } else if (mode === 'forgot') {
-          const identifier = document.getElementById('forgotId').value.trim();
-          const answer = document.getElementById('forgotAnswer').value.trim().toLowerCase();
-          if (!identifier || !answer) { msg.textContent = 'Enter your Member ID/Name and Security Answer.'; return; }
-
-          const { data: found } = await sb.from('tribe_members')
-            .select('id, member_code, display_name, city, security_answer')
-            .or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`)
-            .limit(1);
-
-          if (!found || found.length === 0 || (found[0].security_answer || '').trim().toLowerCase() !== answer) {
-            msg.textContent = 'Security answer did not match that Member ID/Name.';
-            return;
-          }
-
-          const { error: upErr } = await sb.from('tribe_members').update({ pin_code: pin }).eq('id', found[0].id);
-          if (upErr) { msg.textContent = 'Reset Error: ' + upErr.message; return; }
-
-          member = { member_code: found[0].member_code, display_name: found[0].display_name, city: found[0].city || 'Pune' };
-          localStorage.setItem('bt_member', JSON.stringify(member));
-          document.getElementById('authModal').classList.add('hidden');
-          document.getElementById('successTag').textContent = 'PIN RESET SUCCESSFUL';
-          document.getElementById('createdCodeText').textContent = member.member_code;
-          document.getElementById('createdPinText').textContent = `New PIN saved for ${member.display_name}`;
-          document.getElementById('idSuccessModal').classList.remove('hidden');
-        }
-        updateUI();
-      } finally {
-        btn.disabled = false;
-        setMode(mode);
-      }
-    }
-
-    function closeSuccessModal() { document.getElementById('idSuccessModal').classList.add('hidden'); }
-    function copyMyId() {
-      if (!member) return;
-      navigator.clipboard?.writeText(member.member_code);
-      alert('Copied Member ID: ' + member.member_code);
-    }
-
-    function updateUI() {
-      if (member) {
-        document.getElementById('memberBadge').textContent = member.member_code;
-        document.getElementById('headerAuthBtn').textContent = member.display_name;
-        document.getElementById('profName').textContent = `${member.display_name} (${member.member_code})`;
-        document.getElementById('profMeta').textContent = `City: ${member.city || 'Pune'} • College: ${member.college_name || 'Not added yet'}`;
-        document.getElementById('profLoginBtn').classList.add('hidden');
-        document.getElementById('profCopyBtn').classList.remove('hidden');
-        document.getElementById('profResetBtn').classList.remove('hidden');
-        document.getElementById('profLogoutBtn').classList.remove('hidden');
-        document.getElementById('verifyCard').classList.remove('hidden');
-        document.getElementById('authModal').classList.add('hidden');
-      } else {
-        document.getElementById('memberBadge').textContent = 'Guest';
-        document.getElementById('headerAuthBtn').textContent = 'Login / ID';
-        document.getElementById('profName').textContent = 'Guest User';
-        document.getElementById('profMeta').textContent = 'Create an account or log in to unlock posting and verification.';
-        document.getElementById('profLoginBtn').classList.remove('hidden');
-        document.getElementById('profCopyBtn').classList.add('hidden');
-        document.getElementById('profResetBtn').classList.add('hidden');
-        document.getElementById('profLogoutBtn').classList.add('hidden');
-        document.getElementById('verifyCard').classList.add('hidden');
-      }
-    }
-
-    function logoutMember() {
-      member = null;
-      localStorage.removeItem('bt_member');
-      updateUI();
-    }
-
-    function goTab(tab) {
-      toggleDrawer(false);
-      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
-      document.getElementById('view-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn, .drawer-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    }
-
-    function cleanText(t) {
-      return t.replace(/\b(bc|mc|bsdk|chutiya|gandu|madarchod|behenchod|fuck|shit|bitch)\b/gi, '***');
-    }
-
-    function renderFilteredRooms() {
-      const areaQ = (document.getElementById('filterArea').value || '').toLowerCase();
-      const maxRent = parseInt(document.getElementById('filterMaxRent').value || '999999', 10);
-      const filtered = allRooms.filter(r =>
-        r.monthly_rent_inr <= maxRent &&
-        (!areaQ || r.area.toLowerCase().includes(areaQ) || r.title.toLowerCase().includes(areaQ))
-      );
-      document.getElementById('roomsContainer').innerHTML = filtered.length
-        ? filtered.map(r => `<div class="card"><span class="pill">${r.area}</span><h3 style="margin:8px 0 4px;">${r.title}</h3><p class="muted">₹${r.monthly_rent_inr}/month • ${r.available_beds} bed(s)</p></div>`).join('')
-        : '<div class="card muted">No matching rooms found. Try clearing filters or posting one above!</div>';
-    }
-
-    async function loadData() {
-      const channel = document.getElementById('chatChannel')?.value || 'pune-general';
-      const [roomsRes, chatRes, helpRes, newsRes] = await Promise.all([
-        sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(30),
-        sb.from('chat_messages').select('*').eq('room_slug', channel).order('created_at', { ascending: true }).limit(40),
-        sb.from('help_requests').select('*').order('created_at', { ascending: false }).limit(20),
-        sb.from('tribe_news').select('*').order('created_at', { ascending: false }).limit(20)
-      ]);
-
-      document.getElementById('dbStatus').textContent = roomsRes.error ? 'DB Sync Issue' : 'Live Database';
-      allRooms = roomsRes.data || [];
-      document.getElementById('statRooms').textContent = allRooms.length;
-      renderFilteredRooms();
-
-      const msgs = chatRes.data || [];
-      document.getElementById('statChats').textContent = msgs.length;
-      document.getElementById('chatMessages').innerHTML = msgs.length
-        ? msgs.map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('')
-        : '<div class="muted">No messages in #' + channel + ' yet. Start the conversation!</div>';
-
-      const helps = helpRes.data || [];
-      document.getElementById('statHelps').textContent = helps.length;
-      document.getElementById('helpContainer').innerHTML = helps.length
-        ? helps.map(h => `<div class="card"><span class="pill">${h.category} • ${h.area}</span><h3 style="margin:8px 0 0;">${h.title}</h3></div>`).join('')
-        : '<div class="card muted">No open help requests right now.</div>';
-
-      const news = newsRes.data || [];
-      document.getElementById('newsContainer').innerHTML = news.length
-        ? news.map(n => `<div class="card"><span class="pill ok">${n.tag} • ${n.city}</span><h3 style="margin:8px 0 4px;">${n.title}</h3><p class="muted">${n.summary}</p></div>`).join('')
-        : '<div class="card muted">No news or job posts yet.</div>';
-    }
-
-    async function createRoom() {
-      if (!member) { openAuth('signup'); return; }
-      const title = document.getElementById('rTitle').value.trim();
-      const area = document.getElementById('rArea').value.trim();
-      const monthly_rent_inr = parseInt(document.getElementById('rRent').value, 10);
-      const available_beds = parseInt(document.getElementById('rBeds').value || '1', 10);
-      if (!title || !area || !monthly_rent_inr) { alert('Please fill title, area, and monthly rent.'); return; }
-      const { error } = await sb.from('room_listings').insert([{ title, area, monthly_rent_inr, available_beds }]);
-      if (error) { alert('Error: ' + error.message); return; }
-      document.getElementById('rTitle').value = '';
-      loadData();
-    }
-
-    async function postChat() {
-      if (!member) { openAuth('signup'); return; }
-      const raw = document.getElementById('chatText').value.trim();
-      const room_slug = document.getElementById('chatChannel').value;
-      if (!raw) return;
-      const { error } = await sb.from('chat_messages').insert([{
-        room_slug, sender_code: member.member_code, sender_name: member.display_name, body: cleanText(raw)
-      }]);
-      if (error) { alert('Error: ' + error.message); return; }
-      document.getElementById('chatText').value = '';
-      loadData();
-    }
-
-    async function createHelp() {
-      if (!member) { openAuth('signup'); return; }
-      const title = document.getElementById('hTitle').value.trim();
-      const area = document.getElementById('hArea').value.trim();
-      const category = document.getElementById('hCat').value;
-      if (!title || !area) { alert('Please fill help details and area.'); return; }
-      const { error } = await sb.from('help_requests').insert([{ title, area, category }]);
-      if (error) { alert('Error: ' + error.message); return; }
-      document.getElementById('hTitle').value = '';
-      loadData();
-    }
-
-    async function createNews() {
-      if (!member) { openAuth('signup'); return; }
-      const title = document.getElementById('nTitle').value.trim();
-      const tag = document.getElementById('nTag').value;
-      const summary = document.getElementById('nSummary').value.trim();
-      if (!title || !summary) { alert('Please fill headline and details.'); return; }
-      const { error } = await sb.from('tribe_news').insert([{ title, tag, summary, posted_by: member.member_code }]);
-      if (error) { alert('Error: ' + error.message); return; }
-      document.getElementById('nTitle').value = '';
-      document.getElementById('nSummary').value = '';
-      loadData();
-    }
-
-    async function saveCollege() {
-      if (!member) return;
-      const college_name = document.getElementById('collegeInput').value.trim();
-      if (!college_name) return;
-      await sb.from('tribe_members').update({ college_name }).eq('member_code', member.member_code);
-      member.college_name = college_name;
-      localStorage.setItem('bt_member', JSON.stringify(member));
-      updateUI();
-      alert('College saved on your Member Pass!');
-    }
-
-    updateUI();
-    loadData();
-  </script>
-</body>
-</html>
+    <div class="nav-wra
