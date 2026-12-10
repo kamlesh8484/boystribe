@@ -4,27 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOYSTRIBE — Find Your Space. Build Your Tribe.</title>
-  <meta name="description" content="BOYSTRIBE Pune — 18+ student community for verified PG & Hostel listings, study communities, mutual-follow private chat, and live student jobs & news." />
+  <meta name="description" content="BOYSTRIBE — 18+ student community for PG & Hostel listings, study communities, mutual-follow private chat, and live student news & jobs." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- GOOGLE ADSENSE SCRIPT (Replace ca-pub-0000000000000000 with your AdSense ID after approval) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #07090e;
       --surface: #111622;
       --surface-2: #182032;
-      --surface-3: #212c44;
+      --surface-3: #222d46;
       --border: rgba(255,255,255,0.09);
       --text: #f8f5ef;
       --muted: #98a2b3;
       --accent: #f97316;
-      --accent-soft: rgba(249,115,22,0.15);
+      --accent-soft: rgba(249,115,22,0.16);
       --teal: #14b8a6;
-      --teal-soft: rgba(20,184,166,0.15);
-      --purple: #8b5cf6;
+      --teal-soft: rgba(20,184,166,0.16);
       --shadow: 0 18px 44px rgba(0,0,0,0.48);
     }
     body.light {
@@ -41,29 +38,72 @@
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(249,115,22,0.13), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(20,184,166,0.11), transparent 38%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 92px;
+      overflow-x: hidden;
     }
-    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+    h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+    /* MOTION GRAPHICS: AMBIENT FLOATING GLOW & KEYFRAMES */
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.42;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px; height: 340px; top: -80px; left: -60px;
+      background: radial-gradient(circle, rgba(249,115,22,0.55), transparent 70%);
+    }
+    .orb-2 {
+      width: 380px; height: 380px; top: 18%; right: -100px;
+      background: radial-gradient(circle, rgba(20,184,166,0.45), transparent 70%);
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px; bottom: 80px; left: 22%;
+      background: radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%);
+      animation-delay: -8s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -28px) scale(1.08); }
+      100% { transform: translate(-18px, 20px) scale(0.96); }
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(249,115,22,0); }
+    }
+
+    .view { animation: slideUpFade 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-card { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* HEADER */
     header {
       position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(16px); background: rgba(17,22,34,0.92);
+      backdrop-filter: blur(18px); background: rgba(17,22,34,0.88);
       border-bottom: 1px solid var(--border); padding: 10px 14px;
     }
-    body.light header { background: rgba(255,255,255,0.94); }
+    body.light header { background: rgba(255,255,255,0.92); }
     .nav-wrap { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-group { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       width: 35px; height: 35px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 700;
-      cursor: pointer; display: grid; place-items: center;
+      cursor: pointer; display: grid; place-items: center; transition: transform 0.16s ease, background 0.16s ease;
     }
+    .icon-btn:hover { transform: scale(1.06); background: var(--surface-3); }
+    .icon-btn:active { transform: scale(0.94); }
     .brand {
       display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px;
       cursor: pointer; user-select: none;
@@ -72,7 +112,7 @@
       width: 32px; height: 32px; border-radius: 9px;
       background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px;
-      box-shadow: 0 6px 16px rgba(249,115,22,0.35);
+      animation: pulseGlow 2.8s infinite;
     }
     .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
@@ -82,14 +122,18 @@
       position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 75;
       background: var(--surface); border-right: 1px solid var(--border);
       padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+      animation: slideUpFade 0.22s ease;
     }
     .drawer-item {
       display: flex; align-items: center; justify-content: space-between;
       width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px;
       border: 1px solid transparent; background: transparent; color: var(--text);
-      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.18s ease;
     }
-    .drawer-item:hover, .drawer-item.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(249,115,22,0.28); }
+    .drawer-item:hover, .drawer-item.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(249,115,22,0.28); transform: translateX(3px);
+    }
 
     /* UI COMPONENTS */
     .pill {
@@ -101,28 +145,41 @@
     select, input, textarea {
       width: 100%; font: inherit; font-size: 13.5px; color: var(--text);
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; outline: none;
+      border-radius: 12px; padding: 10px 12px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     select.compact { width: auto; padding: 6px 9px; font-size: 12px; font-weight: 600; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.16);
+    }
     .btn {
       font: inherit; font-size: 13px; font-weight: 700; border-radius: 12px;
       padding: 10px 14px; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); cursor: pointer; transition: 0.15s ease;
+      color: var(--text); cursor: pointer; transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn:hover { background: var(--surface-3); }
+    .btn:hover { background: var(--surface-3); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; }
-    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none;
+      box-shadow: 0 8px 20px rgba(249,115,22,0.28);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none;
+      box-shadow: 0 8px 20px rgba(20,184,166,0.24);
+    }
     .btn-whatsapp { background: #22c55e; color: #052e16; border: none; font-weight: 800; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
     .link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
 
     main { max-width: 1020px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { border-color: rgba(249,115,22,0.26); }
     .creative-hero {
       position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(249,115,22,0.22) 0%, rgba(139,92,246,0.14) 52%, rgba(20,184,166,0.16) 100%), var(--surface);
+      background: linear-gradient(135deg, rgba(249,115,22,0.22) 0%, rgba(139,92,246,0.15) 52%, rgba(20,184,166,0.16) 100%), var(--surface);
       border: 1px solid rgba(249,115,22,0.34);
     }
     .grid-2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
@@ -131,21 +188,15 @@
       .grid-2 { grid-template-columns: 1fr 1fr; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
-    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; transition: transform 0.18s ease; }
+    .stat-box:hover { transform: translateY(-2px); }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .hidden { display: none !important; }
 
-    /* AD BANNER SLOT */
-    .ad-slot {
-      border: 1px dashed rgba(249,115,22,0.38);
-      background: linear-gradient(90deg, rgba(249,115,22,0.07), rgba(20,184,166,0.07));
-      border-radius: 14px; padding: 12px; text-align: center;
-    }
-
     /* ROOM CARD */
-    .room-card { cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease; }
-    .room-card:hover { transform: translateY(-2px); border-color: rgba(249,115,22,0.45); }
+    .room-card { cursor: pointer; }
+    .room-card:hover { transform: translateY(-3px); border-color: rgba(249,115,22,0.48); }
     .room-title-big { font-size: 18px; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
     .room-addr-small { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
 
@@ -153,8 +204,9 @@
     .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
     .avatar-opt {
       background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px;
-      padding: 8px 4px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700;
+      padding: 8px 4px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.18s ease;
     }
+    .avatar-opt:hover { transform: translateY(-2px); }
     .avatar-opt.selected { border-color: var(--accent); background: var(--accent-soft); }
     .avatar-circle {
       width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 4px;
@@ -163,7 +215,7 @@
 
     /* PROGRESS BAR */
     .progress-wrap { width: 100%; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #f97316, #14b8a6); transition: width 0.3s ease; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #f97316, #14b8a6); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* BOTTOM NAV */
     .bottom-nav {
@@ -175,10 +227,10 @@
     .bottom-inner { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
-      font: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 4px;
-      border-radius: 10px; cursor: pointer;
+      font: inherit; font-size: 11.5px; font-weight: 700; padding: 8px 4px;
+      border-radius: 10px; cursor: pointer; transition: 0.18s ease;
     }
-    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
 
     /* MODALS */
     .modal-bg {
@@ -191,10 +243,17 @@
     }
     .tabs-inline { display: flex; gap: 6px; margin-bottom: 12px; }
     .tabs-inline button { flex: 1; }
-    .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; }
+    .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; animation: slideUpFade 0.2s ease; }
   </style>
 </head>
 <body>
+
+  <!-- MOTION GRAPHICS AMBIENT BACKGROUND -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
   <!-- SIDE HAMBURGER MENU -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
@@ -203,15 +262,15 @@
       <div class="brand" onclick="goBack()"><div class="logo-mark">BT</div><div>BOYSTRIBE</div></div>
       <button class="btn btn-sm" onclick="toggleDrawer(false)">✕</button>
     </div>
-    <p class="muted" style="margin:0 0 8px;font-size:12px;">Pune &amp; Maharashtra 18+ Student Network</p>
-    <button class="drawer-item active" data-tab="home" onclick="goTab('home')">Home Creative Hub <span>→</span></button>
-    <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')">Rooms &amp; PG Directory <span>→</span></button>
-    <button class="drawer-item" data-tab="chat" onclick="goTab('chat')">Communities &amp; Private Chat <span>→</span></button>
-    <button class="drawer-item" data-tab="news" onclick="goTab('news')">Auto News &amp; Jobs Feed <span>→</span></button>
-    <button class="drawer-item" data-tab="profile" onclick="goTab('profile')">My Profile &amp; Avatars <span>→</span></button>
+    <p id="t_drawerTag" class="muted" style="margin:0 0 8px;font-size:12px;">18+ Student Network</p>
+    <button class="drawer-item active" data-tab="home" onclick="goTab('home')"><span id="t_mHome">Home Hub</span> <span>→</span></button>
+    <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')"><span id="t_mRooms">Rooms &amp; PG Directory</span> <span>→</span></button>
+    <button class="drawer-item" data-tab="chat" onclick="goTab('chat')"><span id="t_mChat">Communities &amp; Private Chat</span> <span>→</span></button>
+    <button class="drawer-item" data-tab="news" onclick="goTab('news')"><span id="t_mNews">Auto News &amp; Jobs Feed</span> <span>→</span></button>
+    <button class="drawer-item" data-tab="profile" onclick="goTab('profile')"><span id="t_mProfile">My Profile &amp; Avatars</span> <span>→</span></button>
     <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:8px 0;">
     <div class="stat-box" style="font-size:12px;">
-      <strong>Emergency Help (India):</strong><br/>Call <strong>112</strong> immediately.
+      <strong id="t_sosTitle">Emergency Help (India):</strong><br/><span id="t_sosBody">Call <strong>112</strong> immediately.</span>
     </div>
   </aside>
 
@@ -219,11 +278,11 @@
   <div id="authModal" class="modal-bg">
     <div class="modal-card">
       <div class="row" style="margin-bottom:6px;">
-        <span class="pill">18+ INDIA ONLY • INSTANT PASS</span>
-        <button class="btn btn-sm" onclick="guestMode()">✕ Guest</button>
+        <span class="pill" id="t_agePill">18+ INDIA ONLY • INSTANT PASS</span>
+        <button class="btn btn-sm" onclick="guestMode()" id="t_guestBtn">✕ Guest</button>
       </div>
-      <h2 style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
-      <p class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step (no extra details asked during signup).</p>
+      <h2 id="t_authTitle" style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
+      <p id="t_authSub" class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step.</p>
 
       <div class="tabs-inline">
         <button id="tabSignupBtn" class="btn btn-primary" onclick="setMode('signup')">New ID</button>
@@ -233,8 +292,8 @@
 
       <div style="display:grid;gap:10px;">
         <div id="signupBox" style="display:grid;gap:10px;">
-          <input id="regName" placeholder="Full Name (e.g. Kamlesh Wagh)" />
-          <input id="regCity" value="Pune" placeholder="City (e.g. Pune)" />
+          <input id="regName" placeholder="Full Name" />
+          <input id="regCity" value="Pune" placeholder="City" />
           <select id="regQuestion">
             <option value="Your favourite bike or car?">Recovery Q: Your favourite bike or car?</option>
             <option value="Your college or school name?">Recovery Q: Your college or school name?</option>
@@ -255,12 +314,12 @@
         <input id="pinInput" type="password" maxlength="6" inputmode="numeric" placeholder="Create 4-Digit Secret PIN (e.g. 1234)" />
 
         <div id="loginForgotLinkRow" class="row hidden" style="justify-content:flex-end;">
-          <button type="button" class="link-btn" onclick="setMode('forgot')">Forgot PIN? Reset here</button>
+          <button type="button" class="link-btn" onclick="setMode('forgot')" id="t_forgotLink">Forgot PIN? Reset here</button>
         </div>
 
         <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);">
           <input type="checkbox" id="ageCheck" style="width:auto;margin-top:2px;" />
-          <span>I confirm I am 18 years or older (self-declaration only; not legally verified ID).</span>
+          <span id="t_ageLabel">I confirm I am 18 years or older (self-declaration only; not legally verified ID).</span>
         </label>
 
         <button id="submitAuthBtn" class="btn btn-primary" style="width:100%;padding:12px;" onclick="submitAuth()">Create Account &amp; Get ID</button>
@@ -273,38 +332,38 @@
   <div id="completeProfileModal" class="modal-bg hidden">
     <div class="modal-card">
       <div class="row">
-        <span class="pill ok">WELCOME TO BOYSTRIBE</span>
-        <button class="btn btn-sm" onclick="closeCompletePopup()">Skip for Now</button>
+        <span class="pill ok" id="t_popBadge">WELCOME TO BOYSTRIBE</span>
+        <button class="btn btn-sm" onclick="closeCompletePopup()" id="t_skipBtn">Skip for Now</button>
       </div>
       <h2 id="welcomePopupTitle" style="margin:10px 0 4px;">Your ID: BT-IND-000001</h2>
-      <p class="muted" style="margin-top:0;">Complete your profile (optional) to reach 100% and unlock better roommate &amp; study matches.</p>
+      <p id="t_popSub" class="muted" style="margin-top:0;">Complete your profile (optional) to reach 100%.</p>
 
       <div class="row" style="font-size:12px;font-weight:700;">
-        <span>Profile Completion</span>
+        <span id="t_popScoreLbl">Profile Completion</span>
         <span id="popupPctText" style="color:var(--teal);">25%</span>
       </div>
       <div class="progress-wrap"><div id="popupPctBar" class="progress-fill" style="width:25%;"></div></div>
 
       <div style="display:grid;gap:9px;margin-top:10px;">
-        <input id="popCollege" placeholder="College / Institute (e.g. Bharati Vidyapeeth, Pune)" oninput="calcPopupProgress()" />
-        <input id="popCourse" placeholder="Course / Stream (e.g. B.Tech / B.Com / MPSC)" oninput="calcPopupProgress()" />
-        <input id="popHometown" placeholder="Hometown (e.g. Nashik / Satara / Pune)" oninput="calcPopupProgress()" />
-        <input id="popSkills" placeholder="Interests / Skills (e.g. Coding, Video Editing, Cricket)" oninput="calcPopupProgress()" />
-        <input id="popBio" placeholder="Short Bio (e.g. Looking for 1 BHK flatmate near Katraj)" oninput="calcPopupProgress()" />
+        <input id="popCollege" placeholder="College / Institute" oninput="calcPopupProgress()" />
+        <input id="popCourse" placeholder="Course / Stream (e.g. Engineering / MPSC / B.Com)" oninput="calcPopupProgress()" />
+        <input id="popHometown" placeholder="Hometown" oninput="calcPopupProgress()" />
+        <input id="popSkills" placeholder="Interests / Skills" oninput="calcPopupProgress()" />
+        <input id="popBio" placeholder="Short Bio" oninput="calcPopupProgress()" />
         <div style="display:flex;gap:8px;margin-top:4px;">
-          <button class="btn" style="flex:1;" onclick="closeCompletePopup()">Fill Later</button>
-          <button class="btn btn-primary" style="flex:1;" onclick="saveOptionalDetails()">Save Details</button>
+          <button class="btn" style="flex:1;" onclick="closeCompletePopup()" id="t_fillLaterBtn">Fill Later</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="saveOptionalDetails()" id="t_savePopBtn">Save Details</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ROOM FULL DETAIL WINDOW + REWARDED AD UNLOCK MODAL -->
+  <!-- ROOM FULL DETAIL WINDOW + DIRECT CONTACT & WHATSAPP -->
   <div id="roomDetailModal" class="modal-bg hidden">
     <div class="modal-card" style="max-width:540px;">
       <div class="row" style="margin-bottom:8px;">
         <span class="pill" id="detTypeBadge">PG / Hostel</span>
-        <button class="btn btn-sm" onclick="closeRoomDetail()">← Back to Rooms</button>
+        <button class="btn btn-sm" onclick="closeRoomDetail()" id="t_backRoomsBtn">← Back to Rooms</button>
       </div>
 
       <h2 id="detTitle" style="margin:6px 0 4px;font-size:22px;">Room Name</h2>
@@ -312,53 +371,35 @@
 
       <div class="grid-2" style="margin-bottom:12px;">
         <div class="stat-box">
-          <span class="muted">Monthly Rent</span>
+          <span class="muted" id="t_detRentLbl">Monthly Rent</span>
           <h3 id="detRent" style="margin:4px 0 0;color:var(--accent);">₹5,000 / month</h3>
         </div>
         <div class="stat-box">
-          <span class="muted">Security Deposit</span>
+          <span class="muted" id="t_detDepLbl">Security Deposit</span>
           <h3 id="detDeposit" style="margin:4px 0 0;color:var(--teal);">₹5,000</h3>
         </div>
         <div class="stat-box">
-          <span class="muted">Available Beds</span>
+          <span class="muted" id="t_detBedLbl">Available Beds</span>
           <h3 id="detBeds" style="margin:4px 0 0;">2 Beds</h3>
         </div>
         <div class="stat-box">
-          <span class="muted">Area &amp; City</span>
-          <h3 id="detArea" style="margin:4px 0 0;">Katraj, Pune</h3>
+          <span class="muted" id="t_detAreaLbl">Area &amp; City</span>
+          <h3 id="detArea" style="margin:4px 0 0;">Area, City</h3>
         </div>
       </div>
 
       <div class="stat-box" style="margin-bottom:14px;">
-        <strong>Google Maps Location:</strong>
-        <p class="muted" style="margin:4px 0 8px;">Check exact distance from your college or bus stop.</p>
-        <a id="detMapsLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-teal" style="display:inline-block;text-decoration:none;">Open in Google Maps ↗</a>
+        <strong id="t_mapsTitle">Google Maps Location:</strong>
+        <p class="muted" id="t_mapsSub" style="margin:4px 0 8px;">Open exact location in Google Maps.</p>
+        <a id="detMapsLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-teal" style="display:inline-block;text-decoration:none;"><span id="t_openMapsBtn">Open in Google Maps ↗</span></a>
       </div>
 
-      <!-- SCROLL DOWN: REWARDED AD UNLOCK FOR CONTACT & WHATSAPP -->
       <div class="card" style="background:var(--surface-2);padding:14px;">
-        <div id="contactLockedBox">
-          <span class="pill">OWNER CONTACT &amp; WHATSAPP</span>
-          <p class="muted" style="margin:6px 0 10px;">Watch a quick 5-second sponsor ad to unlock direct Owner Phone Number and WhatsApp chat.</p>
-          <button id="watchAdUnlockBtn" class="btn btn-primary" style="width:100%;" onclick="startAdToUnlockContact()">Watch Short Ad to Unlock Contact &amp; WhatsApp</button>
-          <div id="adCountdownBox" class="hidden" style="margin-top:10px;text-align:center;">
-            <div class="ad-slot">
-              <span class="pill ok">SPONSORED AD</span>
-              <p style="margin:6px 0;font-weight:700;">BOYSTRIBE Student Partner Ad</p>
-              <!-- Google AdSense Unit -->
-              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0000000000000000" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
-              <p id="adTimerText" style="color:var(--accent);font-weight:800;margin:8px 0 0;">Unlocking contact in 5 seconds...</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="contactUnlockedBox" class="hidden">
-          <span class="pill ok">CONTACT UNLOCKED</span>
-          <h3 id="detPhoneText" style="margin:8px 0;">+91 9876543210</h3>
-          <div style="display:flex;gap:8px;">
-            <a id="detCallBtn" href="#" class="btn" style="flex:1;text-align:center;text-decoration:none;">Call Owner</a>
-            <a id="detWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;text-align:center;text-decoration:none;">Chat on WhatsApp</a>
-          </div>
+        <span class="pill ok" id="t_contactBadge">OWNER CONTACT &amp; WHATSAPP</span>
+        <h3 id="detPhoneText" style="margin:8px 0;">+91 9011028432</h3>
+        <div style="display:flex;gap:8px;">
+          <a id="detCallBtn" href="#" class="btn" style="flex:1;text-align:center;text-decoration:none;"><span id="t_callBtn">Call Owner</span></a>
+          <a id="detWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;text-align:center;text-decoration:none;"><span id="t_waBtn">Chat on WhatsApp</span></a>
         </div>
       </div>
     </div>
@@ -369,71 +410,66 @@
     <div class="nav-wrap">
       <div class="brand-group">
         <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
-        <button class="icon-btn" onclick="goBack()" title="Go Back One Step">←</button>
-        <div class="brand" onclick="goBack()" title="Click to go back one step">
+        <button class="icon-btn" onclick="goBack()" title="Back">←</button>
+        <div class="brand" onclick="goBack()" title="Back">
           <div class="logo-mark">BT</div>
           <div>BOYSTRIBE</div>
         </div>
       </div>
       <div class="controls">
         <span class="pill ok" id="memberBadge">Guest</span>
-        <select class="compact" onchange="changeLang(this.value)">
+        <select id="langSelect" class="compact" onchange="changeLang(this.value)">
           <option value="en">EN</option>
           <option value="mr">मराठी</option>
           <option value="hi">हिन्दी</option>
         </select>
-        <button class="btn btn-sm" onclick="document.body.classList.toggle('light')">Theme</button>
+        <button class="btn btn-sm" onclick="document.body.classList.toggle('light')" id="t_themeBtn">Theme</button>
         <button class="btn btn-sm btn-primary" id="headerAuthBtn" onclick="openAuth('login')">Login / ID</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. CREATIVE HOME VIEW + ADSENSE BANNER -->
+    <!-- 1. CREATIVE HOME VIEW -->
     <section id="view-home" class="view">
       <div class="card creative-hero">
         <div class="row">
-          <span class="pill">PUNE &amp; MAHARASHTRA • 18+ STUDENT TRIBE</span>
+          <span class="pill" id="t_heroPill">18+ STUDENT TRIBE</span>
           <span class="pill ok" id="dbStatus">Live</span>
         </div>
-        <h1 id="heroTitle" style="margin:12px 0 6px;font-size:28px;line-height:1.18;">Find Your Space.<br/>Build Your Tribe.</h1>
-        <p class="muted" id="heroSub" style="margin-bottom:16px;max-width:620px;">From Katraj &amp; Kothrud PGs to study communities, mutual-follow private chat, and live student jobs — everything built for Maharashtra youth.</p>
+        <h1 id="heroTitle" style="margin:12px 0 6px;font-size:28px;line-height:1.18;">Find Your Space.
+Build Your Tribe.</h1>
+        <p id="heroSub" class="muted" style="margin-bottom:16px;max-width:620px;">Verified PGs &amp; Hostels, study communities, mutual-follow private chat, and live student news &amp; jobs.</p>
         <div class="row" style="justify-content:flex-start;">
-          <button class="btn btn-primary" onclick="goTab('rooms')">Explore Rooms &amp; PGs</button>
-          <button class="btn btn-teal" onclick="goTab('chat')">Join Communities</button>
-          <button class="btn" onclick="goTab('news')">Live News &amp; Jobs</button>
+          <button class="btn btn-primary" onclick="goTab('rooms')" id="t_ctaRooms">Explore Rooms &amp; PGs</button>
+          <button class="btn btn-teal" onclick="goTab('chat')" id="t_ctaChat">Join Communities</button>
+          <button class="btn" onclick="goTab('news')" id="t_ctaNews">Live News &amp; Jobs</button>
         </div>
-      </div>
-
-      <!-- GOOGLE ADSENSE INCOME BANNER (HOME) -->
-      <div class="ad-slot">
-        <span style="font-size:10px;letter-spacing:0.08em;color:var(--muted);text-transform:uppercase;">Sponsored • Google AdSense Slot</span>
-        <ins class="adsbygoogle" style="display:block;min-height:60px;" data-ad-client="ca-pub-0000000000000000" data-ad-slot="9876543210" data-ad-format="auto" data-full-width-responsive="true"></ins>
       </div>
 
       <div class="grid-3">
-        <div class="stat-box"><span class="muted">Verified PGs &amp; Hostels</span><h2 id="statRooms" style="margin:4px 0 0;">0</h2></div>
-        <div class="stat-box"><span class="muted">Student Communities</span><h2 id="statComm" style="margin:4px 0 0;">10</h2></div>
-        <div class="stat-box"><span class="muted">Live News &amp; Jobs</span><h2 id="statNews" style="margin:4px 0 0;">Live</h2></div>
+        <div class="stat-box"><span class="muted" id="t_statRoomsLbl">Active Rooms &amp; PGs</span><h2 id="statRooms" style="margin:4px 0 0;">0</h2></div>
+        <div class="stat-box"><span class="muted" id="t_statCommLbl">Student Communities</span><h2 id="statComm" style="margin:4px 0 0;">10</h2></div>
+        <div class="stat-box"><span class="muted" id="t_statNewsLbl">Live News &amp; Jobs</span><h2 id="statNews" style="margin:4px 0 0;">Live</h2></div>
       </div>
 
       <div class="grid-2">
-        <div class="card"><span class="pill">ROOMS &amp; PGs</span><h3 style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p class="muted">Filter by area &amp; rent, inspect full details, and unlock owner WhatsApp.</p><button class="btn btn-sm" onclick="goTab('rooms')">Browse Rooms →</button></div>
-        <div class="card"><span class="pill">STUDENT COMMUNITIES</span><h3 style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p class="muted">Join Engineering, MPSC, Medical, or Coding groups + private chat on mutual follow.</p><button class="btn btn-sm" onclick="goTab('chat')">Open Chat →</button></div>
-        <div class="card"><span class="pill">AUTO NEWS &amp; JOBS</span><h3 style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')">Open Feed →</button></div>
-        <div class="card"><span class="pill">AVATAR PROFILE</span><h3 style="margin:10px 0 4px;">5 Custom Avatars &amp; 100% Bar</h3><p class="muted">Pick your BOYSTRIBE avatar and track your profile completion score.</p><button class="btn btn-sm" onclick="goTab('profile')">Open Profile →</button></div>
+        <div class="card"><span class="pill" id="t_c1Badge">ROOMS &amp; PGs</span><h3 id="t_c1Title" style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p id="t_c1Desc" class="muted">Filter by area &amp; rent, inspect full details, and message owners on WhatsApp.</p><button class="btn btn-sm" onclick="goTab('rooms')" id="t_c1Btn">Browse Rooms →</button></div>
+        <div class="card"><span class="pill" id="t_c2Badge">STUDENT COMMUNITIES</span><h3 id="t_c2Title" style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p id="t_c2Desc" class="muted">Join study communities + unlock private chat when both follow each other.</p><button class="btn btn-sm" onclick="goTab('chat')" id="t_c2Btn">Open Chat →</button></div>
+        <div class="card"><span class="pill" id="t_c3Badge">AUTO NEWS &amp; JOBS</span><h3 id="t_c3Title" style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p id="t_c3Desc" class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')" id="t_c3Btn">Open Feed →</button></div>
+        <div class="card"><span class="pill" id="t_c4Badge">AVATAR PROFILE</span><h3 id="t_c4Title" style="margin:10px 0 4px;">5 Custom Avatars &amp; 100% Bar</h3><p id="t_c4Desc" class="muted">Pick your BOYSTRIBE avatar and track your profile completion score.</p><button class="btn btn-sm" onclick="goTab('profile')" id="t_c4Btn">Open Profile →</button></div>
       </div>
     </section>
 
-    <!-- 2. ROOMS & PGs VIEW (FILTER ON TOP -> BOLD NAME + SMALL ADDRESS -> CLICK FOR FULL DETAIL WINDOW) -->
+    <!-- 2. ROOMS & PGs VIEW -->
     <section id="view-rooms" class="view hidden">
       <div class="card">
         <div class="row" style="margin-bottom:10px;">
-          <h3 style="margin:0;">Filter Rooms, PGs &amp; Hostels</h3>
-          <button class="btn btn-sm btn-primary" onclick="document.getElementById('addRoomBox').classList.toggle('hidden')">+ Post New Room</button>
+          <h3 id="t_filterHeading" style="margin:0;">Filter Rooms, PGs &amp; Hostels</h3>
+          <button class="btn btn-sm btn-primary" onclick="document.getElementById('addRoomBox').classList.toggle('hidden')" id="t_postRoomToggle">+ Post New Room</button>
         </div>
         <div class="grid-3">
-          <input id="filterArea" placeholder="Search name or area (Katraj, Kothrud)..." oninput="renderFilteredRooms()" />
+          <input id="filterArea" placeholder="Search name or area..." oninput="renderFilteredRooms()" />
           <select id="filterMaxRent" onchange="renderFilteredRooms()">
             <option value="999999">Any Monthly Budget</option>
             <option value="4500">Under ₹4,500 / month</option>
@@ -449,14 +485,14 @@
 
         <div id="addRoomBox" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
           <div class="grid-2">
-            <input id="rTitle" placeholder="PG / Hostel Name (e.g. Sai Krupa Boys PG)" />
-            <input id="rArea" placeholder="Area (e.g. Katraj, Pune)" />
+            <input id="rTitle" placeholder="PG / Hostel Name" />
+            <input id="rArea" placeholder="Area" />
             <input id="rAddress" placeholder="Full Street Address" />
             <input id="rRent" type="number" placeholder="Monthly Rent ₹ (e.g. 5000)" />
             <input id="rDeposit" type="number" placeholder="Deposit ₹ (e.g. 5000)" />
             <input id="rBeds" type="number" placeholder="Available Beds (e.g. 2)" />
             <input id="rPhone" placeholder="Owner WhatsApp / Phone (10 digits)" />
-            <button class="btn btn-primary" onclick="createRoom()">Publish Listing</button>
+            <button class="btn btn-primary" onclick="createRoom()" id="t_publishRoomBtn">Publish Listing</button>
           </div>
         </div>
       </div>
@@ -464,7 +500,7 @@
       <div id="roomsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 3. CHAT VIEW (STUDENT COMMUNITIES + CREATE COMMUNITY + MUTUAL FOLLOW PRIVATE CHAT) -->
+    <!-- 3. CHAT VIEW -->
     <section id="view-chat" class="view hidden">
       <div class="card">
         <div class="tabs-inline" style="margin-bottom:10px;">
@@ -472,33 +508,31 @@
           <button id="subPrivBtn" class="btn" onclick="switchChatMode('private')">Private Chat (Mutual Follow)</button>
         </div>
 
-        <!-- COMMUNITY CHAT PANEL -->
         <div id="communityChatPanel">
           <div class="row" style="margin-bottom:10px;">
             <select id="chatChannel" style="flex:1;" onchange="loadChatMessages()"></select>
-            <button class="btn btn-sm btn-teal" onclick="document.getElementById('newCommForm').classList.toggle('hidden')">+ Create Community</button>
+            <button class="btn btn-sm btn-teal" onclick="document.getElementById('newCommForm').classList.toggle('hidden')" id="t_createCommBtn">+ Create Community</button>
           </div>
           <p id="commDescText" class="muted" style="margin:0 0 10px;"></p>
 
           <div id="newCommForm" class="hidden stat-box" style="margin-bottom:12px;">
             <div class="grid-2">
-              <input id="cTitle" placeholder="Community Title (e.g. AI & Robotics Club)" />
+              <input id="cTitle" placeholder="Community Title" />
               <input id="cCat" placeholder="Category (e.g. Tech / Study / Sports)" />
             </div>
             <input id="cDesc" style="margin-top:8px;" placeholder="What is this community about?" />
-            <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="createCommunity()">Create Community</button>
+            <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="createCommunity()" id="t_saveCommBtn">Create Community</button>
           </div>
 
           <div id="chatMessages" style="max-height:310px;overflow-y:auto;display:grid;gap:8px;margin-bottom:10px;"></div>
           <div style="display:flex;gap:8px;">
             <input id="chatText" placeholder="Message community..." onkeydown="if(event.key==='Enter') postChat()" />
-            <button class="btn btn-primary" onclick="postChat()">Send</button>
+            <button class="btn btn-primary" onclick="postChat()" id="t_sendChatBtn">Send</button>
           </div>
         </div>
 
-        <!-- MUTUAL FOLLOW PRIVATE CHAT PANEL -->
         <div id="privateChatPanel" class="hidden">
-          <div class="stat-box" style="margin-bottom:12px;">
+          <div class="stat-box" style="margin-bottom:12px;" id="t_mutualRuleBox">
             <strong>Mutual Follow Rule:</strong> Private 1-to-1 chat unlocks <strong>only when both users follow each other</strong>.
           </div>
           <div id="membersFollowList" style="display:grid;gap:8px;margin-bottom:12px;"></div>
@@ -507,7 +541,7 @@
             <div id="privateMessages" style="max-height:240px;overflow-y:auto;display:grid;gap:8px;margin-bottom:8px;"></div>
             <div style="display:flex;gap:8px;">
               <input id="privText" placeholder="Send private message..." onkeydown="if(event.key==='Enter') sendPrivateMsg()" />
-              <button class="btn btn-primary" onclick="sendPrivateMsg()">Send</button>
+              <button class="btn btn-primary" onclick="sendPrivateMsg()" id="t_sendPrivBtn">Send</button>
             </div>
           </div>
         </div>
@@ -519,17 +553,17 @@
       <div class="card">
         <div class="row">
           <div>
-            <span class="pill ok">AUTO-LIVE FEED • NO MANUAL UPDATE NEEDED</span>
-            <h3 style="margin:6px 0 2px;">Pune Student News, Internships &amp; Jobs</h3>
-            <p class="muted" style="margin:0;">Automatically fetches latest campus news &amp; job updates + community posts.</p>
+            <span class="pill ok" id="t_newsPill">AUTO-LIVE FEED • NO MANUAL UPDATE NEEDED</span>
+            <h3 id="t_newsTitle" style="margin:6px 0 2px;">Student News, Internships &amp; Jobs</h3>
+            <p id="t_newsSub" class="muted" style="margin:0;">Automatically fetches latest campus news &amp; job updates.</p>
           </div>
-          <button class="btn btn-sm" onclick="fetchAutoNews()">Refresh Live Feed</button>
+          <button class="btn btn-sm" onclick="fetchAutoNews()" id="t_refreshNewsBtn">Refresh Feed</button>
         </div>
       </div>
       <div id="newsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 5. PROFILE VIEW (5 CUSTOM AVATARS + 1-100% COMPLETION BAR + DETAILS) -->
+    <!-- 5. PROFILE VIEW -->
     <section id="view-profile" class="view hidden">
       <div class="card">
         <div class="row">
@@ -539,41 +573,37 @@
 
         <div id="loggedProfileArea" class="hidden">
           <div style="display:flex;align-items:center;gap:14px;margin-top:12px;">
-            <div id="activeAvatarCircle" class="avatar-circle" style="width:58px;height:58px;font-size:20px;margin:0;background:#f97316;">BT</div>
+            <div id="activeAvatarCircle" class="avatar-circle" style="width:58px;height:58px;font-size:20px;margin:0;background:linear-gradient(135deg,#f97316,#ea580c);">CD</div>
             <div>
               <h2 id="profName" style="margin:0;">Member Name</h2>
-              <p class="muted" id="profMeta" style="margin:2px 0 0;">BT-IND-000001 • Pune</p>
+              <p class="muted" id="profMeta" style="margin:2px 0 0;">BT-IND-000001</p>
             </div>
           </div>
 
-          <!-- 1 TO 100% COMPLETION BAR -->
           <div class="stat-box" style="margin-top:14px;">
             <div class="row" style="font-size:12.5px;font-weight:700;">
-              <span>Profile Completion Score</span>
+              <span id="t_profScoreLbl">Profile Completion Score</span>
               <span id="profPctLabel" style="color:var(--teal);">25% / 100%</span>
             </div>
             <div class="progress-wrap"><div id="profPctFill" class="progress-fill" style="width:25%;"></div></div>
-            <p class="muted" style="margin:4px 0 0;font-size:12px;">Fill optional details below to reach 100%.</p>
           </div>
 
-          <!-- 5 CUSTOM AVATARS (NO PHOTO UPLOAD) -->
           <div style="margin-top:14px;">
-            <strong style="font-size:13px;">Choose Your Avatar (Photo upload disabled for privacy):</strong>
+            <strong id="t_avatarLbl" style="font-size:13px;">Choose Your Avatar (No photo upload):</strong>
             <div class="avatar-grid" id="avatarSelectorGrid"></div>
           </div>
 
-          <!-- EDIT PROFILE DETAILS -->
           <div style="display:grid;gap:9px;margin-top:14px;">
             <input id="editCollege" placeholder="College / University Name" />
             <input id="editCourse" placeholder="Course / Stream (e.g. Engineering / MPSC / B.Com)" />
             <input id="editHometown" placeholder="Hometown" />
-            <input id="editSkills" placeholder="Skills & Interests" />
+            <input id="editSkills" placeholder="Skills &amp; Interests" />
             <input id="editBio" placeholder="Short Bio" />
             <div class="row" style="justify-content:flex-start;">
-              <button class="btn btn-primary" onclick="saveProfileFromTab()">Save Profile (Update %)</button>
-              <button class="btn" onclick="copyMyId()">Copy ID</button>
-              <button class="btn" onclick="openAuth('forgot')">Reset PIN</button>
-              <button class="btn" onclick="logoutMember()">Logout</button>
+              <button class="btn btn-primary" onclick="saveProfileFromTab()" id="t_saveProfBtn">Save Profile</button>
+              <button class="btn" onclick="copyMyId()" id="t_copyIdBtn">Copy ID</button>
+              <button class="btn" onclick="openAuth('forgot')" id="t_resetPinBtn">Reset PIN</button>
+              <button class="btn" onclick="logoutMember()" id="t_logoutBtn">Logout</button>
             </div>
           </div>
         </div>
@@ -584,11 +614,11 @@
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <div class="bottom-inner">
-      <button class="nav-btn active" data-tab="home" onclick="goTab('home')">Home</button>
-      <button class="nav-btn" data-tab="rooms" onclick="goTab('rooms')">Rooms</button>
-      <button class="nav-btn" data-tab="chat" onclick="goTab('chat')">Chat</button>
-      <button class="nav-btn" data-tab="news" onclick="goTab('news')">News/Jobs</button>
-      <button class="nav-btn" data-tab="profile" onclick="goTab('profile')">Profile</button>
+      <button class="nav-btn active" data-tab="home" onclick="goTab('home')" id="t_bHome">Home</button>
+      <button class="nav-btn" data-tab="rooms" onclick="goTab('rooms')" id="t_bRooms">Rooms</button>
+      <button class="nav-btn" data-tab="chat" onclick="goTab('chat')" id="t_bChat">Chat</button>
+      <button class="nav-btn" data-tab="news" onclick="goTab('news')" id="t_bNews">News/Jobs</button>
+      <button class="nav-btn" data-tab="profile" onclick="goTab('profile')" id="t_bProfile">Profile</button>
     </div>
   </nav>
 
@@ -606,6 +636,7 @@
     ];
 
     let mode = 'signup';
+    let currentLang = 'en';
     let member = JSON.parse(localStorage.getItem('bt_member') || 'null');
     let allRooms = [];
     let allCommunities = [];
@@ -613,15 +644,70 @@
     let activePrivatePeer = null;
     let navHistory = ['home'];
 
-    const i18n = {
-      en: { heroTitle: 'Find Your Space.\nBuild Your Tribe.', heroSub: 'From Katraj & Kothrud PGs to study communities, mutual-follow private chat, and live student jobs — everything built for Maharashtra youth.' },
-      mr: { heroTitle: 'तुमची जागा शोधा.\nतुमचा समुदाय घडवा.', heroSub: 'कात्रज आणि कोथरूड PG पासून ते स्टडी कम्युनिटी, म्युच्युअल फॉलो प्रायव्हेट चॅट आणि लाईव्ह जॉब्सपर्यंत सर्व काही एकाच ठिकाणी.' },
-      hi: { heroTitle: 'अपनी जगह खोजें।\nअपना ट्राइब बनाएं।', heroSub: 'कात्रज और कोथरूड PG से लेकर स्टडी कम्युनिटी, म्यूचुअल फॉलो प्राइवेट चैट और लाइव जॉब्स तक सब कुछ एक ही जगह।' }
+    const LANG_DICT = {
+      en: {
+        heroTitle: 'Find Your Space.\nBuild Your Tribe.',
+        heroSub: 'Verified PGs & Hostels, study communities, mutual-follow private chat, and live student news & jobs.',
+        ctaRooms: 'Explore Rooms & PGs', ctaChat: 'Join Communities', ctaNews: 'Live News & Jobs',
+        statRoomsLbl: 'Active Rooms & PGs', statCommLbl: 'Student Communities', statNewsLbl: 'Live News & Jobs',
+        c1Badge: 'ROOMS & PGs', c1Title: 'Full Details + Maps + WhatsApp', c1Desc: 'Filter by area & rent, inspect full details, and message owners on WhatsApp.', c1Btn: 'Browse Rooms →',
+        c2Badge: 'STUDENT COMMUNITIES', c2Title: 'Study & Mutual Private Chat', c2Desc: 'Join study communities + unlock private chat when both follow each other.', c2Btn: 'Open Chat →',
+        c3Badge: 'AUTO NEWS & JOBS', c3Title: 'Live Auto-Updating Feed', c3Desc: 'Real-time student news, internships & job updates fetched automatically.', c3Btn: 'Open Feed →',
+        c4Badge: 'AVATAR PROFILE', c4Title: '5 Custom Avatars & 100% Bar', c4Desc: 'Pick your BOYSTRIBE avatar and track your profile completion score.', c4Btn: 'Open Profile →',
+        bHome: 'Home', bRooms: 'Rooms', bChat: 'Chat', bNews: 'News/Jobs', bProfile: 'Profile',
+        mHome: 'Home Hub', mRooms: 'Rooms & PG Directory', mChat: 'Communities & Private Chat', mNews: 'Auto News & Jobs Feed', mProfile: 'My Profile & Avatars',
+        themeBtn: 'Theme', filterHeading: 'Filter Rooms, PGs & Hostels', postRoomToggle: '+ Post New Room',
+        subCommBtn: 'Student Communities', subPrivBtn: 'Private Chat (Mutual Follow)', createCommBtn: '+ Create Community',
+        newsTitle: 'Student News, Internships & Jobs', newsSub: 'Automatically fetches latest campus news & job updates.', refreshNewsBtn: 'Refresh Feed',
+        avatarLbl: 'Choose Your Avatar (No photo upload):', saveProfBtn: 'Save Profile', copyIdBtn: 'Copy ID', resetPinBtn: 'Reset PIN', logoutBtn: 'Logout',
+        detRentLbl: 'Monthly Rent', detDepLbl: 'Security Deposit', detBedLbl: 'Available Beds', detAreaLbl: 'Area & City',
+        openMapsBtn: 'Open in Google Maps ↗', callBtn: 'Call Owner', waBtn: 'Chat on WhatsApp', backRoomsBtn: '← Back to Rooms'
+      },
+      mr: {
+        heroTitle: 'तुमची जागा शोधा.\nतुमचा समुदाय घडवा.',
+        heroSub: 'PG आणि हॉस्टेल लिस्टिंग, स्टडी कम्युनिटी, म्युच्युअल फॉलो प्रायव्हेट चॅट आणि लाईव्ह बातम्या व जॉब्स.',
+        ctaRooms: 'रूम व PG पहा', ctaChat: 'कम्युनिटी जॉईन करा', ctaNews: 'लाईव्ह बातम्या व जॉब्स',
+        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statNewsLbl: 'लाईव्ह बातम्या व जॉब्स',
+        c1Badge: 'रूम व PG', c1Title: 'पूर्ण माहिती + मॅप्स + WhatsApp', c1Desc: 'एरिया व भाड्यानुसार फिल्टर करा, पूर्ण तपशील पहा आणि थेट WhatsApp वर बोला.', c1Btn: 'रूम पहा →',
+        c2Badge: 'विद्यार्थी कम्युनिटी', c2Title: 'स्टडी व म्युच्युअल प्रायव्हेट चॅट', c2Desc: 'अभ्यास गट जॉईन करा आणि दोघांनी फॉलो केल्यावर प्रायव्हेट चॅट सुरू करा.', c2Btn: 'चॅट उघडा →',
+        c3Badge: 'ऑटो बातम्या व जॉब्स', c3Title: 'आपोआप अपडेट होणारा फीड', c3Desc: 'विद्यार्थ्यांसाठी नवीन बातम्या, इंटर्नशिप आणि जॉब्स आपोआप दिसतील.', c3Btn: 'फीड पहा →',
+        c4Badge: 'अवतार प्रोफाइल', c4Title: '५ अवतार आणि १००% प्रोग्रेस बार', c4Desc: 'तुमचा आवडता अवतार निवडा आणि प्रोफाइल पूर्णत्वाची टक्केवारी पहा.', c4Btn: 'प्रोफाइल पहा →',
+        bHome: 'होम', bRooms: 'रूम', bChat: 'चॅट', bNews: 'बातम्या/जॉब', bProfile: 'प्रोफाइल',
+        mHome: 'होम डॅशबोर्ड', mRooms: 'रूम व PG यादी', mChat: 'कम्युनिटी व प्रायव्हेट चॅट', mNews: 'लाईव्ह बातम्या व जॉब्स', mProfile: 'माझे प्रोफाइल व अवतार',
+        themeBtn: 'थीम', filterHeading: 'रूम, PG आणि हॉस्टेल फिल्टर करा', postRoomToggle: '+ नवीन रूम टाका',
+        subCommBtn: 'विद्यार्थी कम्युनिटी', subPrivBtn: 'प्रायव्हेट चॅट (म्युच्युअल फॉलो)', createCommBtn: '+ नवीन कम्युनिटी',
+        newsTitle: 'विद्यार्थी बातम्या, इंटर्नशिप आणि जॉब्स', newsSub: 'ताज्या बातम्या आणि जॉब अपडेट्स आपोआप लोड होतात.', refreshNewsBtn: 'रिफ्रेश करा',
+        avatarLbl: 'तुमचा अवतार निवडा (फोटो अपलोड बंद):', saveProfBtn: 'प्रोफाइल सेव्ह करा', copyIdBtn: 'ID कॉपी करा', resetPinBtn: 'PIN बदला', logoutBtn: 'लॉगआउट',
+        detRentLbl: 'मासिक भाडे', detDepLbl: 'डिपॉझिट', detBedLbl: 'उपलब्ध बेड्स', detAreaLbl: 'परिसर व शहर',
+        openMapsBtn: 'Google Maps वर पहा ↗', callBtn: 'कॉल करा', waBtn: 'WhatsApp चॅट', backRoomsBtn: '← रूमकडे जा'
+      },
+      hi: {
+        heroTitle: 'अपनी जगह खोजें।\nअपना ट्राइब बनाएं।',
+        heroSub: 'PG और हॉस्टल लिस्टिंग, स्टडी कम्युनिटी, म्यूचुअल फॉलो प्राइवेट चैट और लाइव न्यूज़ व जॉब्स।',
+        ctaRooms: 'रूम व PG देखें', ctaChat: 'कम्युनिटी जॉइन करें', ctaNews: 'लाइव न्यूज़ व जॉब्स',
+        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statNewsLbl: 'लाइव न्यूज़ व जॉब्स',
+        c1Badge: 'रूम व PG', c1Title: 'पूरी जानकारी + मैप्स + WhatsApp', c1Desc: 'एरिया और बजट से फिल्टर करें, पूरी डिटेल देखें और WhatsApp पर संपर्क करें।', c1Btn: 'रूम देखें →',
+        c2Badge: 'स्टूडेंट कम्युनिटी', c2Title: 'स्टडी व म्यूचुअल प्राइवेट चैट', c2Desc: 'स्टडी ग्रुप जॉइन करें और आपसी फॉलो होने पर प्राइवेट चैट करें।', c2Btn: 'चैट खोलें →',
+        c3Badge: 'ऑटो न्यूज़ व जॉब्स', c3Title: 'ऑटो-अपडेट लाइव फीड', c3Desc: 'स्टूडेंट न्यूज़, इंटर्नशिप और जॉब अपडेट्स अपने आप आते रहेंगे।', c3Btn: 'फ़ीड देखें →',
+        c4Badge: 'अवतार प्रोफाइल', c4Title: '5 अवतार और 100% प्रोग्रेस बार', c4Desc: 'अपना अवतार चुनें और प्रोफाइल कंप्लीशन स्कोर देखें।', c4Btn: 'प्रोफाइल देखें →',
+        bHome: 'होम', bRooms: 'रूम', bChat: 'चैट', bNews: 'न्यूज़/जॉब', bProfile: 'प्रोफाइल',
+        mHome: 'होम डैशबोर्ड', mRooms: 'रूम व PG लिस्ट', mChat: 'कम्युनिटी व प्राइवेट चैट', mNews: 'लाइव न्यूज़ व जॉब्स', mProfile: 'मेरी प्रोफाइल व अवतार',
+        themeBtn: 'थीम', filterHeading: 'रूम, PG और हॉस्टल फ़िल्टर करें', postRoomToggle: '+ नया रूम जोड़ें',
+        subCommBtn: 'स्टूडेंट कम्युनिटी', subPrivBtn: 'प्राइवेट चैट (म्यूचुअल फॉलो)', createCommBtn: '+ नई कम्युनिटी',
+        newsTitle: 'स्टूडेंट न्यूज़, इंटर्नशिप और जॉब्स', newsSub: 'ताज़ा न्यूज़ और जॉब अपडेट्स ऑटोमैटिक लोड होते हैं।', refreshNewsBtn: 'रिफ्रेश करें',
+        avatarLbl: 'अपना अवतार चुनें (फ़ोटो अपलोड नहीं):', saveProfBtn: 'प्रोफाइल सेव करें', copyIdBtn: 'ID कॉपी करें', resetPinBtn: 'PIN रीसेट', logoutBtn: 'लॉगआउट',
+        detRentLbl: 'मासिक किराया', detDepLbl: 'डिपॉज़िट', detBedLbl: 'उपलब्ध बेड', detAreaLbl: 'एरिया व शहर',
+        openMapsBtn: 'Google Maps में देखें ↗', callBtn: 'कॉल करें', waBtn: 'WhatsApp चैट', backRoomsBtn: '← वापस रूम'
+      }
     };
 
     function changeLang(l) {
-      document.getElementById('heroTitle').innerText = i18n[l].heroTitle;
-      document.getElementById('heroSub').textContent = i18n[l].heroSub;
+      currentLang = l;
+      const d = LANG_DICT[l] || LANG_DICT.en;
+      Object.keys(d).forEach(key => {
+        const el = document.getElementById(key === 'heroTitle' ? 'heroTitle' : (key === 'heroSub' ? 'heroSub' : 't_' + key));
+        if (el) el.innerText = d[key];
+      });
     }
 
     function toggleDrawer(open) {
@@ -629,12 +715,9 @@
       document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
     }
 
-    // NAVIGATION + STEP BACK HISTORY
     function goTab(tab, pushHistory = true) {
       toggleDrawer(false);
-      if (pushHistory && navHistory[navHistory.length - 1] !== tab) {
-        navHistory.push(tab);
-      }
+      if (pushHistory && navHistory[navHistory.length - 1] !== tab) navHistory.push(tab);
       document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
       document.getElementById('view-' + tab).classList.remove('hidden');
       document.querySelectorAll('.nav-btn, .drawer-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -642,24 +725,16 @@
     }
 
     function goBack() {
-      if (!document.getElementById('roomDetailModal').classList.contains('hidden')) {
-        closeRoomDetail();
-        return;
-      }
-      if (!document.getElementById('completeProfileModal').classList.contains('hidden')) {
-        closeCompletePopup();
-        return;
-      }
+      if (!document.getElementById('roomDetailModal').classList.contains('hidden')) { closeRoomDetail(); return; }
+      if (!document.getElementById('completeProfileModal').classList.contains('hidden')) { closeCompletePopup(); return; }
       if (navHistory.length > 1) {
         navHistory.pop();
-        const prev = navHistory[navHistory.length - 1];
-        goTab(prev, false);
+        goTab(navHistory[navHistory.length - 1], false);
       } else {
         goTab('home', false);
       }
     }
 
-    // AUTH + FORGOT PIN
     function openAuth(targetMode = 'signup') {
       setMode(targetMode);
       document.getElementById('authModal').classList.remove('hidden');
@@ -742,10 +817,9 @@
       }
     }
 
-    // PROFILE COMPLETION BAR (1% TO 100%)
     function computeCompletion(m) {
       if (!m) return 0;
-      let score = 25; // Base account created
+      let score = 25;
       if (m.college_name) score += 15;
       if (m.course_stream) score += 15;
       if (m.hometown) score += 15;
@@ -838,7 +912,7 @@
         document.getElementById('activeAvatarCircle').style.background = av.bg;
         document.getElementById('activeAvatarCircle').textContent = av.short;
         document.getElementById('profName').textContent = `${member.display_name} (${member.member_code})`;
-        document.getElementById('profMeta').textContent = `City: ${member.city || 'Pune'} • Avatar: ${av.label}`;
+        document.getElementById('profMeta').textContent = `${member.city || ''} • ${av.label}`;
         document.getElementById('profPctLabel').textContent = `${pct}% / 100%`;
         document.getElementById('profPctFill').style.width = pct + '%';
 
@@ -868,13 +942,12 @@
       updateProfileUI();
     }
 
-    // ROOMS: BOLD NAME + SMALL ADDRESS + CLICK TO OPEN FULL DETAIL WINDOW + AD UNLOCK
     function parseTitleAndAddress(room) {
       if (room.full_address) return { name: room.title, addr: room.full_address };
       const parts = (room.title || '').split('—');
       return {
         name: parts[0].trim(),
-        addr: parts[1] ? parts[1].trim() : `${room.area}, ${room.city || 'Pune'}`
+        addr: parts[1] ? parts[1].trim() : `${room.area}, ${room.city || ''}`
       };
     }
 
@@ -902,12 +975,12 @@
                 <p class="room-addr-small">📍 ${parsed.addr}</p>
                 <div class="row" style="font-size:12px;color:var(--muted);">
                   <span>${r.property_type} • ${r.available_beds} Bed(s)</span>
-                  <strong style="color:var(--accent);">View Full Details →</strong>
+                  <strong style="color:var(--accent);">Details →</strong>
                 </div>
               </div>
             `;
           }).join('')
-        : '<div class="card muted">No matching PGs or Hostels found. Try adjusting filters.</div>';
+        : '<div class="card muted">No matching PGs or Hostels found.</div>';
     }
 
     function openRoomDetail(roomId) {
@@ -922,54 +995,21 @@
       document.getElementById('detRent').textContent = `₹${r.monthly_rent_inr} / month`;
       document.getElementById('detDeposit').textContent = `₹${r.deposit_inr || r.monthly_rent_inr}`;
       document.getElementById('detBeds').textContent = `${r.available_beds} Bed(s) Available`;
-      document.getElementById('detArea').textContent = `${r.area}, ${r.city || 'Pune'}`;
+      document.getElementById('detArea').textContent = `${r.area}${r.city ? ', ' + r.city : ''}`;
 
       const mapQ = encodeURIComponent(`${parsed.name}, ${parsed.addr}`);
       document.getElementById('detMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQ}`;
 
-      // Reset Contact Lock state
-      document.getElementById('contactLockedBox').classList.remove('hidden');
-      document.getElementById('adCountdownBox').classList.add('hidden');
-      document.getElementById('watchAdUnlockBtn').disabled = false;
-      document.getElementById('contactUnlockedBox').classList.add('hidden');
+      const phone = r.owner_phone || '9011028432';
+      const waMsg = encodeURIComponent(`Hi, I found "${parsed.name}" (${r.area}) on BOYSTRIBE. Is a bed/room available?`);
+      document.getElementById('detPhoneText').textContent = `+91 ${phone}`;
+      document.getElementById('detCallBtn').href = `tel:+91${phone}`;
+      document.getElementById('detWaBtn').href = `https://wa.me/91${phone}?text=${waMsg}`;
 
       document.getElementById('roomDetailModal').classList.remove('hidden');
     }
 
     function closeRoomDetail() { document.getElementById('roomDetailModal').classList.add('hidden'); }
-
-    function startAdToUnlockContact() {
-      document.getElementById('watchAdUnlockBtn').disabled = true;
-      document.getElementById('adCountdownBox').classList.remove('hidden');
-      try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-
-      let sec = 5;
-      const timerEl = document.getElementById('adTimerText');
-      timerEl.textContent = `Unlocking contact in ${sec} seconds...`;
-
-      const interval = setInterval(() => {
-        sec -= 1;
-        if (sec > 0) {
-          timerEl.textContent = `Unlocking contact in ${sec} seconds...`;
-        } else {
-          clearInterval(interval);
-          revealRoomContact();
-        }
-      }, 1000);
-    }
-
-    function revealRoomContact() {
-      document.getElementById('contactLockedBox').classList.add('hidden');
-      document.getElementById('contactUnlockedBox').classList.remove('hidden');
-
-      const phone = selectedRoom?.owner_phone || '9011028432';
-      const parsed = parseTitleAndAddress(selectedRoom);
-      const waMsg = encodeURIComponent(`Hi, I found "${parsed.name}" (${selectedRoom.area}) on BOYSTRIBE Pune. Is a bed/room available?`);
-
-      document.getElementById('detPhoneText').textContent = `+91 ${phone}`;
-      document.getElementById('detCallBtn').href = `tel:+91${phone}`;
-      document.getElementById('detWaBtn').href = `https://wa.me/91${phone}?text=${waMsg}`;
-    }
 
     async function createRoom() {
       if (!member) { openAuth('signup'); return; }
@@ -990,7 +1030,6 @@
       loadAllData();
     }
 
-    // CHAT: COMMUNITIES + CREATE COMMUNITY + MUTUAL FOLLOW PRIVATE CHAT
     function switchChatMode(m) {
       document.getElementById('communityChatPanel').classList.toggle('hidden', m !== 'community');
       document.getElementById('privateChatPanel').classList.toggle('hidden', m !== 'private');
@@ -1028,7 +1067,7 @@
       const msgs = data || [];
       document.getElementById('chatMessages').innerHTML = msgs.length
         ? msgs.map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('')
-        : '<div class="muted">No messages yet in this community. Start the discussion!</div>';
+        : '<div class="muted">No messages yet in this community.</div>';
     }
 
     async function postChat() {
@@ -1042,7 +1081,6 @@
       loadChatMessages();
     }
 
-    // MUTUAL FOLLOW & PRIVATE CHAT
     async function loadFollowMembers() {
       const listEl = document.getElementById('membersFollowList');
       if (!member) { listEl.innerHTML = '<div class="muted">Log in first to follow students and unlock private chat.</div>'; return; }
@@ -1064,7 +1102,7 @@
           <div class="stat-box row">
             <div>
               <strong>${u.display_name}</strong> <span class="muted">(${u.member_code})</span><br/>
-              <span class="muted" style="font-size:12px;">${u.city || 'Pune'} ${u.course_stream ? '• ' + u.course_stream : ''}</span>
+              <span class="muted" style="font-size:12px;">${u.city || ''} ${u.course_stream ? '• ' + u.course_stream : ''}</span>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-sm ${iFollow ? '' : 'btn-primary'}" onclick="toggleFollow('${u.member_code}', ${iFollow})">
@@ -1099,7 +1137,7 @@
       const { data } = await sb.from('chat_messages').select('*').eq('room_slug', slug).order('created_at', { ascending: true }).limit(40);
       document.getElementById('privateMessages').innerHTML = (data || []).length
         ? data.map(m => `<div class="chat-msg"><strong>${m.sender_name}:</strong> ${m.body}</div>`).join('')
-        : '<div class="muted">You both follow each other! Say hi privately.</div>';
+        : '<div class="muted">Mutual follow active! Say hi privately.</div>';
     }
 
     async function sendPrivateMsg() {
@@ -1112,12 +1150,11 @@
       openPrivateChat(activePrivatePeer.code, activePrivatePeer.name);
     }
 
-    // AUTO-UPDATING LIVE NEWS & JOBS FEED (FETCHES AUTOMATICALLY FROM PUBLIC RSS/APIs)
     async function fetchAutoNews() {
       const container = document.getElementById('newsContainer');
-      container.innerHTML = '<div class="card muted">Fetching latest live Pune student news &amp; jobs...</div>';
+      container.innerHTML = '<div class="card muted">Loading latest live student news &amp; jobs...</div>';
       try {
-        const rssUrl = encodeURIComponent('https://news.google.com/rss/search?q=Pune+students+jobs+internships+education&hl=en-IN&gl=IN&ceid=IN:en');
+        const rssUrl = encodeURIComponent('https://news.google.com/rss/search?q=India+students+jobs+internships+education&hl=en-IN&gl=IN&ceid=IN:en');
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
         const json = await res.json();
         const items = (json.items || []).slice(0, 12);
@@ -1126,16 +1163,15 @@
           document.getElementById('statNews').textContent = items.length + ' Live';
           container.innerHTML = items.map(item => `
             <div class="card">
-              <span class="pill ok">LIVE UPDATE • ${new Date(item.pubDate).toLocaleDateString('en-IN')}</span>
+              <span class="pill ok">LIVE • ${new Date(item.pubDate).toLocaleDateString('en-IN')}</span>
               <h3 style="margin:8px 0 6px;font-size:16px;">${item.title}</h3>
-              <a href="${item.link}" target="_blank" rel="noopener" class="btn btn-sm" style="display:inline-block;text-decoration:none;">Read Full Update ↗</a>
+              <a href="${item.link}" target="_blank" rel="noopener" class="btn btn-sm" style="display:inline-block;text-decoration:none;">Read More ↗</a>
             </div>
           `).join('');
           return;
         }
       } catch (e) {}
 
-      // Fallback to Supabase tribe_news if RSS blocked
       const { data } = await sb.from('tribe_news').select('*').order('created_at', { ascending: false }).limit(15);
       container.innerHTML = (data || []).map(n => `
         <div class="card"><span class="pill ok">${n.tag}</span><h3 style="margin:8px 0 4px;">${n.title}</h3><p class="muted">${n.summary}</p></div>
