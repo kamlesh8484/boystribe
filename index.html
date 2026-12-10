@@ -4,126 +4,299 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOYSTRIBE — Find Your Space. Build Your Tribe.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root { --bg:#0e1015; --card:#161922; --soft:#1e2330; --border:#2a3040; --text:#f7f4ee; --muted:#9aa3b2; --accent:#f97316; --green:#22c55e; --red:#ef4444; }
-    body.light { --bg:#f6f5f2; --card:#ffffff; --soft:#efede8; --border:#dedad0; --text:#14161c; --muted:#5c6475; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding-bottom:78px; }
-    header { position:sticky; top:0; z-index:20; background:var(--card); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .brand { font-weight:800; font-size:18px; letter-spacing:0.4px; }
-    .brand span { color:var(--accent); }
-    .controls { display:flex; gap:6px; align-items:center; }
-    select, button, input { font:inherit; border-radius:10px; border:1px solid var(--border); background:var(--soft); color:var(--text); padding:7px 10px; }
-    button.primary { background:var(--accent); color:#fff; border:none; font-weight:700; cursor:pointer; }
-    main { max-width:720px; margin:0 auto; padding:16px; display:grid; gap:14px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; }
-    .badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(249,115,22,.18); color:var(--accent); }
-    .muted { color:var(--muted); font-size:13px; }
-    .grid2 { display:grid; gap:10px; grid-template-columns:1fr; }
-    @media(min-width:600px){ .grid2 { grid-template-columns:1fr 1fr; } }
-    nav.bottom { position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 4px; z-index:30; }
-    nav.bottom button { background:transparent; border:none; color:var(--muted); font-size:12px; font-weight:600; padding:6px 2px; cursor:pointer; }
-    nav.bottom button.active { color:var(--accent); }
-    .hidden { display:none !important; }
-    .sos { background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.4); padding:10px 12px; border-radius:12px; font-size:13px; }
-    .modal { position:fixed; inset:0; background:rgba(0,0,0,.78); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
+    :root {
+      --bg: #090b10;
+      --surface: #121621;
+      --surface-2: #191f2e;
+      --border: rgba(255,255,255,0.09);
+      --text: #f7f4ee;
+      --muted: #98a2b3;
+      --accent: #f97316;
+      --accent-soft: rgba(249,115,22,0.14);
+      --teal: #14b8a6;
+      --danger: #ef4444;
+      --shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    body.light {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-2: #eeece6;
+      --border: rgba(15,23,42,0.09);
+      --text: #111318;
+      --muted: #5b6475;
+      --shadow: 0 12px 30px rgba(15,23,42,0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, rgba(249,115,22,0.08), transparent 40%), var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      transition: background .25s, color .25s;
+    }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(18,22,33,0.82);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    body.light header { background: rgba(255,255,255,0.86); }
+    .nav-wrap { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px;
+      box-shadow: 0 6px 18px rgba(249,115,22,0.35);
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(249,115,22,0.28);
+    }
+    .pill.ok { background: rgba(20,184,166,0.14); color: var(--teal); border-color: rgba(20,184,166,0.3); }
+    select, input, textarea {
+      width: 100%; font: inherit; font-size: 14px; color: var(--text);
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 13px; outline: none; transition: border-color .2s;
+    }
+    select { width: auto; padding: 7px 10px; font-size: 12px; font-weight: 600; }
+    input:focus { border-color: var(--accent); }
+    .btn {
+      font: inherit; font-size: 13px; font-weight: 700; border-radius: 12px;
+      padding: 10px 15px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); cursor: pointer; transition: transform .12s, opacity .2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff; border: none; box-shadow: 0 8px 20px rgba(249,115,22,0.28);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    main { max-width: 920px; margin: 0 auto; padding: 18px 16px; display: grid; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(249,115,22,0.14), rgba(20,184,166,0.06)), var(--surface);
+      border: 1px solid rgba(249,115,22,0.25);
+    }
+    .grid-2 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media(min-width: 680px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .muted { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      backdrop-filter: blur(18px); background: rgba(18,22,33,0.92);
+      border-top: 1px solid var(--border); padding: 8px 6px 10px;
+    }
+    body.light .bottom-nav { background: rgba(255,255,255,0.94); }
+    .bottom-inner { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted);
+      font: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 4px;
+      border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60; background: rgba(5,7,11,0.82);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .tabs-inline { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tabs-inline button { flex: 1; }
+    .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 14px; font-size: 13.5px; }
+    .sos-box { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); border-radius: 14px; padding: 12px 14px; font-size: 13px; }
   </style>
 </head>
 <body>
-  <div id="ageGate" class="modal">
-    <div class="card" style="max-width:420px;width:100%;">
-      <span class="badge">18+ INDIA ONLY</span>
-      <h2 style="margin:10px 0 6px;">BOYSTRIBE</h2>
-      <p class="muted">Find Your Space. Build Your Tribe. — Rooms, PGs, Open Chat, Help Drop, News &amp; Jobs.</p>
-      <label style="display:flex;gap:8px;align-items:flex-start;margin:14px 0;font-size:13px;">
-        <input type="checkbox" id="ageCheck" />
-        <span>I confirm I am 18 years or older (self-declaration only; not legally verified ID).</span>
-      </label>
-      <button class="primary" style="width:100%;padding:11px;" onclick="enterApp()">Continue as BT-IND-000001</button>
+
+  <!-- AUTH / ACCOUNT MODAL (LOGIN + SIGNUP + 18+ DECLARATION) -->
+  <div id="authModal" class="modal-bg">
+    <div class="card" style="max-width:440px;width:100%;">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="pill">18+ INDIA YOUTH PLATFORM</span>
+        <span class="muted" style="font-size:12px;">Katraj • Pune</span>
+      </div>
+      <h2 style="margin:4px 0;">Welcome to BOYSTRIBE</h2>
+      <p class="muted" style="margin-top:0;">Create your account to get your unique <strong>BT-IND-000001+</strong> member ID, post rooms, and join open chat.</p>
+
+      <div class="tabs-inline">
+        <button id="tabSignupBtn" class="btn btn-primary" onclick="toggleAuthMode('signup')">Create Account</button>
+        <button id="tabLoginBtn" class="btn" onclick="toggleAuthMode('login')">Login</button>
+      </div>
+
+      <div style="display:grid;gap:10px;">
+        <div id="signupOnlyFields" style="display:grid;gap:10px;">
+          <input id="authName" placeholder="Your Display Name (e.g. Kamlesh Wagh)" />
+          <input id="authCity" value="Pune" placeholder="City (e.g. Pune / Mumbai)" />
+        </div>
+        <input id="authEmail" type="email" placeholder="Email Address" />
+        <input id="authPass" type="password" placeholder="Password (min 6 characters)" />
+        <label style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-top:2px;">
+          <input type="checkbox" id="ageConfirm" style="width:auto;margin-top:2px;" />
+          <span>I confirm I am 18 years or older (self-declaration only; not legally verified government ID).</span>
+        </label>
+        <button id="authSubmitBtn" class="btn btn-primary" style="width:100%;padding:12px;" onclick="handleAuth()">Create Account &amp; Generate ID</button>
+        <button class="btn" style="width:100%;font-size:12px;" onclick="continueGuest()">Browse as Guest (Read-Only)</button>
+      </div>
+      <p id="authError" style="color:#f87171;font-size:12.5px;margin:10px 0 0;"></p>
     </div>
   </div>
 
   <header>
-    <div class="brand">BOYS<span>TRIBE</span></div>
-    <div class="controls">
-      <span class="badge" id="dbStatus">Connecting...</span>
-      <select id="langSel" onchange="setLang(this.value)">
-        <option value="en">EN</option>
-        <option value="mr">मराठी</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-      <button onclick="document.body.classList.toggle('light')">Theme</button>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo-mark">BT</div>
+        <div>BOYSTRIBE</div>
+      </div>
+      <div class="controls">
+        <span class="pill ok" id="memberBadge">Guest Mode</span>
+        <select id="langSelect" onchange="changeLang(this.value)">
+          <option value="en">EN</option>
+          <option value="mr">मराठी</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button class="btn btn-sm" onclick="toggleTheme()">Theme</button>
+        <button class="btn btn-sm btn-primary" id="headerAuthBtn" onclick="openAuthModal()">Login / Sign Up</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section id="tab-home" class="tab">
-      <div class="card">
-        <span class="badge">KATRAJ • PUNE • INDIA</span>
-        <h2 id="heroTitle" style="margin:8px 0 4px;">Find Your Space. Build Your Tribe.</h2>
-        <p class="muted" id="heroSub">Connect with 18+ students &amp; young men for rooms, PGs, open chat, and local help.</p>
+    <!-- HOME TAB -->
+    <section id="view-home" class="view">
+      <div class="card hero">
+        <div class="row">
+          <span class="pill">FIND YOUR SPACE • BUILD YOUR TRIBE</span>
+          <span class="muted" id="dbBadge">Connecting DB...</span>
+        </div>
+        <h1 id="heroTitle" style="margin:10px 0 6px;font-size:26px;">Find Your Space. Build Your Tribe.</h1>
+        <p class="muted" id="heroSub" style="margin-bottom:16px;">Verified-intent 18+ community for Pune &amp; Maharashtra students — rooms, PGs, open chat, help drop, news, and jobs.</p>
+        <div class="row" style="justify-content:flex-start;">
+          <button class="btn btn-primary" onclick="goTab('rooms')">Explore Rooms &amp; PGs</button>
+          <button class="btn" onclick="goTab('chat')">Open Community Chat</button>
+        </div>
       </div>
-      <div class="grid2">
-        <div class="card"><strong>Room &amp; PG Finder</strong><p class="muted">Live listings from Katraj, Bharati Vidyapeeth &amp; Pune.</p><button class="primary" onclick="switchTab('rooms')">Explore Rooms</button></div>
-        <div class="card"><strong>Open Chat</strong><p class="muted">Live community chat with multilingual bad-word protection.</p><button class="primary" onclick="switchTab('chat')">Join Chat</button></div>
-        <div class="card"><strong>Help Drop</strong><p class="muted">Nearby assistance within 2–25 km radius.</p><button class="primary" onclick="switchTab('help')">Open Help Drop</button></div>
-        <div class="card"><strong>Hot News &amp; Jobs</strong><p class="muted">Student updates, part-time &amp; entry-level openings.</p><button class="primary" onclick="switchTab('news')">View Updates</button></div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <span class="pill">ROOMS &amp; PGs</span>
+          <h3 style="margin:10px 0 4px;">Zero-Brokerage Student Stays</h3>
+          <p class="muted">Compare monthly rent, available beds, and locality around Katraj, Bharati Vidyapeeth, and Pune.</p>
+          <button class="btn btn-sm" onclick="goTab('rooms')">Open Room Finder →</button>
+        </div>
+        <div class="card">
+          <span class="pill">OPEN CHAT</span>
+          <h3 style="margin:10px 0 4px;">Moderated Youth Rooms</h3>
+          <p class="muted">Real-time discussions with automatic English, Marathi &amp; Hindi profanity filtering.</p>
+          <button class="btn btn-sm" onclick="goTab('chat')">Join Open Chat →</button>
+        </div>
+        <div class="card">
+          <span class="pill">HELP DROP</span>
+          <h3 style="margin:10px 0 4px;">2–25 km Local Support</h3>
+          <p class="muted">Ask nearby peers for shifting help, college guidance, or safe local directions.</p>
+          <button class="btn btn-sm" onclick="goTab('help')">Request Help →</button>
+        </div>
+        <div class="card">
+          <span class="pill">ACCOUNT &amp; ID</span>
+          <h3 style="margin:10px 0 4px;">Member Profile &amp; Safety</h3>
+          <p class="muted">Manage your BT-IND-000001+ identity, privacy settings, and 18+ community rules.</p>
+          <button class="btn btn-sm" onclick="goTab('profile')">Open Account →</button>
+        </div>
       </div>
     </section>
 
-    <section id="tab-rooms" class="tab hidden">
+    <!-- ROOMS TAB -->
+    <section id="view-rooms" class="view hidden">
       <div class="card">
-        <h3 style="margin-top:0;">Post a Room / PG (Live to Supabase)</h3>
-        <div class="grid2">
-          <input id="rTitle" placeholder="Title (e.g. 2 BHK near Bharati Vidyapeeth)" />
-          <input id="rArea" placeholder="Area (e.g. Katraj, Pune)" />
-          <input id="rRent" type="number" placeholder="Monthly Rent ₹ (e.g. 5500)" />
+        <div class="row">
+          <h3 style="margin:0;">Post a Room or PG</h3>
+          <span class="muted">Exact address stays private</span>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <input id="rTitle" placeholder="Title (e.g. 2 BHK Shared near Katraj Dairy)" />
+          <input id="rArea" placeholder="Area / Landmark (e.g. Katraj, Pune)" />
+          <input id="rRent" type="number" placeholder="Monthly Rent ₹ (e.g. 5000)" />
           <input id="rBeds" type="number" placeholder="Available Beds (e.g. 2)" />
-          <input id="rPhone" placeholder="Owner Phone (Hidden by default)" />
-          <button class="primary" onclick="addRoom()">Publish Listing</button>
         </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="createRoom()">Publish Room Listing</button>
       </div>
-      <div id="roomsList" class="grid2"></div>
+      <div id="roomsContainer" class="grid-2" style="margin-top:14px;"></div>
     </section>
 
-    <section id="tab-chat" class="tab hidden">
+    <!-- CHAT TAB -->
+    <section id="view-chat" class="view hidden">
       <div class="card">
-        <h3 style="margin-top:0;">Pune Youth Open Chat</h3>
-        <div id="chatBox" style="max-height:280px;overflow-y:auto;display:grid;gap:8px;margin-bottom:12px;"></div>
+        <div class="row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Pune Students Open Chat</h3>
+          <span class="pill">Auto-Moderated</span>
+        </div>
+        <div id="chatMessages" style="max-height:320px;overflow-y:auto;display:grid;gap:8px;margin-bottom:12px;"></div>
         <div style="display:flex;gap:8px;">
-          <input id="chatInput" style="flex:1;" placeholder="Type a message (profanity auto-masked)..." />
-          <button class="primary" onclick="sendChat()">Send</button>
+          <input id="chatText" placeholder="Write a message to the tribe..." />
+          <button class="btn btn-primary" onclick="postChat()">Send</button>
         </div>
       </div>
     </section>
 
-    <section id="tab-help" class="tab hidden">
-      <div class="sos"><strong>Emergency Note:</strong> For life-threatening or medical emergencies in India, call <strong>112</strong> immediately.</div>
+    <!-- HELP DROP TAB -->
+    <section id="view-help" class="view hidden">
+      <div class="sos-box">
+        <strong>Safety &amp; Emergency:</strong> BOYSTRIBE is a community board, not an emergency responder. In any medical or life-threatening emergency in India, dial <strong>112</strong> immediately.
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h3 style="margin-top:0;">Post a Help Drop</h3>
+        <div class="grid-2">
+          <input id="hTitle" placeholder="Describe what help you need" />
+          <input id="hArea" placeholder="Approximate Area (e.g. Bharati Vidyapeeth Gate)" />
+          <select id="hCat" style="width:100%;">
+            <option>Room / Shifting Help</option>
+            <option>College / Admission Query</option>
+            <option>Local Area Guidance</option>
+            <option>Skill / Job Referral</option>
+          </select>
+          <button class="btn btn-primary" onclick="createHelp()">Post Help Request</button>
+        </div>
+      </div>
+      <div id="helpContainer" class="grid-2" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- PROFILE & ACCOUNT TAB -->
+    <section id="view-profile" class="view hidden">
       <div class="card">
-        <h3 style="margin-top:0;">Post Help Drop Request</h3>
-        <div class="grid2">
-          <input id="hTitle" placeholder="What help do you need?" />
-          <input id="hArea" placeholder="Area (e.g. Katraj Chowk)" />
-          <select id="hCat"><option>Room / Shifting</option><option>College / Exam Info</option><option>Local Directions</option><option>Job Referral</option></select>
-          <button class="primary" onclick="addHelp()">Post Help Request</button>
+        <span class="pill">MEMBER IDENTITY</span>
+        <h2 id="profName" style="margin:10px 0 4px;">Guest User</h2>
+        <p class="muted" id="profMeta">Sign up or log in to generate your unique BT-IND-000001+ ID.</p>
+        <div class="row" style="margin-top:14px;justify-content:flex-start;">
+          <button class="btn btn-primary" id="profLoginBtn" onclick="openAuthModal()">Create Account / Login</button>
+          <button class="btn hidden" id="profLogoutBtn" onclick="logoutUser()">Logout</button>
         </div>
       </div>
-      <div id="helpList" class="grid2"></div>
-    </section>
-
-    <section id="tab-news" class="tab hidden">
-      <div class="card"><span class="badge">HOT NEWS</span><h4>Pune University &amp; Hostel Admission Updates</h4><p class="muted">Always verify official circulars before paying any deposit or registration fee.</p></div>
-      <div class="card"><span class="badge">JOBS</span><h4>Part-Time &amp; Fresher Roles — Katraj / Swargate</h4><p class="muted">Retail, delivery ops, video editing, and customer support openings. Never pay money to apply.</p></div>
+      <div class="card" style="margin-top:14px;">
+        <h3 style="margin-top:0;">Legal, Privacy &amp; 18+ Policy</h3>
+        <p class="muted">• <strong>18+ Only:</strong> Age confirmation is self-declared and not legally verified ID.<br>• <strong>Privacy First:</strong> Personal phone numbers and exact home addresses are never exposed publicly without your consent.<br>• <strong>Zero Fake Claims:</strong> All room listings and member IDs come directly from real user actions.</p>
+      </div>
     </section>
   </main>
 
-  <nav class="bottom">
-    <button class="active" data-t="home" onclick="switchTab('home')">Home</button>
-    <button data-t="rooms" onclick="switchTab('rooms')">Rooms</button>
-    <button data-t="chat" onclick="switchTab('chat')">Chat</button>
-    <button data-t="help" onclick="switchTab('help')">Help</button>
-    <button data-t="news" onclick="switchTab('news')">News/Jobs</button>
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button class="nav-btn active" data-tab="home" onclick="goTab('home')">Home</button>
+      <button class="nav-btn" data-tab="rooms" onclick="goTab('rooms')">Rooms</button>
+      <button class="nav-btn" data-tab="chat" onclick="goTab('chat')">Chat</button>
+      <button class="nav-btn" data-tab="help" onclick="goTab('help')">Help</button>
+      <button class="nav-btn" data-tab="profile" onclick="goTab('profile')">Account</button>
+    </div>
   </nav>
 
   <script>
@@ -131,72 +304,165 @@
     const SUPABASE_KEY = 'sb_publishable_b63OtA1KzAtUo22z0jgJRw_kwrDOm-B';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const copy = {
-      en: { heroTitle: 'Find Your Space. Build Your Tribe.', heroSub: 'Connect with 18+ students & young men for rooms, PGs, open chat, and local help.' },
-      mr: { heroTitle: 'तुमची जागा शोधा. तुमचा समुदाय घडवा.', heroSub: 'रूम, PG, ओपन चॅट आणि स्थानिक मदतीसाठी १८+ विद्यार्थी आणि तरुणांशी जोडा.' },
-      hi: { heroTitle: 'अपनी जगह खोजें। अपना ट्राइब बनाएं।', heroSub: 'रूम, PG, ओपन चैट और स्थानीय मदद के लिए 18+ छात्रों और युवाओं से जुड़ें।' }
-    };
-    function setLang(l){
-      document.getElementById('heroTitle').textContent = copy[l].heroTitle;
-      document.getElementById('heroSub').textContent = copy[l].heroSub;
-    }
-    function enterApp(){
-      if(!document.getElementById('ageCheck').checked){ alert('Please confirm you are 18+ first.'); return; }
-      document.getElementById('ageGate').classList.add('hidden');
-      loadAll();
-    }
-    function switchTab(t){
-      document.querySelectorAll('.tab').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + t).classList.remove('hidden');
-      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.toggle('active', b.dataset.t === t));
-    }
-    function cleanText(str){
-      return str.replace(/\b(bc|mc|bsdk|chutiya|gandu|madarchod|behenchod|fuck|shit|bitch)\b/gi, '***');
-    }
-    async function loadAll(){
-      const { data: rooms, error } = await sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(20);
-      document.getElementById('dbStatus').textContent = error ? 'SQL Pending' : 'Supabase Live';
-      const rl = document.getElementById('roomsList');
-      rl.innerHTML = (rooms && rooms.length) ? rooms.map(r => `
-        <div class="card"><span class="badge">${r.area}</span><h4>${r.title}</h4><p class="muted">₹${r.monthly_rent_inr}/mo • ${r.available_beds} bed(s)</p></div>
-      `).join('') : '<div class="card muted">No rooms posted yet. Add the first one above!</div>';
+    let authMode = 'signup';
+    let currentUser = null;
+    let currentProfile = null;
 
-      const { data: msgs } = await sb.from('chat_messages').select('*').order('created_at', { ascending: true }).limit(30);
-      document.getElementById('chatBox').innerHTML = (msgs && msgs.length) ? msgs.map(m => `
-        <div style="background:var(--soft);padding:8px 10px;border-radius:10px;font-size:13px;"><strong>${m.sender_code}:</strong> ${m.body}</div>
-      `).join('') : '<div class="muted">No messages yet. Say hello to Pune tribe!</div>';
+    const i18n = {
+      en: { heroTitle: 'Find Your Space. Build Your Tribe.', heroSub: 'Verified-intent 18+ community for Pune & Maharashtra students — rooms, PGs, open chat, help drop, news, and jobs.' },
+      mr: { heroTitle: 'तुमची जागा शोधा. तुमचा समुदाय घडवा.', heroSub: 'पुणे आणि महाराष्ट्रातील १८+ विद्यार्थी व तरुणांसाठी रूम, PG, ओपन चॅट आणि स्थानिक मदत प्लॅटफॉर्म.' },
+      hi: { heroTitle: 'अपनी जगह खोजें। अपना ट्राइब बनाएं।', heroSub: 'पुणे और महाराष्ट्र के 18+ छात्रों और युवाओं के लिए रूम, PG, ओपन चैट और स्थानीय मदद प्लेटफॉर्म।' }
+    };
+
+    function changeLang(l) {
+      document.getElementById('heroTitle').textContent = i18n[l].heroTitle;
+      document.getElementById('heroSub').textContent = i18n[l].heroSub;
+    }
+    function toggleTheme() { document.body.classList.toggle('light'); }
+    function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); }
+    function continueGuest() {
+      if (!document.getElementById('ageConfirm').checked) {
+        document.getElementById('authError').textContent = 'Please tick the 18+ confirmation checkbox first.';
+        return;
+      }
+      document.getElementById('authModal').classList.add('hidden');
+      loadData();
+    }
+    function toggleAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('signupOnlyFields').classList.toggle('hidden', mode === 'login');
+      document.getElementById('tabSignupBtn').className = mode === 'signup' ? 'btn btn-primary' : 'btn';
+      document.getElementById('tabLoginBtn').className = mode === 'login' ? 'btn btn-primary' : 'btn';
+      document.getElementById('authSubmitBtn').textContent = mode === 'signup' ? 'Create Account & Generate ID' : 'Login to BOYSTRIBE';
+      document.getElementById('authError').textContent = '';
+    }
+
+    async function handleAuth() {
+      const errEl = document.getElementById('authError');
+      errEl.textContent = '';
+      if (!document.getElementById('ageConfirm').checked) {
+        errEl.textContent = 'You must confirm that you are 18+ years old.';
+        return;
+      }
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPass').value;
+      if (!email || password.length < 6) {
+        errEl.textContent = 'Enter a valid email and at least 6-character password.';
+        return;
+      }
+
+      if (authMode === 'signup') {
+        const display_name = document.getElementById('authName').value.trim() || 'Tribe Member';
+        const city = document.getElementById('authCity').value.trim() || 'Pune';
+        const { data, error } = await sb.auth.signUp({ email, password });
+        if (error) { errEl.textContent = error.message; return; }
+        if (data.user) {
+          await sb.from('profiles').upsert([{ id: data.user.id, display_name, city, age_declared_18_plus: true }]);
+        }
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) { errEl.textContent = error.message; return; }
+      }
+      await syncUser();
+      document.getElementById('authModal').classList.add('hidden');
+      loadData();
+    }
+
+    async function syncUser() {
+      const { data: { user } } = await sb.auth.getUser();
+      currentUser = user;
+      if (user) {
+        const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).single();
+        currentProfile = prof;
+        const code = prof?.member_code || 'BT-IND-MEMBER';
+        document.getElementById('memberBadge').textContent = code;
+        document.getElementById('headerAuthBtn').textContent = prof?.display_name || 'Account';
+        document.getElementById('profName').textContent = `${prof?.display_name || user.email} (${code})`;
+        document.getElementById('profMeta').textContent = `Email: ${user.email} • City: ${prof?.city || 'Pune'} • 18+ Declared`;
+        document.getElementById('profLoginBtn').classList.add('hidden');
+        document.getElementById('profLogoutBtn').classList.remove('hidden');
+        document.getElementById('authModal').classList.add('hidden');
+      } else {
+        currentProfile = null;
+        document.getElementById('memberBadge').textContent = 'Guest Mode';
+        document.getElementById('headerAuthBtn').textContent = 'Login / Sign Up';
+        document.getElementById('profName').textContent = 'Guest User';
+        document.getElementById('profMeta').textContent = 'Sign up or log in to generate your unique BT-IND-000001+ ID.';
+        document.getElementById('profLoginBtn').classList.remove('hidden');
+        document.getElementById('profLogoutBtn').classList.add('hidden');
+      }
+    }
+
+    async function logoutUser() {
+      await sb.auth.signOut();
+      await syncUser();
+    }
+
+    function goTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('view-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    }
+
+    function filterBadWords(t) {
+      return t.replace(/\b(bc|mc|bsdk|chutiya|gandu|madarchod|behenchod|fuck|shit|bitch)\b/gi, '***');
+    }
+
+    async function loadData() {
+      const { data: rooms, error } = await sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(24);
+      document.getElementById('dbBadge').textContent = error ? 'DB Setup Pending' : 'Supabase Connected';
+      document.getElementById('roomsContainer').innerHTML = (rooms && rooms.length)
+        ? rooms.map(r => `<div class="card"><span class="pill">${r.area}</span><h3 style="margin:8px 0 4px;">${r.title}</h3><p class="muted">₹${r.monthly_rent_inr}/month • ${r.available_beds} bed(s) available</p></div>`).join('')
+        : '<div class="card muted">No rooms listed yet. Be the first member to publish one above!</div>';
+
+      const { data: msgs } = await sb.from('chat_messages').select('*').order('created_at', { ascending: true }).limit(40);
+      document.getElementById('chatMessages').innerHTML = (msgs && msgs.length)
+        ? msgs.map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('')
+        : '<div class="muted">No messages yet. Start the Pune student conversation!</div>';
 
       const { data: helps } = await sb.from('help_requests').select('*').order('created_at', { ascending: false }).limit(20);
-      document.getElementById('helpList').innerHTML = (helps && helps.length) ? helps.map(h => `
-        <div class="card"><span class="badge">${h.category} • ${h.area}</span><h4>${h.title}</h4></div>
-      `).join('') : '<div class="card muted">No help requests yet.</div>';
+      document.getElementById('helpContainer').innerHTML = (helps && helps.length)
+        ? helps.map(h => `<div class="card"><span class="pill">${h.category} • ${h.area}</span><h3 style="margin:8px 0 0;">${h.title}</h3></div>`).join('')
+        : '<div class="card muted">No open help requests right now.</div>';
     }
-    async function addRoom(){
+
+    async function createRoom() {
+      if (!currentUser) { alert('Please Create Account or Login first to post a room.'); openAuthModal(); return; }
       const title = document.getElementById('rTitle').value.trim();
       const area = document.getElementById('rArea').value.trim();
       const monthly_rent_inr = parseInt(document.getElementById('rRent').value, 10);
       const available_beds = parseInt(document.getElementById('rBeds').value || '1', 10);
-      if(!title || !area || !monthly_rent_inr){ alert('Fill title, area and rent.'); return; }
+      if (!title || !area || !monthly_rent_inr) { alert('Please fill title, area, and monthly rent.'); return; }
       await sb.from('room_listings').insert([{ title, area, monthly_rent_inr, available_beds }]);
       document.getElementById('rTitle').value = '';
-      loadAll();
+      loadData();
     }
-    async function sendChat(){
-      const raw = document.getElementById('chatInput').value.trim();
-      if(!raw) return;
-      await sb.from('chat_messages').insert([{ sender_code: 'BT-IND-000001', sender_name: 'Member', body: cleanText(raw) }]);
-      document.getElementById('chatInput').value = '';
-      loadAll();
+
+    async function postChat() {
+      if (!currentUser) { alert('Please Create Account or Login first to send messages.'); openAuthModal(); return; }
+      const raw = document.getElementById('chatText').value.trim();
+      if (!raw) return;
+      await sb.from('chat_messages').insert([{
+        sender_code: currentProfile?.member_code || 'BT-IND-MEMBER',
+        sender_name: currentProfile?.display_name || 'Member',
+        body: filterBadWords(raw)
+      }]);
+      document.getElementById('chatText').value = '';
+      loadData();
     }
-    async function addHelp(){
+
+    async function createHelp() {
+      if (!currentUser) { alert('Please Create Account or Login first to post a help request.'); openAuthModal(); return; }
       const title = document.getElementById('hTitle').value.trim();
       const area = document.getElementById('hArea').value.trim();
       const category = document.getElementById('hCat').value;
-      if(!title || !area){ alert('Fill help details and area.'); return; }
+      if (!title || !area) { alert('Please enter help details and area.'); return; }
       await sb.from('help_requests').insert([{ title, area, category }]);
       document.getElementById('hTitle').value = '';
-      loadAll();
+      loadData();
     }
+
+    syncUser().then(loadData);
   </script>
 </body>
 </html>
