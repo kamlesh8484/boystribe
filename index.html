@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOYSTRIBE — Find Your Space. Build Your Tribe.</title>
-  <meta name="description" content="BOYSTRIBE — 18+ student community for PG & Hostel listings, study communities, mutual-follow private chat, and live student news & jobs." />
+  <meta name="description" content="BOYSTRIBE — 18+ student community for PG & Hostel listings, Mess/Tiffin, Roommate Match, Student Market, study communities, mutual-follow private chat, and live student news & jobs." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -45,28 +45,15 @@
     }
     h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
 
-    /* MOTION GRAPHICS: AMBIENT FLOATING GLOW & KEYFRAMES */
-    .ambient-bg {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-    }
+    /* MOTION GRAPHICS */
+    .ambient-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
     .orb {
       position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.42;
       animation: floatOrb 12s ease-in-out infinite alternate;
     }
-    .orb-1 {
-      width: 340px; height: 340px; top: -80px; left: -60px;
-      background: radial-gradient(circle, rgba(249,115,22,0.55), transparent 70%);
-    }
-    .orb-2 {
-      width: 380px; height: 380px; top: 18%; right: -100px;
-      background: radial-gradient(circle, rgba(20,184,166,0.45), transparent 70%);
-      animation-delay: -4s;
-    }
-    .orb-3 {
-      width: 300px; height: 300px; bottom: 80px; left: 22%;
-      background: radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%);
-      animation-delay: -8s;
-    }
+    .orb-1 { width: 340px; height: 340px; top: -80px; left: -60px; background: radial-gradient(circle, rgba(249,115,22,0.55), transparent 70%); }
+    .orb-2 { width: 380px; height: 380px; top: 18%; right: -100px; background: radial-gradient(circle, rgba(20,184,166,0.45), transparent 70%); animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; bottom: 80px; left: 22%; background: radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%); animation-delay: -8s; }
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(24px, -28px) scale(1.08); }
@@ -95,7 +82,7 @@
       border-bottom: 1px solid var(--border); padding: 10px 14px;
     }
     body.light header { background: rgba(255,255,255,0.92); }
-    .nav-wrap { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .nav-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-group { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
       width: 35px; height: 35px; border-radius: 10px; border: 1px solid var(--border);
@@ -103,11 +90,7 @@
       cursor: pointer; display: grid; place-items: center; transition: transform 0.16s ease, background 0.16s ease;
     }
     .icon-btn:hover { transform: scale(1.06); background: var(--surface-3); }
-    .icon-btn:active { transform: scale(0.94); }
-    .brand {
-      display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px;
-      cursor: pointer; user-select: none;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; cursor: pointer; user-select: none; }
     .logo-mark {
       width: 32px; height: 32px; border-radius: 9px;
       background: linear-gradient(135deg, #f97316, #ea580c);
@@ -119,16 +102,16 @@
     /* DRAWER */
     .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(4,6,10,0.74); backdrop-filter: blur(4px); }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 75;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 285px; z-index: 75;
       background: var(--surface); border-right: 1px solid var(--border);
       padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
       animation: slideUpFade 0.22s ease;
     }
     .drawer-item {
       display: flex; align-items: center; justify-content: space-between;
-      width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px;
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
       border: 1px solid transparent; background: transparent; color: var(--text);
-      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.18s ease;
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.18s ease;
     }
     .drawer-item:hover, .drawer-item.active {
       background: var(--accent-soft); color: var(--accent);
@@ -148,30 +131,21 @@
       border-radius: 12px; padding: 10px 12px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     select.compact { width: auto; padding: 6px 9px; font-size: 12px; font-weight: 600; }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.16);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.16); }
     .btn {
       font: inherit; font-size: 13px; font-weight: 700; border-radius: 12px;
       padding: 10px 14px; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); cursor: pointer; transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease;
+      color: var(--text); cursor: pointer; transition: transform 0.15s ease, background 0.18s ease;
     }
     .btn:hover { background: var(--surface-3); transform: translateY(-1px); }
-    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none;
-      box-shadow: 0 8px 20px rgba(249,115,22,0.28);
-    }
-    .btn-teal {
-      background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none;
-      box-shadow: 0 8px 20px rgba(20,184,166,0.24);
-    }
+    .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; box-shadow: 0 8px 20px rgba(249,115,22,0.28); }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; box-shadow: 0 8px 20px rgba(20,184,166,0.24); }
     .btn-whatsapp { background: #22c55e; color: #052e16; border: none; font-weight: 800; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
     .link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
 
-    main { max-width: 1020px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
       padding: 18px; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
@@ -194,13 +168,11 @@
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .hidden { display: none !important; }
 
-    /* ROOM CARD */
     .room-card { cursor: pointer; }
     .room-card:hover { transform: translateY(-3px); border-color: rgba(249,115,22,0.48); }
     .room-title-big { font-size: 18px; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
     .room-addr-small { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
 
-    /* AVATAR GRID */
     .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
     .avatar-opt {
       background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px;
@@ -213,18 +185,16 @@
       display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff;
     }
 
-    /* PROGRESS BAR */
     .progress-wrap { width: 100%; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #f97316, #14b8a6); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
       backdrop-filter: blur(18px); background: rgba(17,22,34,0.95);
       border-top: 1px solid var(--border); padding: 8px 6px;
     }
     body.light .bottom-nav { background: rgba(255,255,255,0.96); }
-    .bottom-inner { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .bottom-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
       font: inherit; font-size: 11.5px; font-weight: 700; padding: 8px 4px;
@@ -232,7 +202,6 @@
     }
     .nav-btn.active { color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
 
-    /* MODALS */
     .modal-bg {
       position: fixed; inset: 0; z-index: 80; background: rgba(4,6,10,0.88);
       backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px;
@@ -241,14 +210,13 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       padding: 20px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
     }
-    .tabs-inline { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tabs-inline button { flex: 1; }
+    .tabs-inline { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tabs-inline button { flex: 1; min-width: 110px; }
     .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; animation: slideUpFade 0.2s ease; }
   </style>
 </head>
 <body>
 
-  <!-- MOTION GRAPHICS AMBIENT BACKGROUND -->
   <div class="ambient-bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -265,6 +233,7 @@
     <p id="t_drawerTag" class="muted" style="margin:0 0 8px;font-size:12px;">18+ Student Network</p>
     <button class="drawer-item active" data-tab="home" onclick="goTab('home')"><span id="t_mHome">Home Hub</span> <span>→</span></button>
     <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')"><span id="t_mRooms">Rooms &amp; PG Directory</span> <span>→</span></button>
+    <button class="drawer-item" data-tab="extras" onclick="goTab('extras')"><span id="t_mExtras">Mess • Roommate • Market</span> <span>→</span></button>
     <button class="drawer-item" data-tab="chat" onclick="goTab('chat')"><span id="t_mChat">Communities &amp; Private Chat</span> <span>→</span></button>
     <button class="drawer-item" data-tab="news" onclick="goTab('news')"><span id="t_mNews">Auto News &amp; Jobs Feed</span> <span>→</span></button>
     <button class="drawer-item" data-tab="profile" onclick="goTab('profile')"><span id="t_mProfile">My Profile &amp; Avatars</span> <span>→</span></button>
@@ -328,7 +297,7 @@
     </div>
   </div>
 
-  <!-- POST-LOGIN OPTIONAL PROFILE COMPLETION POPUP (1% TO 100%) -->
+  <!-- POST-LOGIN OPTIONAL PROFILE COMPLETION POPUP -->
   <div id="completeProfileModal" class="modal-bg hidden">
     <div class="modal-card">
       <div class="row">
@@ -358,12 +327,15 @@
     </div>
   </div>
 
-  <!-- ROOM FULL DETAIL WINDOW + DIRECT CONTACT & WHATSAPP -->
+  <!-- ROOM FULL DETAIL WINDOW + SAVE BOOKMARK + DIRECT CONTACT & WHATSAPP -->
   <div id="roomDetailModal" class="modal-bg hidden">
     <div class="modal-card" style="max-width:540px;">
       <div class="row" style="margin-bottom:8px;">
         <span class="pill" id="detTypeBadge">PG / Hostel</span>
-        <button class="btn btn-sm" onclick="closeRoomDetail()" id="t_backRoomsBtn">← Back to Rooms</button>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-teal" id="saveRoomBookmarkBtn" onclick="toggleSaveRoom()">☆ Save</button>
+          <button class="btn btn-sm" onclick="closeRoomDetail()" id="t_backRoomsBtn">← Back</button>
+        </div>
       </div>
 
       <h2 id="detTitle" style="margin:6px 0 4px;font-size:22px;">Room Name</h2>
@@ -405,7 +377,7 @@
     </div>
   </div>
 
-  <!-- TOP HEADER WITH BACK BUTTON & CLICKABLE LOGO -->
+  <!-- HEADER -->
   <header>
     <div class="nav-wrap">
       <div class="brand-group">
@@ -430,7 +402,7 @@
   </header>
 
   <main>
-    <!-- 1. CREATIVE HOME VIEW -->
+    <!-- 1. HOME VIEW -->
     <section id="view-home" class="view">
       <div class="card creative-hero">
         <div class="row">
@@ -439,34 +411,37 @@
         </div>
         <h1 id="heroTitle" style="margin:12px 0 6px;font-size:28px;line-height:1.18;">Find Your Space.
 Build Your Tribe.</h1>
-        <p id="heroSub" class="muted" style="margin-bottom:16px;max-width:620px;">Verified PGs &amp; Hostels, study communities, mutual-follow private chat, and live student news &amp; jobs.</p>
+        <p id="heroSub" class="muted" style="margin-bottom:16px;max-width:640px;">Verified PGs &amp; Hostels, Mess &amp; Tiffin, Roommate Match, Student Market, study communities, and live student news &amp; jobs.</p>
         <div class="row" style="justify-content:flex-start;">
           <button class="btn btn-primary" onclick="goTab('rooms')" id="t_ctaRooms">Explore Rooms &amp; PGs</button>
-          <button class="btn btn-teal" onclick="goTab('chat')" id="t_ctaChat">Join Communities</button>
-          <button class="btn" onclick="goTab('news')" id="t_ctaNews">Live News &amp; Jobs</button>
+          <button class="btn btn-teal" onclick="goTab('extras')" id="t_ctaExtras">Mess • Roommate • Market</button>
+          <button class="btn" onclick="goTab('chat')" id="t_ctaChat">Join Communities</button>
         </div>
       </div>
 
       <div class="grid-3">
         <div class="stat-box"><span class="muted" id="t_statRoomsLbl">Active Rooms &amp; PGs</span><h2 id="statRooms" style="margin:4px 0 0;">0</h2></div>
         <div class="stat-box"><span class="muted" id="t_statCommLbl">Student Communities</span><h2 id="statComm" style="margin:4px 0 0;">10</h2></div>
-        <div class="stat-box"><span class="muted" id="t_statNewsLbl">Live News &amp; Jobs</span><h2 id="statNews" style="margin:4px 0 0;">Live</h2></div>
+        <div class="stat-box"><span class="muted" id="t_statSavedLbl">Saved Rooms</span><h2 id="statSaved" style="margin:4px 0 0;">0</h2></div>
       </div>
 
       <div class="grid-2">
-        <div class="card"><span class="pill" id="t_c1Badge">ROOMS &amp; PGs</span><h3 id="t_c1Title" style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p id="t_c1Desc" class="muted">Filter by area &amp; rent, inspect full details, and message owners on WhatsApp.</p><button class="btn btn-sm" onclick="goTab('rooms')" id="t_c1Btn">Browse Rooms →</button></div>
-        <div class="card"><span class="pill" id="t_c2Badge">STUDENT COMMUNITIES</span><h3 id="t_c2Title" style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p id="t_c2Desc" class="muted">Join study communities + unlock private chat when both follow each other.</p><button class="btn btn-sm" onclick="goTab('chat')" id="t_c2Btn">Open Chat →</button></div>
-        <div class="card"><span class="pill" id="t_c3Badge">AUTO NEWS &amp; JOBS</span><h3 id="t_c3Title" style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p id="t_c3Desc" class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')" id="t_c3Btn">Open Feed →</button></div>
-        <div class="card"><span class="pill" id="t_c4Badge">AVATAR PROFILE</span><h3 id="t_c4Title" style="margin:10px 0 4px;">5 Custom Avatars &amp; 100% Bar</h3><p id="t_c4Desc" class="muted">Pick your BOYSTRIBE avatar and track your profile completion score.</p><button class="btn btn-sm" onclick="goTab('profile')" id="t_c4Btn">Open Profile →</button></div>
+        <div class="card"><span class="pill" id="t_c1Badge">ROOMS &amp; PGs</span><h3 id="t_c1Title" style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p id="t_c1Desc" class="muted">Filter by area &amp; rent, bookmark favorites, inspect details, and message owners.</p><button class="btn btn-sm" onclick="goTab('rooms')" id="t_c1Btn">Browse Rooms →</button></div>
+        <div class="card"><span class="pill" id="t_c2Badge">MESS • ROOMMATE • MARKET</span><h3 id="t_c2Title" style="margin:10px 0 4px;">Daily Student Essentials</h3><p id="t_c2Desc" class="muted">Find Mess/Tiffin, match with flatmates, and buy/sell books, cycles &amp; room gear.</p><button class="btn btn-sm" onclick="goTab('extras')" id="t_c2Btn">Open Essentials →</button></div>
+        <div class="card"><span class="pill" id="t_c3Badge">STUDENT COMMUNITIES</span><h3 id="t_c3Title" style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p id="t_c3Desc" class="muted">Join study groups + unlock 1-to-1 private chat on mutual follow.</p><button class="btn btn-sm" onclick="goTab('chat')" id="t_c3Btn">Open Chat →</button></div>
+        <div class="card"><span class="pill" id="t_c4Badge">AUTO NEWS &amp; JOBS</span><h3 id="t_c4Title" style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p id="t_c4Desc" class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')" id="t_c4Btn">Open Feed →</button></div>
       </div>
     </section>
 
-    <!-- 2. ROOMS & PGs VIEW -->
+    <!-- 2. ROOMS VIEW (WITH SAVED FILTER) -->
     <section id="view-rooms" class="view hidden">
       <div class="card">
         <div class="row" style="margin-bottom:10px;">
           <h3 id="t_filterHeading" style="margin:0;">Filter Rooms, PGs &amp; Hostels</h3>
-          <button class="btn btn-sm btn-primary" onclick="document.getElementById('addRoomBox').classList.toggle('hidden')" id="t_postRoomToggle">+ Post New Room</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" id="savedFilterBtn" onclick="toggleSavedOnly()">☆ Saved (<span id="savedCountBtn">0</span>)</button>
+            <button class="btn btn-sm btn-primary" onclick="document.getElementById('addRoomBox').classList.toggle('hidden')" id="t_postRoomToggle">+ Post New Room</button>
+          </div>
         </div>
         <div class="grid-3">
           <input id="filterArea" placeholder="Search name or area..." oninput="renderFilteredRooms()" />
@@ -500,7 +475,54 @@ Build Your Tribe.</h1>
       <div id="roomsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 3. CHAT VIEW -->
+    <!-- 3. MESS • ROOMMATE • STUDENT MARKET VIEW -->
+    <section id="view-extras" class="view hidden">
+      <div class="card">
+        <div class="tabs-inline">
+          <button id="exTabMess" class="btn btn-primary" onclick="switchExtraTab('mess')">Mess &amp; Tiffin</button>
+          <button id="exTabRoommate" class="btn" onclick="switchExtraTab('roommate')">Roommate Match</button>
+          <button id="exTabMarket" class="btn" onclick="switchExtraTab('market')">Buy / Sell Market</button>
+        </div>
+
+        <!-- MESS & TIFFIN -->
+        <div id="extraPanelMess">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <input id="mName" placeholder="Mess / Tiffin Name" />
+            <input id="mArea" placeholder="Area" />
+            <input id="mPrice" type="number" placeholder="Monthly Rate ₹ (e.g. 3200)" />
+            <input id="mPhone" placeholder="Contact / WhatsApp" />
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="addMess()">+ Add Mess / Tiffin</button>
+          <div id="messList" class="grid-2" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- ROOMMATE MATCH -->
+        <div id="extraPanelRoommate" class="hidden">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <input id="rmArea" placeholder="Preferred Area" />
+            <input id="rmBudget" type="number" placeholder="Budget ₹ / month (e.g. 5000)" />
+            <input id="rmHabits" placeholder="Habits (e.g. Non-Smoker, Quiet Study)" />
+            <input id="rmNote" placeholder="Looking for 1 flatmate for 2BHK..." />
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="addRoommatePost()">+ Post Roommate Request</button>
+          <div id="roommateList" class="grid-2" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- BUY / SELL STUDENT MARKET -->
+        <div id="extraPanelMarket" class="hidden">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <input id="mkTitle" placeholder="Item (e.g. Study Table, Mattress, Books, Cycle)" />
+            <input id="mkPrice" type="number" placeholder="Price ₹ (0 for Free)" />
+            <input id="mkArea" placeholder="Area" />
+            <input id="mkPhone" placeholder="Seller Phone / WhatsApp" />
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="addMarketItem()">+ List Item</button>
+          <div id="marketList" class="grid-2" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHAT VIEW -->
     <section id="view-chat" class="view hidden">
       <div class="card">
         <div class="tabs-inline" style="margin-bottom:10px;">
@@ -521,7 +543,7 @@ Build Your Tribe.</h1>
               <input id="cCat" placeholder="Category (e.g. Tech / Study / Sports)" />
             </div>
             <input id="cDesc" style="margin-top:8px;" placeholder="What is this community about?" />
-            <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="createCommunity()" id="t_saveCommBtn">Create Community</button>
+            <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="createCommunity()">Create Community</button>
           </div>
 
           <div id="chatMessages" style="max-height:310px;overflow-y:auto;display:grid;gap:8px;margin-bottom:10px;"></div>
@@ -532,7 +554,7 @@ Build Your Tribe.</h1>
         </div>
 
         <div id="privateChatPanel" class="hidden">
-          <div class="stat-box" style="margin-bottom:12px;" id="t_mutualRuleBox">
+          <div class="stat-box" style="margin-bottom:12px;">
             <strong>Mutual Follow Rule:</strong> Private 1-to-1 chat unlocks <strong>only when both users follow each other</strong>.
           </div>
           <div id="membersFollowList" style="display:grid;gap:8px;margin-bottom:12px;"></div>
@@ -541,19 +563,19 @@ Build Your Tribe.</h1>
             <div id="privateMessages" style="max-height:240px;overflow-y:auto;display:grid;gap:8px;margin-bottom:8px;"></div>
             <div style="display:flex;gap:8px;">
               <input id="privText" placeholder="Send private message..." onkeydown="if(event.key==='Enter') sendPrivateMsg()" />
-              <button class="btn btn-primary" onclick="sendPrivateMsg()" id="t_sendPrivBtn">Send</button>
+              <button class="btn btn-primary" onclick="sendPrivateMsg()">Send</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. AUTO NEWS & JOBS VIEW -->
+    <!-- 5. AUTO NEWS & JOBS VIEW -->
     <section id="view-news" class="view hidden">
       <div class="card">
         <div class="row">
           <div>
-            <span class="pill ok" id="t_newsPill">AUTO-LIVE FEED • NO MANUAL UPDATE NEEDED</span>
+            <span class="pill ok">AUTO-LIVE FEED • NO MANUAL UPDATE NEEDED</span>
             <h3 id="t_newsTitle" style="margin:6px 0 2px;">Student News, Internships &amp; Jobs</h3>
             <p id="t_newsSub" class="muted" style="margin:0;">Automatically fetches latest campus news &amp; job updates.</p>
           </div>
@@ -563,7 +585,7 @@ Build Your Tribe.</h1>
       <div id="newsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 5. PROFILE VIEW -->
+    <!-- 6. PROFILE VIEW -->
     <section id="view-profile" class="view hidden">
       <div class="card">
         <div class="row">
@@ -582,7 +604,7 @@ Build Your Tribe.</h1>
 
           <div class="stat-box" style="margin-top:14px;">
             <div class="row" style="font-size:12.5px;font-weight:700;">
-              <span id="t_profScoreLbl">Profile Completion Score</span>
+              <span>Profile Completion Score</span>
               <span id="profPctLabel" style="color:var(--teal);">25% / 100%</span>
             </div>
             <div class="progress-wrap"><div id="profPctFill" class="progress-fill" style="width:25%;"></div></div>
@@ -611,13 +633,12 @@ Build Your Tribe.</h1>
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <div class="bottom-inner">
       <button class="nav-btn active" data-tab="home" onclick="goTab('home')" id="t_bHome">Home</button>
       <button class="nav-btn" data-tab="rooms" onclick="goTab('rooms')" id="t_bRooms">Rooms</button>
+      <button class="nav-btn" data-tab="extras" onclick="goTab('extras')" id="t_bExtras">More</button>
       <button class="nav-btn" data-tab="chat" onclick="goTab('chat')" id="t_bChat">Chat</button>
-      <button class="nav-btn" data-tab="news" onclick="goTab('news')" id="t_bNews">News/Jobs</button>
       <button class="nav-btn" data-tab="profile" onclick="goTab('profile')" id="t_bProfile">Profile</button>
     </div>
   </nav>
@@ -636,8 +657,9 @@ Build Your Tribe.</h1>
     ];
 
     let mode = 'signup';
-    let currentLang = 'en';
     let member = JSON.parse(localStorage.getItem('bt_member') || 'null');
+    let savedRoomIds = JSON.parse(localStorage.getItem('bt_saved_rooms') || '[]');
+    let showSavedOnly = false;
     let allRooms = [];
     let allCommunities = [];
     let selectedRoom = null;
@@ -647,62 +669,49 @@ Build Your Tribe.</h1>
     const LANG_DICT = {
       en: {
         heroTitle: 'Find Your Space.\nBuild Your Tribe.',
-        heroSub: 'Verified PGs & Hostels, study communities, mutual-follow private chat, and live student news & jobs.',
-        ctaRooms: 'Explore Rooms & PGs', ctaChat: 'Join Communities', ctaNews: 'Live News & Jobs',
-        statRoomsLbl: 'Active Rooms & PGs', statCommLbl: 'Student Communities', statNewsLbl: 'Live News & Jobs',
-        c1Badge: 'ROOMS & PGs', c1Title: 'Full Details + Maps + WhatsApp', c1Desc: 'Filter by area & rent, inspect full details, and message owners on WhatsApp.', c1Btn: 'Browse Rooms →',
-        c2Badge: 'STUDENT COMMUNITIES', c2Title: 'Study & Mutual Private Chat', c2Desc: 'Join study communities + unlock private chat when both follow each other.', c2Btn: 'Open Chat →',
-        c3Badge: 'AUTO NEWS & JOBS', c3Title: 'Live Auto-Updating Feed', c3Desc: 'Real-time student news, internships & job updates fetched automatically.', c3Btn: 'Open Feed →',
-        c4Badge: 'AVATAR PROFILE', c4Title: '5 Custom Avatars & 100% Bar', c4Desc: 'Pick your BOYSTRIBE avatar and track your profile completion score.', c4Btn: 'Open Profile →',
-        bHome: 'Home', bRooms: 'Rooms', bChat: 'Chat', bNews: 'News/Jobs', bProfile: 'Profile',
-        mHome: 'Home Hub', mRooms: 'Rooms & PG Directory', mChat: 'Communities & Private Chat', mNews: 'Auto News & Jobs Feed', mProfile: 'My Profile & Avatars',
+        heroSub: 'Verified PGs & Hostels, Mess & Tiffin, Roommate Match, Student Market, study communities, and live student news & jobs.',
+        ctaRooms: 'Explore Rooms & PGs', ctaExtras: 'Mess • Roommate • Market', ctaChat: 'Join Communities',
+        statRoomsLbl: 'Active Rooms & PGs', statCommLbl: 'Student Communities', statSavedLbl: 'Saved Rooms',
+        bHome: 'Home', bRooms: 'Rooms', bExtras: 'More', bChat: 'Chat', bProfile: 'Profile',
+        mHome: 'Home Hub', mRooms: 'Rooms & PG Directory', mExtras: 'Mess • Roommate • Market', mChat: 'Communities & Private Chat', mNews: 'Auto News & Jobs Feed', mProfile: 'My Profile & Avatars',
         themeBtn: 'Theme', filterHeading: 'Filter Rooms, PGs & Hostels', postRoomToggle: '+ Post New Room',
         subCommBtn: 'Student Communities', subPrivBtn: 'Private Chat (Mutual Follow)', createCommBtn: '+ Create Community',
         newsTitle: 'Student News, Internships & Jobs', newsSub: 'Automatically fetches latest campus news & job updates.', refreshNewsBtn: 'Refresh Feed',
         avatarLbl: 'Choose Your Avatar (No photo upload):', saveProfBtn: 'Save Profile', copyIdBtn: 'Copy ID', resetPinBtn: 'Reset PIN', logoutBtn: 'Logout',
         detRentLbl: 'Monthly Rent', detDepLbl: 'Security Deposit', detBedLbl: 'Available Beds', detAreaLbl: 'Area & City',
-        openMapsBtn: 'Open in Google Maps ↗', callBtn: 'Call Owner', waBtn: 'Chat on WhatsApp', backRoomsBtn: '← Back to Rooms'
+        openMapsBtn: 'Open in Google Maps ↗', callBtn: 'Call Owner', waBtn: 'Chat on WhatsApp', backRoomsBtn: '← Back'
       },
       mr: {
         heroTitle: 'तुमची जागा शोधा.\nतुमचा समुदाय घडवा.',
-        heroSub: 'PG आणि हॉस्टेल लिस्टिंग, स्टडी कम्युनिटी, म्युच्युअल फॉलो प्रायव्हेट चॅट आणि लाईव्ह बातम्या व जॉब्स.',
-        ctaRooms: 'रूम व PG पहा', ctaChat: 'कम्युनिटी जॉईन करा', ctaNews: 'लाईव्ह बातम्या व जॉब्स',
-        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statNewsLbl: 'लाईव्ह बातम्या व जॉब्स',
-        c1Badge: 'रूम व PG', c1Title: 'पूर्ण माहिती + मॅप्स + WhatsApp', c1Desc: 'एरिया व भाड्यानुसार फिल्टर करा, पूर्ण तपशील पहा आणि थेट WhatsApp वर बोला.', c1Btn: 'रूम पहा →',
-        c2Badge: 'विद्यार्थी कम्युनिटी', c2Title: 'स्टडी व म्युच्युअल प्रायव्हेट चॅट', c2Desc: 'अभ्यास गट जॉईन करा आणि दोघांनी फॉलो केल्यावर प्रायव्हेट चॅट सुरू करा.', c2Btn: 'चॅट उघडा →',
-        c3Badge: 'ऑटो बातम्या व जॉब्स', c3Title: 'आपोआप अपडेट होणारा फीड', c3Desc: 'विद्यार्थ्यांसाठी नवीन बातम्या, इंटर्नशिप आणि जॉब्स आपोआप दिसतील.', c3Btn: 'फीड पहा →',
-        c4Badge: 'अवतार प्रोफाइल', c4Title: '५ अवतार आणि १००% प्रोग्रेस बार', c4Desc: 'तुमचा आवडता अवतार निवडा आणि प्रोफाइल पूर्णत्वाची टक्केवारी पहा.', c4Btn: 'प्रोफाइल पहा →',
-        bHome: 'होम', bRooms: 'रूम', bChat: 'चॅट', bNews: 'बातम्या/जॉब', bProfile: 'प्रोफाइल',
-        mHome: 'होम डॅशबोर्ड', mRooms: 'रूम व PG यादी', mChat: 'कम्युनिटी व प्रायव्हेट चॅट', mNews: 'लाईव्ह बातम्या व जॉब्स', mProfile: 'माझे प्रोफाइल व अवतार',
+        heroSub: 'PG व हॉस्टेल, मेस/टिफिन, रूममेट मॅच, स्टुडंट मार्केट, कम्युनिटी चॅट आणि लाईव्ह बातम्या व जॉब्स.',
+        ctaRooms: 'रूम व PG पहा', ctaExtras: 'मेस • रूममेट • मार्केट', ctaChat: 'कम्युनिटी जॉईन करा',
+        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statSavedLbl: 'सेव्ह केलेले रूम',
+        bHome: 'होम', bRooms: 'रूम', bExtras: 'इतर', bChat: 'चॅट', bProfile: 'प्रोफाइल',
+        mHome: 'होम डॅशबोर्ड', mRooms: 'रूम व PG यादी', mExtras: 'मेस • रूममेट • मार्केट', mChat: 'कम्युनिटी व प्रायव्हेट चॅट', mNews: 'लाईव्ह बातम्या व जॉब्स', mProfile: 'माझे प्रोफाइल व अवतार',
         themeBtn: 'थीम', filterHeading: 'रूम, PG आणि हॉस्टेल फिल्टर करा', postRoomToggle: '+ नवीन रूम टाका',
         subCommBtn: 'विद्यार्थी कम्युनिटी', subPrivBtn: 'प्रायव्हेट चॅट (म्युच्युअल फॉलो)', createCommBtn: '+ नवीन कम्युनिटी',
         newsTitle: 'विद्यार्थी बातम्या, इंटर्नशिप आणि जॉब्स', newsSub: 'ताज्या बातम्या आणि जॉब अपडेट्स आपोआप लोड होतात.', refreshNewsBtn: 'रिफ्रेश करा',
         avatarLbl: 'तुमचा अवतार निवडा (फोटो अपलोड बंद):', saveProfBtn: 'प्रोफाइल सेव्ह करा', copyIdBtn: 'ID कॉपी करा', resetPinBtn: 'PIN बदला', logoutBtn: 'लॉगआउट',
         detRentLbl: 'मासिक भाडे', detDepLbl: 'डिपॉझिट', detBedLbl: 'उपलब्ध बेड्स', detAreaLbl: 'परिसर व शहर',
-        openMapsBtn: 'Google Maps वर पहा ↗', callBtn: 'कॉल करा', waBtn: 'WhatsApp चॅट', backRoomsBtn: '← रूमकडे जा'
+        openMapsBtn: 'Google Maps वर पहा ↗', callBtn: 'कॉल करा', waBtn: 'WhatsApp चॅट', backRoomsBtn: '← मागे'
       },
       hi: {
         heroTitle: 'अपनी जगह खोजें।\nअपना ट्राइब बनाएं।',
-        heroSub: 'PG और हॉस्टल लिस्टिंग, स्टडी कम्युनिटी, म्यूचुअल फॉलो प्राइवेट चैट और लाइव न्यूज़ व जॉब्स।',
-        ctaRooms: 'रूम व PG देखें', ctaChat: 'कम्युनिटी जॉइन करें', ctaNews: 'लाइव न्यूज़ व जॉब्स',
-        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statNewsLbl: 'लाइव न्यूज़ व जॉब्स',
-        c1Badge: 'रूम व PG', c1Title: 'पूरी जानकारी + मैप्स + WhatsApp', c1Desc: 'एरिया और बजट से फिल्टर करें, पूरी डिटेल देखें और WhatsApp पर संपर्क करें।', c1Btn: 'रूम देखें →',
-        c2Badge: 'स्टूडेंट कम्युनिटी', c2Title: 'स्टडी व म्यूचुअल प्राइवेट चैट', c2Desc: 'स्टडी ग्रुप जॉइन करें और आपसी फॉलो होने पर प्राइवेट चैट करें।', c2Btn: 'चैट खोलें →',
-        c3Badge: 'ऑटो न्यूज़ व जॉब्स', c3Title: 'ऑटो-अपडेट लाइव फीड', c3Desc: 'स्टूडेंट न्यूज़, इंटर्नशिप और जॉब अपडेट्स अपने आप आते रहेंगे।', c3Btn: 'फ़ीड देखें →',
-        c4Badge: 'अवतार प्रोफाइल', c4Title: '5 अवतार और 100% प्रोग्रेस बार', c4Desc: 'अपना अवतार चुनें और प्रोफाइल कंप्लीशन स्कोर देखें।', c4Btn: 'प्रोफाइल देखें →',
-        bHome: 'होम', bRooms: 'रूम', bChat: 'चैट', bNews: 'न्यूज़/जॉब', bProfile: 'प्रोफाइल',
-        mHome: 'होम डैशबोर्ड', mRooms: 'रूम व PG लिस्ट', mChat: 'कम्युनिटी व प्राइवेट चैट', mNews: 'लाइव न्यूज़ व जॉब्स', mProfile: 'मेरी प्रोफाइल व अवतार',
+        heroSub: 'PG व हॉस्टल, मेस/टिफिन, रूममेट मैच, स्टूडेंट मार्केट, कम्युनिटी चैट और लाइव न्यूज़ व जॉब्स।',
+        ctaRooms: 'रूम व PG देखें', ctaExtras: 'मेस • रूममेट • मार्केट', ctaChat: 'कम्युनिटी जॉइन करें',
+        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statSavedLbl: 'सेव किए रूम',
+        bHome: 'होम', bRooms: 'रूम', bExtras: 'अन्य', bChat: 'चैट', bProfile: 'प्रोफाइल',
+        mHome: 'होम डैशबोर्ड', mRooms: 'रूम व PG लिस्ट', mExtras: 'मेस • रूममेट • मार्केट', mChat: 'कम्युनिटी व प्राइवेट चैट', mNews: 'लाइव न्यूज़ व जॉब्स', mProfile: 'मेरी प्रोफाइल व अवतार',
         themeBtn: 'थीम', filterHeading: 'रूम, PG और हॉस्टल फ़िल्टर करें', postRoomToggle: '+ नया रूम जोड़ें',
         subCommBtn: 'स्टूडेंट कम्युनिटी', subPrivBtn: 'प्राइवेट चैट (म्यूचुअल फॉलो)', createCommBtn: '+ नई कम्युनिटी',
         newsTitle: 'स्टूडेंट न्यूज़, इंटर्नशिप और जॉब्स', newsSub: 'ताज़ा न्यूज़ और जॉब अपडेट्स ऑटोमैटिक लोड होते हैं।', refreshNewsBtn: 'रिफ्रेश करें',
         avatarLbl: 'अपना अवतार चुनें (फ़ोटो अपलोड नहीं):', saveProfBtn: 'प्रोफाइल सेव करें', copyIdBtn: 'ID कॉपी करें', resetPinBtn: 'PIN रीसेट', logoutBtn: 'लॉगआउट',
         detRentLbl: 'मासिक किराया', detDepLbl: 'डिपॉज़िट', detBedLbl: 'उपलब्ध बेड', detAreaLbl: 'एरिया व शहर',
-        openMapsBtn: 'Google Maps में देखें ↗', callBtn: 'कॉल करें', waBtn: 'WhatsApp चैट', backRoomsBtn: '← वापस रूम'
+        openMapsBtn: 'Google Maps में देखें ↗', callBtn: 'कॉल करें', waBtn: 'WhatsApp चैट', backRoomsBtn: '← वापस'
       }
     };
 
     function changeLang(l) {
-      currentLang = l;
       const d = LANG_DICT[l] || LANG_DICT.en;
       Object.keys(d).forEach(key => {
         const el = document.getElementById(key === 'heroTitle' ? 'heroTitle' : (key === 'heroSub' ? 'heroSub' : 't_' + key));
@@ -722,23 +731,17 @@ Build Your Tribe.</h1>
       document.getElementById('view-' + tab).classList.remove('hidden');
       document.querySelectorAll('.nav-btn, .drawer-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'chat') loadFollowMembers();
+      if (tab === 'extras') loadExtras();
     }
 
     function goBack() {
       if (!document.getElementById('roomDetailModal').classList.contains('hidden')) { closeRoomDetail(); return; }
       if (!document.getElementById('completeProfileModal').classList.contains('hidden')) { closeCompletePopup(); return; }
-      if (navHistory.length > 1) {
-        navHistory.pop();
-        goTab(navHistory[navHistory.length - 1], false);
-      } else {
-        goTab('home', false);
-      }
+      if (navHistory.length > 1) { navHistory.pop(); goTab(navHistory[navHistory.length - 1], false); }
+      else goTab('home', false);
     }
 
-    function openAuth(targetMode = 'signup') {
-      setMode(targetMode);
-      document.getElementById('authModal').classList.remove('hidden');
-    }
+    function openAuth(targetMode = 'signup') { setMode(targetMode); document.getElementById('authModal').classList.remove('hidden'); }
     function guestMode() { document.getElementById('authModal').classList.add('hidden'); }
 
     function setMode(m) {
@@ -772,38 +775,26 @@ Build Your Tribe.</h1>
           const security_question = document.getElementById('regQuestion').value;
           const security_answer = document.getElementById('regAnswer').value.trim();
           if (!display_name || !security_answer) { msg.textContent = 'Enter your name and recovery answer.'; return; }
-
-          const { data, error } = await sb.from('tribe_members').insert([{
-            display_name, city, pin_code: pin, security_question, security_answer, avatar_id: 'av1'
-          }]).select().single();
+          const { data, error } = await sb.from('tribe_members').insert([{ display_name, city, pin_code: pin, security_question, security_answer, avatar_id: 'av1' }]).select().single();
           if (error) { msg.textContent = error.message; return; }
           member = data;
           localStorage.setItem('bt_member', JSON.stringify(member));
           document.getElementById('authModal').classList.add('hidden');
           openCompleteProfilePopup();
-
         } else if (mode === 'login') {
           const identifier = document.getElementById('loginId').value.trim();
           if (!identifier) { msg.textContent = 'Enter Member ID or Name.'; return; }
-          const { data, error } = await sb.from('tribe_members')
-            .select('*')
-            .or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`)
-            .eq('pin_code', pin).limit(1);
+          const { data, error } = await sb.from('tribe_members').select('*').or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`).eq('pin_code', pin).limit(1);
           if (error || !data || data.length === 0) { msg.textContent = 'Invalid ID/Name or PIN.'; return; }
           member = data[0];
           localStorage.setItem('bt_member', JSON.stringify(member));
           document.getElementById('authModal').classList.add('hidden');
           if (computeCompletion(member) < 100) openCompleteProfilePopup();
-
         } else if (mode === 'forgot') {
           const identifier = document.getElementById('forgotId').value.trim();
           const answer = document.getElementById('forgotAnswer').value.trim().toLowerCase();
-          const { data: found } = await sb.from('tribe_members')
-            .select('*')
-            .or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`).limit(1);
-          if (!found || found.length === 0 || (found[0].security_answer || '').trim().toLowerCase() !== answer) {
-            msg.textContent = 'Recovery answer did not match.'; return;
-          }
+          const { data: found } = await sb.from('tribe_members').select('*').or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`).limit(1);
+          if (!found || found.length === 0 || (found[0].security_answer || '').trim().toLowerCase() !== answer) { msg.textContent = 'Recovery answer did not match.'; return; }
           await sb.from('tribe_members').update({ pin_code: pin }).eq('id', found[0].id);
           member = found[0];
           localStorage.setItem('bt_member', JSON.stringify(member));
@@ -890,12 +881,11 @@ Build Your Tribe.</h1>
       member = { ...member, ...updates };
       localStorage.setItem('bt_member', JSON.stringify(member));
       updateProfileUI();
-      alert('Profile updated! Completion: ' + computeCompletion(member) + '%');
+      alert('Profile updated! ' + computeCompletion(member) + '%');
     }
 
     function updateProfileUI() {
-      const avGrid = document.getElementById('avatarSelectorGrid');
-      avGrid.innerHTML = AVATARS.map(a => `
+      document.getElementById('avatarSelectorGrid').innerHTML = AVATARS.map(a => `
         <div class="avatar-opt ${member?.avatar_id === a.id ? 'selected' : ''}" onclick="selectAvatar('${a.id}')">
           <div class="avatar-circle" style="background:${a.bg};">${a.short}</div>
           <div>${a.label}</div>
@@ -915,7 +905,6 @@ Build Your Tribe.</h1>
         document.getElementById('profMeta').textContent = `${member.city || ''} • ${av.label}`;
         document.getElementById('profPctLabel').textContent = `${pct}% / 100%`;
         document.getElementById('profPctFill').style.width = pct + '%';
-
         document.getElementById('editCollege').value = member.college_name || '';
         document.getElementById('editCourse').value = member.course_stream || '';
         document.getElementById('editHometown').value = member.hometown || '';
@@ -930,25 +919,41 @@ Build Your Tribe.</h1>
       }
     }
 
-    function copyMyId() {
-      if (!member) return;
-      navigator.clipboard?.writeText(member.member_code);
-      alert('Copied Member ID: ' + member.member_code);
+    function copyMyId() { if (member) { navigator.clipboard?.writeText(member.member_code); alert('Copied: ' + member.member_code); } }
+    function logoutMember() { member = null; localStorage.removeItem('bt_member'); updateProfileUI(); }
+
+    // ROOMS + SAVED BOOKMARKS
+    function updateSavedCounters() {
+      document.getElementById('savedCountBtn').textContent = savedRoomIds.length;
+      document.getElementById('statSaved').textContent = savedRoomIds.length;
     }
 
-    function logoutMember() {
-      member = null;
-      localStorage.removeItem('bt_member');
-      updateProfileUI();
+    function toggleSavedOnly() {
+      showSavedOnly = !showSavedOnly;
+      document.getElementById('savedFilterBtn').className = showSavedOnly ? 'btn btn-sm btn-primary' : 'btn btn-sm';
+      renderFilteredRooms();
+    }
+
+    function toggleSaveRoom() {
+      if (!selectedRoom) return;
+      const id = String(selectedRoom.id);
+      if (savedRoomIds.includes(id)) savedRoomIds = savedRoomIds.filter(x => x !== id);
+      else savedRoomIds.push(id);
+      localStorage.setItem('bt_saved_rooms', JSON.stringify(savedRoomIds));
+      updateSavedCounters();
+      syncSaveBtnLabel(id);
+      renderFilteredRooms();
+    }
+
+    function syncSaveBtnLabel(id) {
+      const btn = document.getElementById('saveRoomBookmarkBtn');
+      btn.textContent = savedRoomIds.includes(String(id)) ? '★ Saved' : '☆ Save';
     }
 
     function parseTitleAndAddress(room) {
       if (room.full_address) return { name: room.title, addr: room.full_address };
       const parts = (room.title || '').split('—');
-      return {
-        name: parts[0].trim(),
-        addr: parts[1] ? parts[1].trim() : `${room.area}, ${room.city || ''}`
-      };
+      return { name: parts[0].trim(), addr: parts[1] ? parts[1].trim() : `${room.area}, ${room.city || ''}` };
     }
 
     function renderFilteredRooms() {
@@ -957,6 +962,7 @@ Build Your Tribe.</h1>
       const typeFilter = document.getElementById('filterType').value;
 
       const filtered = allRooms.filter(r =>
+        (!showSavedOnly || savedRoomIds.includes(String(r.id))) &&
         r.monthly_rent_inr <= maxRent &&
         (typeFilter === 'ALL' || r.property_type === typeFilter) &&
         (!q || r.title.toLowerCase().includes(q) || r.area.toLowerCase().includes(q) || (r.full_address || '').toLowerCase().includes(q))
@@ -965,11 +971,12 @@ Build Your Tribe.</h1>
       document.getElementById('roomsContainer').innerHTML = filtered.length
         ? filtered.map(r => {
             const parsed = parseTitleAndAddress(r);
+            const isSaved = savedRoomIds.includes(String(r.id));
             return `
               <div class="card room-card" onclick="openRoomDetail('${r.id}')">
                 <div class="row">
                   <span class="pill">${r.area}</span>
-                  <span class="pill ok">₹${r.monthly_rent_inr}/mo</span>
+                  <span class="pill ok">₹${r.monthly_rent_inr}/mo ${isSaved ? '• ★' : ''}</span>
                 </div>
                 <div class="room-title-big">${parsed.name}</div>
                 <p class="room-addr-small">📍 ${parsed.addr}</p>
@@ -980,15 +987,15 @@ Build Your Tribe.</h1>
               </div>
             `;
           }).join('')
-        : '<div class="card muted">No matching PGs or Hostels found.</div>';
+        : '<div class="card muted">No matching rooms found.</div>';
     }
 
     function openRoomDetail(roomId) {
-      const r = allRooms.find(x => x.id === roomId);
+      const r = allRooms.find(x => String(x.id) === String(roomId));
       if (!r) return;
       selectedRoom = r;
+      syncSaveBtnLabel(r.id);
       const parsed = parseTitleAndAddress(r);
-
       document.getElementById('detTypeBadge').textContent = r.property_type;
       document.getElementById('detTitle').textContent = parsed.name;
       document.getElementById('detAddress').textContent = '📍 ' + parsed.addr;
@@ -996,16 +1003,11 @@ Build Your Tribe.</h1>
       document.getElementById('detDeposit').textContent = `₹${r.deposit_inr || r.monthly_rent_inr}`;
       document.getElementById('detBeds').textContent = `${r.available_beds} Bed(s) Available`;
       document.getElementById('detArea').textContent = `${r.area}${r.city ? ', ' + r.city : ''}`;
-
-      const mapQ = encodeURIComponent(`${parsed.name}, ${parsed.addr}`);
-      document.getElementById('detMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQ}`;
-
+      document.getElementById('detMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parsed.name + ', ' + parsed.addr)}`;
       const phone = r.owner_phone || '9011028432';
-      const waMsg = encodeURIComponent(`Hi, I found "${parsed.name}" (${r.area}) on BOYSTRIBE. Is a bed/room available?`);
       document.getElementById('detPhoneText').textContent = `+91 ${phone}`;
       document.getElementById('detCallBtn').href = `tel:+91${phone}`;
-      document.getElementById('detWaBtn').href = `https://wa.me/91${phone}?text=${waMsg}`;
-
+      document.getElementById('detWaBtn').href = `https://wa.me/91${phone}?text=${encodeURIComponent('Hi, I found ' + parsed.name + ' on BOYSTRIBE.')}`;
       document.getElementById('roomDetailModal').classList.remove('hidden');
     }
 
@@ -1020,16 +1022,70 @@ Build Your Tribe.</h1>
       const deposit_inr = parseInt(document.getElementById('rDeposit').value || '5000', 10);
       const available_beds = parseInt(document.getElementById('rBeds').value || '1', 10);
       const owner_phone = document.getElementById('rPhone').value.trim();
-
-      if (!title || !area || !monthly_rent_inr) { alert('Enter PG/Hostel name, area, and rent.'); return; }
-      const { error } = await sb.from('room_listings').insert([{
-        title, area, full_address, monthly_rent_inr, deposit_inr, available_beds, owner_phone, show_phone: true
-      }]);
-      if (error) { alert(error.message); return; }
+      if (!title || !area || !monthly_rent_inr) { alert('Fill title, area, and rent.'); return; }
+      await sb.from('room_listings').insert([{ title, area, full_address, monthly_rent_inr, deposit_inr, available_beds, owner_phone, show_phone: true }]);
       document.getElementById('addRoomBox').classList.add('hidden');
       loadAllData();
     }
 
+    // MESS • ROOMMATE • MARKET
+    function switchExtraTab(t) {
+      document.getElementById('extraPanelMess').classList.toggle('hidden', t !== 'mess');
+      document.getElementById('extraPanelRoommate').classList.toggle('hidden', t !== 'roommate');
+      document.getElementById('extraPanelMarket').classList.toggle('hidden', t !== 'market');
+      document.getElementById('exTabMess').className = t === 'mess' ? 'btn btn-primary' : 'btn';
+      document.getElementById('exTabRoommate').className = t === 'roommate' ? 'btn btn-primary' : 'btn';
+      document.getElementById('exTabMarket').className = t === 'market' ? 'btn btn-primary' : 'btn';
+    }
+
+    async function addMess() {
+      if (!member) { openAuth('signup'); return; }
+      const name = document.getElementById('mName').value.trim();
+      const area = document.getElementById('mArea').value.trim();
+      const monthly_price_inr = parseInt(document.getElementById('mPrice').value || '3200', 10);
+      const phone = document.getElementById('mPhone').value.trim();
+      if (!name || !area) return;
+      await sb.from('mess_tiffin').insert([{ name, area, monthly_price_inr, phone }]);
+      document.getElementById('mName').value = '';
+      loadExtras();
+    }
+
+    async function addRoommatePost() {
+      if (!member) { openAuth('signup'); return; }
+      const area = document.getElementById('rmArea').value.trim();
+      const budget_inr = parseInt(document.getElementById('rmBudget').value || '5000', 10);
+      const habits = document.getElementById('rmHabits').value.trim() || 'Study Friendly';
+      const note = document.getElementById('rmNote').value.trim();
+      if (!area || !note) return;
+      await sb.from('roommate_posts').insert([{ member_code: member.member_code, member_name: member.display_name, area, budget_inr, habits, note }]);
+      document.getElementById('rmNote').value = '';
+      loadExtras();
+    }
+
+    async function addMarketItem() {
+      if (!member) { openAuth('signup'); return; }
+      const title = document.getElementById('mkTitle').value.trim();
+      const price_inr = parseInt(document.getElementById('mkPrice').value || '0', 10);
+      const area = document.getElementById('mkArea').value.trim();
+      const phone = document.getElementById('mkPhone').value.trim();
+      if (!title || !area) return;
+      await sb.from('market_items').insert([{ seller_code: member.member_code, seller_name: member.display_name, title, price_inr, area, phone }]);
+      document.getElementById('mkTitle').value = '';
+      loadExtras();
+    }
+
+    async function loadExtras() {
+      const [mRes, rmRes, mkRes] = await Promise.all([
+        sb.from('mess_tiffin').select('*').order('created_at', { ascending: false }).limit(20),
+        sb.from('roommate_posts').select('*').order('created_at', { ascending: false }).limit(20),
+        sb.from('market_items').select('*').order('created_at', { ascending: false }).limit(20)
+      ]);
+      document.getElementById('messList').innerHTML = (mRes.data || []).map(m => `<div class="stat-box"><span class="pill ok">${m.area} • ₹${m.monthly_price_inr}/mo</span><h4 style="margin:6px 0 2px;">${m.name}</h4><span class="muted">${m.phone || 'Contact in person'}</span></div>`).join('') || '<div class="muted">No mess listings yet.</div>';
+      document.getElementById('roommateList').innerHTML = (rmRes.data || []).map(x => `<div class="stat-box"><span class="pill">${x.area} • ₹${x.budget_inr}</span><h4 style="margin:6px 0 2px;">${x.member_name}</h4><p class="muted" style="margin:0;">${x.note} (${x.habits})</p></div>`).join('') || '<div class="muted">No roommate requests yet.</div>';
+      document.getElementById('marketList').innerHTML = (mkRes.data || []).map(k => `<div class="stat-box"><span class="pill ok">${k.area} • ${k.price_inr === 0 ? 'FREE' : '₹' + k.price_inr}</span><h4 style="margin:6px 0 2px;">${k.title}</h4><span class="muted">${k.seller_name} ${k.phone ? '• ' + k.phone : ''}</span></div>`).join('') || '<div class="muted">No market items yet.</div>';
+    }
+
+    // CHAT + MUTUAL FOLLOW
     function switchChatMode(m) {
       document.getElementById('communityChatPanel').classList.toggle('hidden', m !== 'community');
       document.getElementById('privateChatPanel').classList.toggle('hidden', m !== 'private');
@@ -1054,8 +1110,7 @@ Build Your Tribe.</h1>
       const { data } = await sb.from('chat_communities').select('*').order('created_at', { ascending: true });
       allCommunities = data || [];
       document.getElementById('statComm').textContent = allCommunities.length;
-      const sel = document.getElementById('chatChannel');
-      sel.innerHTML = allCommunities.map(c => `<option value="${c.slug}">${c.title} (${c.category})</option>`).join('');
+      document.getElementById('chatChannel').innerHTML = allCommunities.map(c => `<option value="${c.slug}">${c.title} (${c.category})</option>`).join('');
       loadChatMessages();
     }
 
@@ -1064,10 +1119,7 @@ Build Your Tribe.</h1>
       const comm = allCommunities.find(c => c.slug === slug);
       document.getElementById('commDescText').textContent = comm ? comm.description : '';
       const { data } = await sb.from('chat_messages').select('*').eq('room_slug', slug).order('created_at', { ascending: true }).limit(40);
-      const msgs = data || [];
-      document.getElementById('chatMessages').innerHTML = msgs.length
-        ? msgs.map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('')
-        : '<div class="muted">No messages yet in this community.</div>';
+      document.getElementById('chatMessages').innerHTML = (data || []).map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('') || '<div class="muted">No messages yet.</div>';
     }
 
     async function postChat() {
@@ -1075,8 +1127,7 @@ Build Your Tribe.</h1>
       const raw = document.getElementById('chatText').value.trim();
       if (!raw) return;
       const clean = raw.replace(/\b(bc|mc|bsdk|chutiya|gandu|madarchod|behenchod|fuck|shit|bitch)\b/gi, '***');
-      const room_slug = document.getElementById('chatChannel').value || 'pune-general';
-      await sb.from('chat_messages').insert([{ room_slug, sender_code: member.member_code, sender_name: member.display_name, body: clean }]);
+      await sb.from('chat_messages').insert([{ room_slug: document.getElementById('chatChannel').value || 'pune-general', sender_code: member.member_code, sender_name: member.display_name, body: clean }]);
       document.getElementById('chatText').value = '';
       loadChatMessages();
     }
@@ -1084,68 +1135,50 @@ Build Your Tribe.</h1>
     async function loadFollowMembers() {
       const listEl = document.getElementById('membersFollowList');
       if (!member) { listEl.innerHTML = '<div class="muted">Log in first to follow students and unlock private chat.</div>'; return; }
-
       const [usersRes, followsRes] = await Promise.all([
         sb.from('tribe_members').select('member_code, display_name, city, course_stream').neq('member_code', member.member_code).limit(25),
         sb.from('member_follows').select('*')
       ]);
-
       const users = usersRes.data || [];
       const follows = followsRes.data || [];
-
-      listEl.innerHTML = users.length ? users.map(u => {
+      listEl.innerHTML = users.map(u => {
         const iFollow = follows.some(f => f.follower_code === member.member_code && f.following_code === u.member_code);
         const followsMe = follows.some(f => f.follower_code === u.member_code && f.following_code === member.member_code);
         const isMutual = iFollow && followsMe;
-
         return `
           <div class="stat-box row">
-            <div>
-              <strong>${u.display_name}</strong> <span class="muted">(${u.member_code})</span><br/>
-              <span class="muted" style="font-size:12px;">${u.city || ''} ${u.course_stream ? '• ' + u.course_stream : ''}</span>
-            </div>
+            <div><strong>${u.display_name}</strong> <span class="muted">(${u.member_code})</span><br/><span class="muted" style="font-size:12px;">${u.city || ''} ${u.course_stream ? '• ' + u.course_stream : ''}</span></div>
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm ${iFollow ? '' : 'btn-primary'}" onclick="toggleFollow('${u.member_code}', ${iFollow})">
-                ${iFollow ? 'Following ✓' : (followsMe ? 'Follow Back' : 'Follow')}
-              </button>
+              <button class="btn btn-sm ${iFollow ? '' : 'btn-primary'}" onclick="toggleFollow('${u.member_code}', ${iFollow})">${iFollow ? 'Following ✓' : (followsMe ? 'Follow Back' : 'Follow')}</button>
               ${isMutual ? `<button class="btn btn-sm btn-teal" onclick="openPrivateChat('${u.member_code}', '${u.display_name}')">Private Chat</button>` : ''}
             </div>
           </div>
         `;
-      }).join('') : '<div class="muted">No other members registered yet.</div>';
+      }).join('') || '<div class="muted">No other members yet.</div>';
     }
 
     async function toggleFollow(targetCode, currentlyFollowing) {
       if (!member) return;
-      if (currentlyFollowing) {
-        await sb.from('member_follows').delete().eq('follower_code', member.member_code).eq('following_code', targetCode);
-      } else {
-        await sb.from('member_follows').insert([{ follower_code: member.member_code, following_code: targetCode }]);
-      }
+      if (currentlyFollowing) await sb.from('member_follows').delete().eq('follower_code', member.member_code).eq('following_code', targetCode);
+      else await sb.from('member_follows').insert([{ follower_code: member.member_code, following_code: targetCode }]);
       loadFollowMembers();
     }
 
-    function getPrivateRoomSlug(codeA, codeB) {
-      return 'dm-' + [codeA, codeB].sort().join('-');
-    }
+    function getPrivateRoomSlug(a, b) { return 'dm-' + [a, b].sort().join('-'); }
 
     async function openPrivateChat(peerCode, peerName) {
       activePrivatePeer = { code: peerCode, name: peerName };
       document.getElementById('privateThreadBox').classList.remove('hidden');
       document.getElementById('privateWithHeading').textContent = `Private Chat with ${peerName} (${peerCode})`;
-      const slug = getPrivateRoomSlug(member.member_code, peerCode);
-      const { data } = await sb.from('chat_messages').select('*').eq('room_slug', slug).order('created_at', { ascending: true }).limit(40);
-      document.getElementById('privateMessages').innerHTML = (data || []).length
-        ? data.map(m => `<div class="chat-msg"><strong>${m.sender_name}:</strong> ${m.body}</div>`).join('')
-        : '<div class="muted">Mutual follow active! Say hi privately.</div>';
+      const { data } = await sb.from('chat_messages').select('*').eq('room_slug', getPrivateRoomSlug(member.member_code, peerCode)).order('created_at', { ascending: true }).limit(40);
+      document.getElementById('privateMessages').innerHTML = (data || []).map(m => `<div class="chat-msg"><strong>${m.sender_name}:</strong> ${m.body}</div>`).join('') || '<div class="muted">Mutual follow active! Say hi.</div>';
     }
 
     async function sendPrivateMsg() {
       if (!member || !activePrivatePeer) return;
       const raw = document.getElementById('privText').value.trim();
       if (!raw) return;
-      const slug = getPrivateRoomSlug(member.member_code, activePrivatePeer.code);
-      await sb.from('chat_messages').insert([{ room_slug: slug, sender_code: member.member_code, sender_name: member.display_name, body: raw }]);
+      await sb.from('chat_messages').insert([{ room_slug: getPrivateRoomSlug(member.member_code, activePrivatePeer.code), sender_code: member.member_code, sender_name: member.display_name, body: raw }]);
       document.getElementById('privText').value = '';
       openPrivateChat(activePrivatePeer.code, activePrivatePeer.name);
     }
@@ -1158,9 +1191,7 @@ Build Your Tribe.</h1>
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
         const json = await res.json();
         const items = (json.items || []).slice(0, 12);
-
         if (items.length > 0) {
-          document.getElementById('statNews').textContent = items.length + ' Live';
           container.innerHTML = items.map(item => `
             <div class="card">
               <span class="pill ok">LIVE • ${new Date(item.pubDate).toLocaleDateString('en-IN')}</span>
@@ -1171,14 +1202,12 @@ Build Your Tribe.</h1>
           return;
         }
       } catch (e) {}
-
       const { data } = await sb.from('tribe_news').select('*').order('created_at', { ascending: false }).limit(15);
-      container.innerHTML = (data || []).map(n => `
-        <div class="card"><span class="pill ok">${n.tag}</span><h3 style="margin:8px 0 4px;">${n.title}</h3><p class="muted">${n.summary}</p></div>
-      `).join('');
+      container.innerHTML = (data || []).map(n => `<div class="card"><span class="pill ok">${n.tag}</span><h3 style="margin:8px 0 4px;">${n.title}</h3><p class="muted">${n.summary}</p></div>`).join('');
     }
 
     async function loadAllData() {
+      updateSavedCounters();
       const { data, error } = await sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(50);
       document.getElementById('dbStatus').textContent = error ? 'Syncing' : 'Live DB';
       allRooms = data || [];
