@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  type LucideIcon,
   Activity, ArrowDownRight, ArrowRight, Bell, BookOpen, BriefcaseBusiness, Bus, CalendarDays,
   Check, ChevronDown, CircleHelp, ClipboardCheck, Command, Compass, House, LayoutDashboard,
   LogIn, LogOut, Menu, MessageCircle, MessagesSquare, Moon, Search, Settings2, ShieldCheck,
@@ -12,7 +13,7 @@ import { isSupabaseConfigured, supabase } from './lib/supabase';
 
 type Theme = 'midnight' | 'royal' | 'graphite' | 'light';
 type PageId = typeof modules[number]['id'];
-const iconMap: Record<string, React.ComponentType<{size?:number;strokeWidth?:number}>> = {
+const iconMap: Record<string, LucideIcon> = {
   LayoutDashboard, House, Users, Utensils, ShoppingBag, MessagesSquare, MessageCircle, CalendarDays,
   BookOpen, ClipboardCheck, Wallet, Bus, Search, BriefcaseBusiness, Sparkles, CircleUserRound, Settings2,
 };
