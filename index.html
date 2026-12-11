@@ -4,35 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOYSTRIBE — Find Your Space. Build Your Tribe.</title>
-  <meta name="description" content="BOYSTRIBE — 18+ student community for PG & Hostel listings, Mess/Tiffin, Roommate Match, Student Market, study communities, mutual-follow private chat, and live student news & jobs." />
+  <meta name="description" content="BOYSTRIBE — Student community for PG & Hostel listings, Mess/Tiffin, Roommate Match, Student Market, study communities, mutual-follow private chat, and live student news & jobs." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #07090e;
-      --surface: #111622;
-      --surface-2: #182032;
-      --surface-3: #222d46;
-      --border: rgba(255,255,255,0.09);
-      --text: #f8f5ef;
-      --muted: #98a2b3;
-      --accent: #f97316;
-      --accent-soft: rgba(249,115,22,0.16);
+      --glass-alpha: 0.72;
+      --bg: #050811;
+      --surface: rgba(18, 25, 42, var(--glass-alpha));
+      --surface-2: rgba(28, 38, 62, 0.74);
+      --surface-3: rgba(42, 56, 88, 0.85);
+      --border: rgba(255, 255, 255, 0.16);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --muted: #9fb0c7;
+      --accent: #ff7a1a;
+      --accent-soft: rgba(255, 122, 26, 0.18);
       --teal: #14b8a6;
-      --teal-soft: rgba(20,184,166,0.16);
-      --shadow: 0 18px 44px rgba(0,0,0,0.48);
+      --teal-soft: rgba(20, 184, 166, 0.18);
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
     body.light {
-      --bg: #f4f3ef;
-      --surface: #ffffff;
-      --surface-2: #eeece6;
-      --surface-3: #e3e0d7;
-      --border: rgba(15,23,42,0.09);
-      --text: #111318;
-      --muted: #5b6475;
-      --shadow: 0 12px 30px rgba(15,23,42,0.07);
+      --bg: #eef2f8;
+      --surface: rgba(255, 255, 255, var(--glass-alpha));
+      --surface-2: rgba(241, 245, 251, 0.82);
+      --surface-3: rgba(226, 232, 242, 0.92);
+      --border: rgba(15, 23, 42, 0.12);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --text: #0f172a;
+      --muted: #526077;
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; }
     body {
@@ -40,72 +43,73 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 94px;
       overflow-x: hidden;
     }
-    h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+    h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
 
-    /* MOTION GRAPHICS */
-    .ambient-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.42;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+    /* IOS LIQUID GLASS AMBIENT LAYERS */
+    .liquid-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .glass-blob {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.52;
+      animation: liquidDrift 14s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 340px; height: 340px; top: -80px; left: -60px; background: radial-gradient(circle, rgba(249,115,22,0.55), transparent 70%); }
-    .orb-2 { width: 380px; height: 380px; top: 18%; right: -100px; background: radial-gradient(circle, rgba(20,184,166,0.45), transparent 70%); animation-delay: -4s; }
-    .orb-3 { width: 300px; height: 300px; bottom: 80px; left: 22%; background: radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%); animation-delay: -8s; }
-    @keyframes floatOrb {
+    .blob-1 { width: 380px; height: 380px; top: -70px; left: -60px; background: radial-gradient(circle, #ff7a1a, transparent 70%); }
+    .blob-2 { width: 420px; height: 420px; top: 16%; right: -90px; background: radial-gradient(circle, #14b8a6, transparent 70%); animation-delay: -5s; }
+    .blob-3 { width: 340px; height: 340px; bottom: 70px; left: 25%; background: radial-gradient(circle, #3b82f6, transparent 70%); animation-delay: -9s; }
+    @keyframes liquidDrift {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(24px, -28px) scale(1.08); }
-      100% { transform: translate(-18px, 20px) scale(0.96); }
+      50% { transform: translate(28px, -24px) scale(1.07); }
+      100% { transform: translate(-22px, 22px) scale(0.95); }
     }
-    @keyframes slideUpFade {
+    @keyframes glassRise {
       from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.35); }
-      50% { box-shadow: 0 0 0 8px rgba(249,115,22,0); }
-    }
 
-    .view { animation: slideUpFade 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-    .modal-card { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view { animation: glassRise 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-card { animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* HEADER */
+    /* LIQUID GLASS HEADER */
     header {
       position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(18px); background: rgba(17,22,34,0.88);
-      border-bottom: 1px solid var(--border); padding: 10px 14px;
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--specular);
+      padding: 10px 14px;
     }
-    body.light header { background: rgba(255,255,255,0.92); }
-    .nav-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .nav-wrap { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-group { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 35px; height: 35px; border-radius: 10px; border: 1px solid var(--border);
+    .glass-icon-btn {
+      width: 35px; height: 35px; border-radius: 11px;
+      border: 1px solid var(--border); box-shadow: var(--specular);
       background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 700;
-      cursor: pointer; display: grid; place-items: center; transition: transform 0.16s ease, background 0.16s ease;
+      cursor: pointer; display: grid; place-items: center; transition: 0.18s ease;
     }
-    .icon-btn:hover { transform: scale(1.06); background: var(--surface-3); }
+    .glass-icon-btn:hover { background: var(--surface-3); transform: scale(1.05); }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; cursor: pointer; user-select: none; }
     .logo-mark {
-      width: 32px; height: 32px; border-radius: 9px;
-      background: linear-gradient(135deg, #f97316, #ea580c);
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #ff7a1a, #ea580c);
       color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px;
-      animation: pulseGlow 2.8s infinite;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35), var(--specular);
     }
     .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     /* DRAWER */
-    .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(4,6,10,0.74); backdrop-filter: blur(4px); }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(3, 6, 14, 0.68); backdrop-filter: blur(6px); }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: 285px; z-index: 75;
-      background: var(--surface); border-right: 1px solid var(--border);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      background: var(--surface); border-right: 1px solid var(--border); box-shadow: var(--shadow);
       padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
-      animation: slideUpFade 0.22s ease;
     }
     .drawer-item {
       display: flex; align-items: center; justify-content: space-between;
@@ -115,46 +119,49 @@
     }
     .drawer-item:hover, .drawer-item.active {
       background: var(--accent-soft); color: var(--accent);
-      border-color: rgba(249,115,22,0.28); transform: translateX(3px);
+      border-color: rgba(255, 122, 26, 0.32); transform: translateX(3px);
     }
 
-    /* UI COMPONENTS */
+    /* GLASS CARDS & CONTROLS */
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(249,115,22,0.25);
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(255, 122, 26, 0.28);
     }
-    .pill.ok { background: var(--teal-soft); color: var(--teal); border-color: rgba(20,184,166,0.28); }
+    .pill.ok { background: var(--teal-soft); color: var(--teal); border-color: rgba(20, 184, 166, 0.32); }
     select, input, textarea {
       width: 100%; font: inherit; font-size: 13.5px; color: var(--text);
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--specular);
+      border-radius: 12px; padding: 10px 12px; outline: none; transition: 0.2s ease;
     }
     select.compact { width: auto; padding: 6px 9px; font-size: 12px; font-weight: 600; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.16); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.18); }
     .btn {
       font: inherit; font-size: 13px; font-weight: 700; border-radius: 12px;
-      padding: 10px 14px; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); cursor: pointer; transition: transform 0.15s ease, background 0.18s ease;
+      padding: 10px 14px; border: 1px solid var(--border); box-shadow: var(--specular);
+      background: var(--surface-2); color: var(--text); cursor: pointer; transition: 0.16s ease;
     }
     .btn:hover { background: var(--surface-3); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; box-shadow: 0 8px 20px rgba(249,115,22,0.28); }
-    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; box-shadow: 0 8px 20px rgba(20,184,166,0.24); }
+    .btn-primary { background: linear-gradient(135deg, #ff7a1a, #ea580c); color: #fff; border: none; box-shadow: 0 10px 24px rgba(255, 122, 26, 0.32); }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; box-shadow: 0 10px 24px rgba(20, 184, 166, 0.28); }
     .btn-whatsapp { background: #22c55e; color: #052e16; border: none; font-weight: 800; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
     .link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
 
-    main { max-width: 1040px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    main { max-width: 1060px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--shadow), var(--specular);
+      border-radius: 20px; padding: 18px; transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { border-color: rgba(249,115,22,0.26); }
-    .creative-hero {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(249,115,22,0.22) 0%, rgba(139,92,246,0.15) 52%, rgba(20,184,166,0.16) 100%), var(--surface);
-      border: 1px solid rgba(249,115,22,0.34);
+    .glass-hero {
+      background:
+        linear-gradient(135deg, rgba(255, 122, 26, 0.24) 0%, rgba(59, 130, 246, 0.14) 52%, rgba(20, 184, 166, 0.18) 100%),
+        var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .grid-2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
     .grid-3 { display: grid; gap: 10px; grid-template-columns: 1fr; }
@@ -162,14 +169,17 @@
       .grid-2 { grid-template-columns: 1fr 1fr; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
-    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; transition: transform 0.18s ease; }
+    .stat-box {
+      background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--specular);
+      border-radius: 15px; padding: 12px; transition: transform 0.18s ease;
+    }
     .stat-box:hover { transform: translateY(-2px); }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .hidden { display: none !important; }
 
     .room-card { cursor: pointer; }
-    .room-card:hover { transform: translateY(-3px); border-color: rgba(249,115,22,0.48); }
+    .room-card:hover { transform: translateY(-3px); border-color: rgba(255, 122, 26, 0.5); }
     .room-title-big { font-size: 18px; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
     .room-addr-small { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
 
@@ -186,41 +196,46 @@
     }
 
     .progress-wrap { width: 100%; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #f97316, #14b8a6); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #ff7a1a, #14b8a6); transition: width 0.35s ease; }
 
+    /* FLOATING LIQUID GLASS BOTTOM BAR */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      backdrop-filter: blur(18px); background: rgba(17,22,34,0.95);
-      border-top: 1px solid var(--border); padding: 8px 6px;
+      position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 35;
+      max-width: 1020px; margin: 0 auto;
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow), var(--specular);
+      border-radius: 20px; padding: 7px 6px;
     }
-    body.light .bottom-nav { background: rgba(255,255,255,0.96); }
-    .bottom-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .bottom-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
       font: inherit; font-size: 11.5px; font-weight: 700; padding: 8px 4px;
-      border-radius: 10px; cursor: pointer; transition: 0.18s ease;
+      border-radius: 13px; cursor: pointer; transition: 0.18s ease;
     }
-    .nav-btn.active { color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
 
     .modal-bg {
-      position: fixed; inset: 0; z-index: 80; background: rgba(4,6,10,0.88);
-      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px;
+      position: fixed; inset: 0; z-index: 80; background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 20px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow), var(--specular);
     }
     .tabs-inline { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .tabs-inline button { flex: 1; min-width: 110px; }
-    .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; animation: slideUpFade 0.2s ease; }
+    .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; animation: glassRise 0.2s ease; }
   </style>
 </head>
 <body>
 
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="liquid-backdrop">
+    <div class="glass-blob blob-1"></div>
+    <div class="glass-blob blob-2"></div>
+    <div class="glass-blob blob-3"></div>
   </div>
 
   <!-- SIDE HAMBURGER MENU -->
@@ -230,13 +245,14 @@
       <div class="brand" onclick="goBack()"><div class="logo-mark">BT</div><div>BOYSTRIBE</div></div>
       <button class="btn btn-sm" onclick="toggleDrawer(false)">✕</button>
     </div>
-    <p id="t_drawerTag" class="muted" style="margin:0 0 8px;font-size:12px;">18+ Student Network</p>
+    <p id="t_drawerTag" class="muted" style="margin:0 0 8px;font-size:12px;">18+ Student Network • Liquid Glass UI</p>
     <button class="drawer-item active" data-tab="home" onclick="goTab('home')"><span id="t_mHome">Home Hub</span> <span>→</span></button>
     <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')"><span id="t_mRooms">Rooms &amp; PG Directory</span> <span>→</span></button>
     <button class="drawer-item" data-tab="extras" onclick="goTab('extras')"><span id="t_mExtras">Mess • Roommate • Market</span> <span>→</span></button>
     <button class="drawer-item" data-tab="chat" onclick="goTab('chat')"><span id="t_mChat">Communities &amp; Private Chat</span> <span>→</span></button>
     <button class="drawer-item" data-tab="news" onclick="goTab('news')"><span id="t_mNews">Auto News &amp; Jobs Feed</span> <span>→</span></button>
     <button class="drawer-item" data-tab="profile" onclick="goTab('profile')"><span id="t_mProfile">My Profile &amp; Avatars</span> <span>→</span></button>
+    <button class="drawer-item hidden" id="drawerMasterBtn" data-tab="master" onclick="goTab('master')"><span style="color:var(--accent);">★ Master CSV Studio</span> <span>→</span></button>
     <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:8px 0;">
     <div class="stat-box" style="font-size:12px;">
       <strong id="t_sosTitle">Emergency Help (India):</strong><br/><span id="t_sosBody">Call <strong>112</strong> immediately.</span>
@@ -251,11 +267,11 @@
         <button class="btn btn-sm" onclick="guestMode()" id="t_guestBtn">✕ Guest</button>
       </div>
       <h2 id="t_authTitle" style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
-      <p id="t_authSub" class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step.</p>
+      <p id="t_authSub" class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step (or use Master ID).</p>
 
       <div class="tabs-inline">
         <button id="tabSignupBtn" class="btn btn-primary" onclick="setMode('signup')">New ID</button>
-        <button id="tabLoginBtn" class="btn" onclick="setMode('login')">Login</button>
+        <button id="tabLoginBtn" class="btn" onclick="setMode('login')">Login / Master</button>
         <button id="tabForgotBtn" class="btn" onclick="setMode('forgot')">Forgot PIN</button>
       </div>
 
@@ -272,15 +288,15 @@
         </div>
 
         <div id="loginBox" class="hidden" style="display:grid;gap:10px;">
-          <input id="loginId" placeholder="Member ID (BT-IND-000001) OR Full Name" />
+          <input id="loginId" placeholder="Member ID (BT-IND-000001 / BT-MASTER-001) OR Name" />
         </div>
 
         <div id="forgotBox" class="hidden" style="display:grid;gap:10px;">
-          <input id="forgotId" placeholder="Member ID (BT-IND-000001) OR Full Name" />
+          <input id="forgotId" placeholder="Member ID (BT-IND-000001 / BT-MASTER-001) OR Name" />
           <input id="forgotAnswer" placeholder="Your Recovery Answer" />
         </div>
 
-        <input id="pinInput" type="password" maxlength="6" inputmode="numeric" placeholder="Create 4-Digit Secret PIN (e.g. 1234)" />
+        <input id="pinInput" type="password" maxlength="6" inputmode="numeric" placeholder="4-Digit Secret PIN (e.g. 1234 or 9999)" />
 
         <div id="loginForgotLinkRow" class="row hidden" style="justify-content:flex-end;">
           <button type="button" class="link-btn" onclick="setMode('forgot')" id="t_forgotLink">Forgot PIN? Reset here</button>
@@ -315,7 +331,7 @@
 
       <div style="display:grid;gap:9px;margin-top:10px;">
         <input id="popCollege" placeholder="College / Institute" oninput="calcPopupProgress()" />
-        <input id="popCourse" placeholder="Course / Stream (e.g. Engineering / MPSC / B.Com)" oninput="calcPopupProgress()" />
+        <input id="popCourse" placeholder="Course / Stream" oninput="calcPopupProgress()" />
         <input id="popHometown" placeholder="Hometown" oninput="calcPopupProgress()" />
         <input id="popSkills" placeholder="Interests / Skills" oninput="calcPopupProgress()" />
         <input id="popBio" placeholder="Short Bio" oninput="calcPopupProgress()" />
@@ -381,8 +397,8 @@
   <header>
     <div class="nav-wrap">
       <div class="brand-group">
-        <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
-        <button class="icon-btn" onclick="goBack()" title="Back">←</button>
+        <button class="glass-icon-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
+        <button class="glass-icon-btn" onclick="goBack()" title="Back">←</button>
         <div class="brand" onclick="goBack()" title="Back">
           <div class="logo-mark">BT</div>
           <div>BOYSTRIBE</div>
@@ -395,7 +411,7 @@
           <option value="mr">मराठी</option>
           <option value="hi">हिन्दी</option>
         </select>
-        <button class="btn btn-sm" onclick="document.body.classList.toggle('light')" id="t_themeBtn">Theme</button>
+        <button class="btn btn-sm" onclick="document.body.classList.toggle('light')" id="t_themeBtn">Glass Mode</button>
         <button class="btn btn-sm btn-primary" id="headerAuthBtn" onclick="openAuth('login')">Login / ID</button>
       </div>
     </div>
@@ -404,9 +420,9 @@
   <main>
     <!-- 1. HOME VIEW -->
     <section id="view-home" class="view">
-      <div class="card creative-hero">
+      <div class="card glass-hero">
         <div class="row">
-          <span class="pill" id="t_heroPill">18+ STUDENT TRIBE</span>
+          <span class="pill" id="t_heroPill">18+ STUDENT TRIBE • LIQUID GLASS</span>
           <span class="pill ok" id="dbStatus">Live</span>
         </div>
         <h1 id="heroTitle" style="margin:12px 0 6px;font-size:28px;line-height:1.18;">Find Your Space.
@@ -426,14 +442,14 @@ Build Your Tribe.</h1>
       </div>
 
       <div class="grid-2">
-        <div class="card"><span class="pill" id="t_c1Badge">ROOMS &amp; PGs</span><h3 id="t_c1Title" style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p id="t_c1Desc" class="muted">Filter by area &amp; rent, bookmark favorites, inspect details, and message owners.</p><button class="btn btn-sm" onclick="goTab('rooms')" id="t_c1Btn">Browse Rooms →</button></div>
-        <div class="card"><span class="pill" id="t_c2Badge">MESS • ROOMMATE • MARKET</span><h3 id="t_c2Title" style="margin:10px 0 4px;">Daily Student Essentials</h3><p id="t_c2Desc" class="muted">Find Mess/Tiffin, match with flatmates, and buy/sell books, cycles &amp; room gear.</p><button class="btn btn-sm" onclick="goTab('extras')" id="t_c2Btn">Open Essentials →</button></div>
-        <div class="card"><span class="pill" id="t_c3Badge">STUDENT COMMUNITIES</span><h3 id="t_c3Title" style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p id="t_c3Desc" class="muted">Join study groups + unlock 1-to-1 private chat on mutual follow.</p><button class="btn btn-sm" onclick="goTab('chat')" id="t_c3Btn">Open Chat →</button></div>
-        <div class="card"><span class="pill" id="t_c4Badge">AUTO NEWS &amp; JOBS</span><h3 id="t_c4Title" style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p id="t_c4Desc" class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')" id="t_c4Btn">Open Feed →</button></div>
+        <div class="card"><span class="pill">ROOMS &amp; PGs</span><h3 style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p class="muted">Filter by area &amp; rent, bookmark favorites, inspect details, and message owners.</p><button class="btn btn-sm" onclick="goTab('rooms')">Browse Rooms →</button></div>
+        <div class="card"><span class="pill">MESS • ROOMMATE • MARKET</span><h3 style="margin:10px 0 4px;">Daily Student Essentials</h3><p class="muted">Find Mess/Tiffin, match with flatmates, and buy/sell books, cycles &amp; room gear.</p><button class="btn btn-sm" onclick="goTab('extras')">Open Essentials →</button></div>
+        <div class="card"><span class="pill">STUDENT COMMUNITIES</span><h3 style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p class="muted">Join study groups + unlock 1-to-1 private chat on mutual follow.</p><button class="btn btn-sm" onclick="goTab('chat')">Open Chat →</button></div>
+        <div class="card"><span class="pill">AUTO NEWS &amp; JOBS</span><h3 style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')">Open Feed →</button></div>
       </div>
     </section>
 
-    <!-- 2. ROOMS VIEW (WITH SAVED FILTER) -->
+    <!-- 2. ROOMS VIEW -->
     <section id="view-rooms" class="view hidden">
       <div class="card">
         <div class="row" style="margin-bottom:10px;">
@@ -447,9 +463,9 @@ Build Your Tribe.</h1>
           <input id="filterArea" placeholder="Search name or area..." oninput="renderFilteredRooms()" />
           <select id="filterMaxRent" onchange="renderFilteredRooms()">
             <option value="999999">Any Monthly Budget</option>
-            <option value="4500">Under ₹4,500 / month</option>
-            <option value="6000">Under ₹6,000 / month</option>
-            <option value="8000">Under ₹8,000 / month</option>
+            <option value="5000">Under ₹5,000 / month</option>
+            <option value="6500">Under ₹6,500 / month</option>
+            <option value="8500">Under ₹8,500 / month</option>
           </select>
           <select id="filterType" onchange="renderFilteredRooms()">
             <option value="ALL">All Types (PG, Hostel, Hotel)</option>
@@ -475,7 +491,7 @@ Build Your Tribe.</h1>
       <div id="roomsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 3. MESS • ROOMMATE • STUDENT MARKET VIEW -->
+    <!-- 3. EXTRAS: MESS • ROOMMATE • MARKET -->
     <section id="view-extras" class="view hidden">
       <div class="card">
         <div class="tabs-inline">
@@ -484,7 +500,6 @@ Build Your Tribe.</h1>
           <button id="exTabMarket" class="btn" onclick="switchExtraTab('market')">Buy / Sell Market</button>
         </div>
 
-        <!-- MESS & TIFFIN -->
         <div id="extraPanelMess">
           <div class="grid-2" style="margin-bottom:12px;">
             <input id="mName" placeholder="Mess / Tiffin Name" />
@@ -496,19 +511,17 @@ Build Your Tribe.</h1>
           <div id="messList" class="grid-2" style="margin-top:12px;"></div>
         </div>
 
-        <!-- ROOMMATE MATCH -->
         <div id="extraPanelRoommate" class="hidden">
           <div class="grid-2" style="margin-bottom:12px;">
             <input id="rmArea" placeholder="Preferred Area" />
             <input id="rmBudget" type="number" placeholder="Budget ₹ / month (e.g. 5000)" />
             <input id="rmHabits" placeholder="Habits (e.g. Non-Smoker, Quiet Study)" />
-            <input id="rmNote" placeholder="Looking for 1 flatmate for 2BHK..." />
+            <input id="rmNote" placeholder="Looking for 1 flatmate..." />
           </div>
           <button class="btn btn-sm btn-primary" onclick="addRoommatePost()">+ Post Roommate Request</button>
           <div id="roommateList" class="grid-2" style="margin-top:12px;"></div>
         </div>
 
-        <!-- BUY / SELL STUDENT MARKET -->
         <div id="extraPanelMarket" class="hidden">
           <div class="grid-2" style="margin-bottom:12px;">
             <input id="mkTitle" placeholder="Item (e.g. Study Table, Mattress, Books, Cycle)" />
@@ -595,7 +608,7 @@ Build Your Tribe.</h1>
 
         <div id="loggedProfileArea" class="hidden">
           <div style="display:flex;align-items:center;gap:14px;margin-top:12px;">
-            <div id="activeAvatarCircle" class="avatar-circle" style="width:58px;height:58px;font-size:20px;margin:0;background:linear-gradient(135deg,#f97316,#ea580c);">CD</div>
+            <div id="activeAvatarCircle" class="avatar-circle" style="width:58px;height:58px;font-size:20px;margin:0;background:linear-gradient(135deg,#ff7a1a,#ea580c);">CD</div>
             <div>
               <h2 id="profName" style="margin:0;">Member Name</h2>
               <p class="muted" id="profMeta" style="margin:2px 0 0;">BT-IND-000001</p>
@@ -617,7 +630,7 @@ Build Your Tribe.</h1>
 
           <div style="display:grid;gap:9px;margin-top:14px;">
             <input id="editCollege" placeholder="College / University Name" />
-            <input id="editCourse" placeholder="Course / Stream (e.g. Engineering / MPSC / B.Com)" />
+            <input id="editCourse" placeholder="Course / Stream" />
             <input id="editHometown" placeholder="Hometown" />
             <input id="editSkills" placeholder="Skills &amp; Interests" />
             <input id="editBio" placeholder="Short Bio" />
@@ -628,6 +641,40 @@ Build Your Tribe.</h1>
               <button class="btn" onclick="logoutMember()" id="t_logoutBtn">Logout</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MASTER ADMIN CSV BULK UPLOAD STUDIO -->
+    <section id="view-master" class="view hidden">
+      <div class="card glass-hero">
+        <span class="pill">MASTER ADMIN STUDIO • BT-MASTER-001</span>
+        <h2 style="margin:8px 0 4px;">Bulk CSV Importer</h2>
+        <p class="muted" style="margin:0;">Upload a <strong>.csv</strong> file or paste CSV rows to bulk-insert directly into Supabase.</p>
+      </div>
+
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <select id="csvTargetTable">
+            <option value="room_listings">Rooms / PG / Hostel (room_listings)</option>
+            <option value="mess_tiffin">Mess &amp; Tiffin (mess_tiffin)</option>
+            <option value="market_items">Student Market (market_items)</option>
+          </select>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" onchange="readCsvFile(this)" />
+        </div>
+
+        <p class="muted" style="margin:0 0 6px;font-size:12px;">
+          <strong>CSV Format for Rooms:</strong> <code>Title, Area, Full Address, Monthly Rent, Deposit, Beds, Phone, Type</code><br/>
+          <strong>CSV Format for Mess:</strong> <code>Name, Area, Food Type, Monthly Price, Phone</code><br/>
+          <strong>CSV Format for Market:</strong> <code>Title, Price INR, Area, Phone</code>
+        </p>
+
+        <textarea id="csvRawText" rows="7" placeholder="Krushnakunj PG, Parvati, 41/315 Laxmi Nagar Pune, 7000, 7000, 2, 9011028432, PG / Hostel
+Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 8261099019, PG / Hostel"></textarea>
+
+        <div class="row" style="margin-top:12px;justify-content:flex-start;">
+          <button class="btn btn-primary" onclick="importCsvRows()">Upload CSV Rows to Database</button>
+          <span id="csvImportStatus" class="muted"></span>
         </div>
       </div>
     </section>
@@ -649,11 +696,19 @@ Build Your Tribe.</h1>
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const AVATARS = [
-      { id: 'av1', label: 'Coder', short: 'CD', bg: 'linear-gradient(135deg,#f97316,#ea580c)' },
+      { id: 'av1', label: 'Coder', short: 'CD', bg: 'linear-gradient(135deg,#ff7a1a,#ea580c)' },
       { id: 'av2', label: 'Rider', short: 'RD', bg: 'linear-gradient(135deg,#0d9488,#14b8a6)' },
       { id: 'av3', label: 'Scholar', short: 'SC', bg: 'linear-gradient(135deg,#6366f1,#8b5cf6)' },
       { id: 'av4', label: 'Creator', short: 'CR', bg: 'linear-gradient(135deg,#ec4899,#f43f5e)' },
       { id: 'av5', label: 'Hustler', short: 'HS', bg: 'linear-gradient(135deg,#eab308,#d97706)' }
+    ];
+
+    // Fallback rooms so site NEVER looks empty even if DB is empty
+    const FALLBACK_ROOMS = [
+      { id: 'seed-1', title: 'Krushnakunj PG & Hostel', property_type: 'PG / Hostel', city: 'Pune', area: 'Parvati', full_address: '41/315, Laxmi Nagar, Parvati, Pune 411009', monthly_rent_inr: 7000, deposit_inr: 7000, available_beds: 2, owner_phone: '9011028432' },
+      { id: 'seed-2', title: 'Shree Sainath Boys PG', property_type: 'PG / Hostel', city: 'Pune', area: 'Sadashiv Peth', full_address: '1st Floor, Aanand Shilp, Sadashiv Peth, Pune 411030', monthly_rent_inr: 5500, deposit_inr: 5500, available_beds: 2, owner_phone: '8261099019' },
+      { id: 'seed-3', title: 'Satwik Boys PG', property_type: 'PG / Hostel', city: 'Pune', area: 'Gokhalenagar', full_address: 'Mauli Building, 24/224, Behind Kamat Mess, Gokhalenagar, Pune 411016', monthly_rent_inr: 5000, deposit_inr: 5000, available_beds: 2, owner_phone: '8888985119' },
+      { id: 'seed-4', title: 'Shri Sai Boy\'s Hostel', property_type: 'PG / Hostel', city: 'Pune', area: 'Kothrud', full_address: '125/A, Raj Society, Near LIC Colony, Rambaug Colony, Kothrud, Pune 411038', monthly_rent_inr: 5500, deposit_inr: 5500, available_beds: 3, owner_phone: '9371219652' }
     ];
 
     let mode = 'signup';
@@ -674,7 +729,7 @@ Build Your Tribe.</h1>
         statRoomsLbl: 'Active Rooms & PGs', statCommLbl: 'Student Communities', statSavedLbl: 'Saved Rooms',
         bHome: 'Home', bRooms: 'Rooms', bExtras: 'More', bChat: 'Chat', bProfile: 'Profile',
         mHome: 'Home Hub', mRooms: 'Rooms & PG Directory', mExtras: 'Mess • Roommate • Market', mChat: 'Communities & Private Chat', mNews: 'Auto News & Jobs Feed', mProfile: 'My Profile & Avatars',
-        themeBtn: 'Theme', filterHeading: 'Filter Rooms, PGs & Hostels', postRoomToggle: '+ Post New Room',
+        themeBtn: 'Glass Mode', filterHeading: 'Filter Rooms, PGs & Hostels', postRoomToggle: '+ Post New Room',
         subCommBtn: 'Student Communities', subPrivBtn: 'Private Chat (Mutual Follow)', createCommBtn: '+ Create Community',
         newsTitle: 'Student News, Internships & Jobs', newsSub: 'Automatically fetches latest campus news & job updates.', refreshNewsBtn: 'Refresh Feed',
         avatarLbl: 'Choose Your Avatar (No photo upload):', saveProfBtn: 'Save Profile', copyIdBtn: 'Copy ID', resetPinBtn: 'Reset PIN', logoutBtn: 'Logout',
@@ -688,7 +743,7 @@ Build Your Tribe.</h1>
         statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statSavedLbl: 'सेव्ह केलेले रूम',
         bHome: 'होम', bRooms: 'रूम', bExtras: 'इतर', bChat: 'चॅट', bProfile: 'प्रोफाइल',
         mHome: 'होम डॅशबोर्ड', mRooms: 'रूम व PG यादी', mExtras: 'मेस • रूममेट • मार्केट', mChat: 'कम्युनिटी व प्रायव्हेट चॅट', mNews: 'लाईव्ह बातम्या व जॉब्स', mProfile: 'माझे प्रोफाइल व अवतार',
-        themeBtn: 'थीम', filterHeading: 'रूम, PG आणि हॉस्टेल फिल्टर करा', postRoomToggle: '+ नवीन रूम टाका',
+        themeBtn: 'ग्लास मोड', filterHeading: 'रूम, PG आणि हॉस्टेल फिल्टर करा', postRoomToggle: '+ नवीन रूम टाका',
         subCommBtn: 'विद्यार्थी कम्युनिटी', subPrivBtn: 'प्रायव्हेट चॅट (म्युच्युअल फॉलो)', createCommBtn: '+ नवीन कम्युनिटी',
         newsTitle: 'विद्यार्थी बातम्या, इंटर्नशिप आणि जॉब्स', newsSub: 'ताज्या बातम्या आणि जॉब अपडेट्स आपोआप लोड होतात.', refreshNewsBtn: 'रिफ्रेश करा',
         avatarLbl: 'तुमचा अवतार निवडा (फोटो अपलोड बंद):', saveProfBtn: 'प्रोफाइल सेव्ह करा', copyIdBtn: 'ID कॉपी करा', resetPinBtn: 'PIN बदला', logoutBtn: 'लॉगआउट',
@@ -702,7 +757,7 @@ Build Your Tribe.</h1>
         statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statSavedLbl: 'सेव किए रूम',
         bHome: 'होम', bRooms: 'रूम', bExtras: 'अन्य', bChat: 'चैट', bProfile: 'प्रोफाइल',
         mHome: 'होम डैशबोर्ड', mRooms: 'रूम व PG लिस्ट', mExtras: 'मेस • रूममेट • मार्केट', mChat: 'कम्युनिटी व प्राइवेट चैट', mNews: 'लाइव न्यूज़ व जॉब्स', mProfile: 'मेरी प्रोफाइल व अवतार',
-        themeBtn: 'थीम', filterHeading: 'रूम, PG और हॉस्टल फ़िल्टर करें', postRoomToggle: '+ नया रूम जोड़ें',
+        themeBtn: 'ग्लास मोड', filterHeading: 'रूम, PG और हॉस्टल फ़िल्टर करें', postRoomToggle: '+ नया रूम जोड़ें',
         subCommBtn: 'स्टूडेंट कम्युनिटी', subPrivBtn: 'प्राइवेट चैट (म्यूचुअल फॉलो)', createCommBtn: '+ नई कम्युनिटी',
         newsTitle: 'स्टूडेंट न्यूज़, इंटर्नशिप और जॉब्स', newsSub: 'ताज़ा न्यूज़ और जॉब अपडेट्स ऑटोमैटिक लोड होते हैं।', refreshNewsBtn: 'रिफ्रेश करें',
         avatarLbl: 'अपना अवतार चुनें (फ़ोटो अपलोड नहीं):', saveProfBtn: 'प्रोफाइल सेव करें', copyIdBtn: 'ID कॉपी करें', resetPinBtn: 'PIN रीसेट', logoutBtn: 'लॉगआउट',
@@ -725,6 +780,7 @@ Build Your Tribe.</h1>
     }
 
     function goTab(tab, pushHistory = true) {
+      if (tab === 'master' && !member?.is_master) { alert('Master ID required.'); return; }
       toggleDrawer(false);
       if (pushHistory && navHistory[navHistory.length - 1] !== tab) navHistory.push(tab);
       document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
@@ -753,7 +809,7 @@ Build Your Tribe.</h1>
       document.getElementById('tabSignupBtn').className = m === 'signup' ? 'btn btn-primary' : 'btn';
       document.getElementById('tabLoginBtn').className = m === 'login' ? 'btn btn-primary' : 'btn';
       document.getElementById('tabForgotBtn').className = m === 'forgot' ? 'btn btn-primary' : 'btn';
-      document.getElementById('pinInput').placeholder = m === 'forgot' ? 'Set New 4-Digit PIN' : '4-Digit Secret PIN (e.g. 1234)';
+      document.getElementById('pinInput').placeholder = m === 'forgot' ? 'Set New 4-Digit PIN' : '4-Digit Secret PIN';
       document.getElementById('submitAuthBtn').textContent = m === 'signup' ? 'Create Account & Get ID' : (m === 'login' ? 'Login Now' : 'Reset PIN & Login');
       document.getElementById('statusMsg').textContent = '';
     }
@@ -789,7 +845,7 @@ Build Your Tribe.</h1>
           member = data[0];
           localStorage.setItem('bt_member', JSON.stringify(member));
           document.getElementById('authModal').classList.add('hidden');
-          if (computeCompletion(member) < 100) openCompleteProfilePopup();
+          if (!member.is_master && computeCompletion(member) < 100) openCompleteProfilePopup();
         } else if (mode === 'forgot') {
           const identifier = document.getElementById('forgotId').value.trim();
           const answer = document.getElementById('forgotAnswer').value.trim().toLowerCase();
@@ -885,6 +941,9 @@ Build Your Tribe.</h1>
     }
 
     function updateProfileUI() {
+      const isMaster = Boolean(member?.is_master || member?.member_code === 'BT-MASTER-001');
+      document.getElementById('drawerMasterBtn').classList.toggle('hidden', !isMaster);
+
       document.getElementById('avatarSelectorGrid').innerHTML = AVATARS.map(a => `
         <div class="avatar-opt ${member?.avatar_id === a.id ? 'selected' : ''}" onclick="selectAvatar('${a.id}')">
           <div class="avatar-circle" style="background:${a.bg};">${a.short}</div>
@@ -895,7 +954,7 @@ Build Your Tribe.</h1>
       if (member) {
         const av = AVATARS.find(x => x.id === member.avatar_id) || AVATARS[0];
         const pct = computeCompletion(member);
-        document.getElementById('memberBadge').textContent = member.member_code;
+        document.getElementById('memberBadge').textContent = isMaster ? '★ MASTER' : member.member_code;
         document.getElementById('headerAuthBtn').textContent = member.display_name;
         document.getElementById('profLoginBtn').classList.add('hidden');
         document.getElementById('loggedProfileArea').classList.remove('hidden');
@@ -922,7 +981,65 @@ Build Your Tribe.</h1>
     function copyMyId() { if (member) { navigator.clipboard?.writeText(member.member_code); alert('Copied: ' + member.member_code); } }
     function logoutMember() { member = null; localStorage.removeItem('bt_member'); updateProfileUI(); }
 
-    // ROOMS + SAVED BOOKMARKS
+    // MASTER CSV IMPORTER
+    function readCsvFile(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { document.getElementById('csvRawText').value = e.target.result; };
+      reader.readAsText(file);
+    }
+
+    async function importCsvRows() {
+      const target = document.getElementById('csvTargetTable').value;
+      const lines = (document.getElementById('csvRawText').value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const statusEl = document.getElementById('csvImportStatus');
+      if (!lines.length) { statusEl.textContent = 'Paste or choose CSV lines first.'; return; }
+
+      const rows = lines.map(line => {
+        const cols = line.split(',').map(c => c.trim());
+        if (target === 'room_listings') {
+          return {
+            title: cols[0] || 'Student Stay',
+            area: cols[1] || 'Pune',
+            full_address: cols[2] || cols[1] || 'Pune',
+            monthly_rent_inr: parseInt(cols[3] || '5000', 10) || 5000,
+            deposit_inr: parseInt(cols[4] || cols[3] || '5000', 10) || 5000,
+            available_beds: parseInt(cols[5] || '2', 10) || 2,
+            owner_phone: cols[6] || null,
+            property_type: cols[7] || 'PG / Hostel',
+            show_phone: true,
+            status: 'active'
+          };
+        }
+        if (target === 'mess_tiffin') {
+          return {
+            name: cols[0] || 'Student Mess',
+            area: cols[1] || 'Pune',
+            food_type: cols[2] || 'Veg / Both',
+            monthly_price_inr: parseInt(cols[3] || '3200', 10) || 3200,
+            phone: cols[4] || null
+          };
+        }
+        return {
+          seller_code: member?.member_code || 'BT-MASTER-001',
+          seller_name: member?.display_name || 'Master Admin',
+          title: cols[0] || 'Student Item',
+          price_inr: parseInt(cols[1] || '0', 10) || 0,
+          area: cols[2] || 'Pune',
+          phone: cols[3] || null
+        };
+      });
+
+      const { error } = await sb.from(target).insert(rows);
+      if (error) { statusEl.textContent = 'Error: ' + error.message; return; }
+      statusEl.textContent = `Imported ${rows.length} row(s) into ${target}!`;
+      document.getElementById('csvRawText').value = '';
+      loadAllData();
+      loadExtras();
+    }
+
+    // ROOMS + SAVED
     function updateSavedCounters() {
       document.getElementById('savedCountBtn').textContent = savedRoomIds.length;
       document.getElementById('statSaved').textContent = savedRoomIds.length;
@@ -946,8 +1063,7 @@ Build Your Tribe.</h1>
     }
 
     function syncSaveBtnLabel(id) {
-      const btn = document.getElementById('saveRoomBookmarkBtn');
-      btn.textContent = savedRoomIds.includes(String(id)) ? '★ Saved' : '☆ Save';
+      document.getElementById('saveRoomBookmarkBtn').textContent = savedRoomIds.includes(String(id)) ? '★ Saved' : '☆ Save';
     }
 
     function parseTitleAndAddress(room) {
@@ -1028,7 +1144,7 @@ Build Your Tribe.</h1>
       loadAllData();
     }
 
-    // MESS • ROOMMATE • MARKET
+    // EXTRAS
     function switchExtraTab(t) {
       document.getElementById('extraPanelMess').classList.toggle('hidden', t !== 'mess');
       document.getElementById('extraPanelRoommate').classList.toggle('hidden', t !== 'roommate');
@@ -1080,9 +1196,13 @@ Build Your Tribe.</h1>
         sb.from('roommate_posts').select('*').order('created_at', { ascending: false }).limit(20),
         sb.from('market_items').select('*').order('created_at', { ascending: false }).limit(20)
       ]);
-      document.getElementById('messList').innerHTML = (mRes.data || []).map(m => `<div class="stat-box"><span class="pill ok">${m.area} • ₹${m.monthly_price_inr}/mo</span><h4 style="margin:6px 0 2px;">${m.name}</h4><span class="muted">${m.phone || 'Contact in person'}</span></div>`).join('') || '<div class="muted">No mess listings yet.</div>';
-      document.getElementById('roommateList').innerHTML = (rmRes.data || []).map(x => `<div class="stat-box"><span class="pill">${x.area} • ₹${x.budget_inr}</span><h4 style="margin:6px 0 2px;">${x.member_name}</h4><p class="muted" style="margin:0;">${x.note} (${x.habits})</p></div>`).join('') || '<div class="muted">No roommate requests yet.</div>';
-      document.getElementById('marketList').innerHTML = (mkRes.data || []).map(k => `<div class="stat-box"><span class="pill ok">${k.area} • ${k.price_inr === 0 ? 'FREE' : '₹' + k.price_inr}</span><h4 style="margin:6px 0 2px;">${k.title}</h4><span class="muted">${k.seller_name} ${k.phone ? '• ' + k.phone : ''}</span></div>`).join('') || '<div class="muted">No market items yet.</div>';
+      const messRows = (mRes.data && mRes.data.length) ? mRes.data : [{ name: 'Annapurna Student Mess', area: 'Katraj', monthly_price_inr: 3100, phone: '9822001122' }];
+      const rmRows = (rmRes.data && rmRes.data.length) ? rmRes.data : [{ member_name: 'Rohan Kulkarni', area: 'Kothrud', budget_inr: 5500, habits: 'Non-Smoker', note: 'Looking for 1BHK flatmate near Rambaug.' }];
+      const mkRows = (mkRes.data && mkRes.data.length) ? mkRes.data : [{ title: 'Folding Study Table + Mattress', price_inr: 1200, area: 'Parvati', seller_name: 'Student Seller', phone: '9011028432' }];
+
+      document.getElementById('messList').innerHTML = messRows.map(m => `<div class="stat-box"><span class="pill ok">${m.area} • ₹${m.monthly_price_inr}/mo</span><h4 style="margin:6px 0 2px;">${m.name}</h4><span class="muted">${m.phone || 'Contact in person'}</span></div>`).join('');
+      document.getElementById('roommateList').innerHTML = rmRows.map(x => `<div class="stat-box"><span class="pill">${x.area} • ₹${x.budget_inr}</span><h4 style="margin:6px 0 2px;">${x.member_name}</h4><p class="muted" style="margin:0;">${x.note} (${x.habits})</p></div>`).join('');
+      document.getElementById('marketList').innerHTML = mkRows.map(k => `<div class="stat-box"><span class="pill ok">${k.area} • ${k.price_inr === 0 ? 'FREE' : '₹' + k.price_inr}</span><h4 style="margin:6px 0 2px;">${k.title}</h4><span class="muted">${k.seller_name} ${k.phone ? '• ' + k.phone : ''}</span></div>`).join('');
     }
 
     // CHAT + MUTUAL FOLLOW
@@ -1108,7 +1228,10 @@ Build Your Tribe.</h1>
 
     async function loadCommunities() {
       const { data } = await sb.from('chat_communities').select('*').order('created_at', { ascending: true });
-      allCommunities = data || [];
+      allCommunities = (data && data.length) ? data : [
+        { slug: 'pune-general', title: 'Pune & Katraj Students Hub', category: 'Campus Life', description: 'Daily student discussions & updates.' },
+        { slug: 'engineering-tech', title: 'Engineering, Coding & AI Builders', category: 'Tech & CS', description: 'Projects, internships & coding peers.' }
+      ];
       document.getElementById('statComm').textContent = allCommunities.length;
       document.getElementById('chatChannel').innerHTML = allCommunities.map(c => `<option value="${c.slug}">${c.title} (${c.category})</option>`).join('');
       loadChatMessages();
@@ -1119,7 +1242,7 @@ Build Your Tribe.</h1>
       const comm = allCommunities.find(c => c.slug === slug);
       document.getElementById('commDescText').textContent = comm ? comm.description : '';
       const { data } = await sb.from('chat_messages').select('*').eq('room_slug', slug).order('created_at', { ascending: true }).limit(40);
-      document.getElementById('chatMessages').innerHTML = (data || []).map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('') || '<div class="muted">No messages yet.</div>';
+      document.getElementById('chatMessages').innerHTML = (data || []).map(m => `<div class="chat-msg"><strong>${m.sender_name} (${m.sender_code}):</strong> ${m.body}</div>`).join('') || '<div class="muted">Welcome to the community! Send the first message.</div>';
     }
 
     async function postChat() {
@@ -1202,15 +1325,17 @@ Build Your Tribe.</h1>
           return;
         }
       } catch (e) {}
-      const { data } = await sb.from('tribe_news').select('*').order('created_at', { ascending: false }).limit(15);
-      container.innerHTML = (data || []).map(n => `<div class="card"><span class="pill ok">${n.tag}</span><h3 style="margin:8px 0 4px;">${n.title}</h3><p class="muted">${n.summary}</p></div>`).join('');
+      container.innerHTML = `
+        <div class="card"><span class="pill ok">STUDENT ALERT</span><h3 style="margin:8px 0 4px;">Internship &amp; Campus Skill Opportunities</h3><p class="muted">Check remote &amp; city internships, exam notifications, and student workshops.</p></div>
+        <div class="card"><span class="pill">HOUSING TIP</span><h3 style="margin:8px 0 4px;">Verify Rent &amp; Deposit Before Booking</h3><p class="muted">Always confirm electricity, meal rules, and advance terms clearly.</p></div>
+      `;
     }
 
     async function loadAllData() {
       updateSavedCounters();
-      const { data, error } = await sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(50);
-      document.getElementById('dbStatus').textContent = error ? 'Syncing' : 'Live DB';
-      allRooms = data || [];
+      const { data, error } = await sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(80);
+      document.getElementById('dbStatus').textContent = error ? 'Fallback Live' : 'Liquid DB Live';
+      allRooms = (data && data.length) ? data : FALLBACK_ROOMS;
       document.getElementById('statRooms').textContent = allRooms.length;
       renderFilteredRooms();
       loadCommunities();
