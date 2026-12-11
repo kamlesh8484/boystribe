@@ -25,7 +25,7 @@ export default function App() {
   const [active,setActive] = useState<PageId>('home');
   const [search,setSearch] = useState('');
   const [showAuth,setShowAuth] = useState(false);
-  const [user,setUser] = useState<{name:string;email:string}|null>(null);
+  const [isAdmin,setIsAdmin] = useState(false);
   const [toast,setToast] = useState('');
   const [saved,setSaved] = useState<string[]>(() => JSON.parse(localStorage.getItem('bt_saved') || '[]'));
   const location = useLocation(); const navigate = useNavigate();
