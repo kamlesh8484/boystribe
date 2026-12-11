@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOYSTRIBE — Find Your Space. Build Your Tribe.</title>
-  <meta name="description" content="BOYSTRIBE — Student community for PG & Hostel listings, Mess/Tiffin, Roommate Match, Student Market, study communities, mutual-follow private chat, and live student news & jobs." />
+  <meta name="description" content="BOYSTRIBE — Student community for PG & Hostel listings, Mess/Tiffin, Roommate Match, Student Market, PMPML Guide, Notes Vault, and Mutual-Follow Chat." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
       --bg: #050811;
       --surface: rgba(18, 25, 42, var(--glass-alpha));
       --surface-2: rgba(28, 38, 62, 0.74);
-      --surface-3: rgba(42, 56, 88, 0.85);
+      --surface-3: rgba(42, 56, 88, 0.86);
       --border: rgba(255, 255, 255, 0.16);
       --specular: inset 0 1px 0 rgba(255, 255, 255, 0.24);
       --text: #f8fafc;
@@ -24,15 +24,16 @@
       --accent-soft: rgba(255, 122, 26, 0.18);
       --teal: #14b8a6;
       --teal-soft: rgba(20, 184, 166, 0.18);
+      --danger: #ef4444;
       --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
     body.light {
       --bg: #eef2f8;
       --surface: rgba(255, 255, 255, var(--glass-alpha));
-      --surface-2: rgba(241, 245, 251, 0.82);
-      --surface-3: rgba(226, 232, 242, 0.92);
+      --surface-2: rgba(241, 245, 251, 0.84);
+      --surface-3: rgba(226, 232, 242, 0.94);
       --border: rgba(15, 23, 42, 0.12);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.88);
       --text: #0f172a;
       --muted: #526077;
       --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
@@ -43,19 +44,19 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 94px;
+      padding-bottom: 96px;
       overflow-x: hidden;
     }
     h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.025em; }
 
-    /* IOS LIQUID GLASS AMBIENT LAYERS */
+    /* LIQUID GLASS AMBIENT LAYERS & TEXT SHIMMER */
     .liquid-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
     .glass-blob {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.52;
+      position: absolute; border-radius: 50%; filter: blur(82px); opacity: 0.5;
       animation: liquidDrift 14s ease-in-out infinite alternate;
     }
-    .blob-1 { width: 380px; height: 380px; top: -70px; left: -60px; background: radial-gradient(circle, #ff7a1a, transparent 70%); }
-    .blob-2 { width: 420px; height: 420px; top: 16%; right: -90px; background: radial-gradient(circle, #14b8a6, transparent 70%); animation-delay: -5s; }
+    .blob-1 { width: 380px; height: 380px; top: -70px; left: -60px; background: radial-gradient(circle, var(--accent), transparent 70%); }
+    .blob-2 { width: 420px; height: 420px; top: 16%; right: -90px; background: radial-gradient(circle, var(--teal), transparent 70%); animation-delay: -5s; }
     .blob-3 { width: 340px; height: 340px; bottom: 70px; left: 25%; background: radial-gradient(circle, #3b82f6, transparent 70%); animation-delay: -9s; }
     @keyframes liquidDrift {
       0% { transform: translate(0, 0) scale(1); }
@@ -70,11 +71,24 @@
       from { opacity: 0; transform: scale(0.94) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .shimmer-headline {
+      background: linear-gradient(90deg, var(--text), var(--accent), var(--teal), var(--text));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
 
     .view { animation: glassRise 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .modal-card { animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* LIQUID GLASS HEADER */
+    /* HEADER */
     header {
       position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(24px) saturate(165%);
@@ -84,7 +98,7 @@
       box-shadow: var(--specular);
       padding: 10px 14px;
     }
-    .nav-wrap { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .nav-wrap { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand-group { display: flex; align-items: center; gap: 8px; }
     .glass-icon-btn {
       width: 35px; height: 35px; border-radius: 11px;
@@ -96,7 +110,7 @@
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; cursor: pointer; user-select: none; }
     .logo-mark {
       width: 32px; height: 32px; border-radius: 10px;
-      background: linear-gradient(135deg, #ff7a1a, #ea580c);
+      background: linear-gradient(135deg, var(--accent), #ea580c);
       color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px;
       box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35), var(--specular);
     }
@@ -105,11 +119,11 @@
     /* DRAWER */
     .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(3, 6, 14, 0.68); backdrop-filter: blur(6px); }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 285px; z-index: 75;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 290px; z-index: 75;
       backdrop-filter: blur(28px) saturate(170%);
       -webkit-backdrop-filter: blur(28px) saturate(170%);
       background: var(--surface); border-right: 1px solid var(--border); box-shadow: var(--shadow);
-      padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+      padding: 18px 14px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto;
     }
     .drawer-item {
       display: flex; align-items: center; justify-content: space-between;
@@ -122,29 +136,32 @@
       border-color: rgba(255, 122, 26, 0.32); transform: translateX(3px);
     }
 
-    /* GLASS CARDS & CONTROLS */
+    /* GLASS COMPONENTS */
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(255, 122, 26, 0.28);
     }
     .pill.ok { background: var(--teal-soft); color: var(--teal); border-color: rgba(20, 184, 166, 0.32); }
+    .pill.danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
     select, input, textarea {
       width: 100%; font: inherit; font-size: 13.5px; color: var(--text);
       background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--specular);
       border-radius: 12px; padding: 10px 12px; outline: none; transition: 0.2s ease;
     }
-    select.compact { width: auto; padding: 6px 9px; font-size: 12px; font-weight: 600; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.18); }
+    select.compact { width: auto; padding: 6px 8px; font-size: 12px; font-weight: 600; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .btn {
       font: inherit; font-size: 13px; font-weight: 700; border-radius: 12px;
       padding: 10px 14px; border: 1px solid var(--border); box-shadow: var(--specular);
       background: var(--surface-2); color: var(--text); cursor: pointer; transition: 0.16s ease;
     }
     .btn:hover { background: var(--surface-3); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #ff7a1a, #ea580c); color: #fff; border: none; box-shadow: 0 10px 24px rgba(255, 122, 26, 0.32); }
-    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; box-shadow: 0 10px 24px rgba(20, 184, 166, 0.28); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #ea580c); color: #fff; border: none; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, var(--teal)); color: #fff; border: none; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
     .btn-whatsapp { background: #22c55e; color: #052e16; border: none; font-weight: 800; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
     .link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
@@ -159,9 +176,14 @@
     }
     .glass-hero {
       background:
-        linear-gradient(135deg, rgba(255, 122, 26, 0.24) 0%, rgba(59, 130, 246, 0.14) 52%, rgba(20, 184, 166, 0.18) 100%),
+        linear-gradient(135deg, var(--accent-soft) 0%, rgba(59, 130, 246, 0.14) 52%, var(--teal-soft) 100%),
         var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .notice-bar {
+      background: linear-gradient(90deg, var(--accent-soft), var(--teal-soft));
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
+      font-size: 12.5px; font-weight: 600;
     }
     .grid-2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
     .grid-3 { display: grid; gap: 10px; grid-template-columns: 1fr; }
@@ -173,13 +195,12 @@
       background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--specular);
       border-radius: 15px; padding: 12px; transition: transform 0.18s ease;
     }
-    .stat-box:hover { transform: translateY(-2px); }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .hidden { display: none !important; }
 
     .room-card { cursor: pointer; }
-    .room-card:hover { transform: translateY(-3px); border-color: rgba(255, 122, 26, 0.5); }
+    .room-card:hover { transform: translateY(-3px); border-color: var(--accent); }
     .room-title-big { font-size: 18px; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
     .room-addr-small { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
 
@@ -188,7 +209,6 @@
       background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px;
       padding: 8px 4px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.18s ease;
     }
-    .avatar-opt:hover { transform: translateY(-2px); }
     .avatar-opt.selected { border-color: var(--accent); background: var(--accent-soft); }
     .avatar-circle {
       width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 4px;
@@ -196,7 +216,16 @@
     }
 
     .progress-wrap { width: 100%; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #ff7a1a, #14b8a6); transition: width 0.35s ease; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); transition: width 0.35s ease; }
+
+    /* FLOATING AI SAHAYAK BUTTON */
+    .ai-fab {
+      position: fixed; right: 16px; bottom: 82px; z-index: 45;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      color: #fff; border: none; border-radius: 999px; padding: 11px 16px;
+      font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
 
     /* FLOATING LIQUID GLASS BOTTOM BAR */
     .bottom-nav {
@@ -223,10 +252,10 @@
       backdrop-filter: blur(26px) saturate(170%);
       -webkit-backdrop-filter: blur(26px) saturate(170%);
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow), var(--specular);
+      padding: 20px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow), var(--specular);
     }
     .tabs-inline { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tabs-inline button { flex: 1; min-width: 110px; }
+    .tabs-inline button { flex: 1; min-width: 105px; }
     .chat-msg { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 12px; font-size: 13.5px; animation: glassRise 0.2s ease; }
   </style>
 </head>
@@ -238,6 +267,9 @@
     <div class="glass-blob blob-3"></div>
   </div>
 
+  <!-- FLOATING AI SAHAYAK BUTTON -->
+  <button class="ai-fab" onclick="toggleAiModal(true)">✨ AI Sahayak</button>
+
   <!-- SIDE HAMBURGER MENU -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="drawer hidden">
@@ -245,29 +277,83 @@
       <div class="brand" onclick="goBack()"><div class="logo-mark">BT</div><div>BOYSTRIBE</div></div>
       <button class="btn btn-sm" onclick="toggleDrawer(false)">✕</button>
     </div>
-    <p id="t_drawerTag" class="muted" style="margin:0 0 8px;font-size:12px;">18+ Student Network • Liquid Glass UI</p>
+    <p class="muted" style="margin:0 0 8px;font-size:12px;">18+ Student Super Platform</p>
     <button class="drawer-item active" data-tab="home" onclick="goTab('home')"><span id="t_mHome">Home Hub</span> <span>→</span></button>
     <button class="drawer-item" data-tab="rooms" onclick="goTab('rooms')"><span id="t_mRooms">Rooms &amp; PG Directory</span> <span>→</span></button>
     <button class="drawer-item" data-tab="extras" onclick="goTab('extras')"><span id="t_mExtras">Mess • Roommate • Market</span> <span>→</span></button>
+    <button class="drawer-item" data-tab="tools" onclick="goTab('tools')"><span id="t_mTools">PMPML • Notes • 75% Calc</span> <span>→</span></button>
     <button class="drawer-item" data-tab="chat" onclick="goTab('chat')"><span id="t_mChat">Communities &amp; Private Chat</span> <span>→</span></button>
     <button class="drawer-item" data-tab="news" onclick="goTab('news')"><span id="t_mNews">Auto News &amp; Jobs Feed</span> <span>→</span></button>
     <button class="drawer-item" data-tab="profile" onclick="goTab('profile')"><span id="t_mProfile">My Profile &amp; Avatars</span> <span>→</span></button>
-    <button class="drawer-item hidden" id="drawerMasterBtn" data-tab="master" onclick="goTab('master')"><span style="color:var(--accent);">★ Master CSV Studio</span> <span>→</span></button>
+    <button class="drawer-item hidden" id="drawerMasterBtn" data-tab="master" onclick="goTab('master')"><span style="color:var(--accent);">★ Master Control Studio</span> <span>→</span></button>
     <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:8px 0;">
     <div class="stat-box" style="font-size:12px;">
-      <strong id="t_sosTitle">Emergency Help (India):</strong><br/><span id="t_sosBody">Call <strong>112</strong> immediately.</span>
+      <strong>Emergency Helplines (India):</strong><br/>
+      Police/Medical: <strong>112</strong> • Women: <strong>1091</strong>
     </div>
   </aside>
+
+  <!-- CUSTOM THEME BUILDER MODAL -->
+  <div id="customThemeModal" class="modal-bg hidden">
+    <div class="modal-card" style="max-width:410px;">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="pill">CUSTOM LIQUID THEME</span>
+        <button class="btn btn-sm" onclick="toggleCustomThemeModal()">✕</button>
+      </div>
+      <h3 style="margin:4px 0 10px;">Design Your Own Theme</h3>
+      <div style="display:grid;gap:12px;">
+        <label class="row" style="font-size:13px;">
+          <span>Primary Accent Colour</span>
+          <input type="color" id="custAccent" value="#ff7a1a" style="width:64px;height:36px;padding:2px;" oninput="applyCustomLive()" />
+        </label>
+        <label class="row" style="font-size:13px;">
+          <span>Secondary Glow Colour</span>
+          <input type="color" id="custGlow" value="#14b8a6" style="width:64px;height:36px;padding:2px;" oninput="applyCustomLive()" />
+        </label>
+        <label style="font-size:13px;">
+          <span>Glass Opacity (<span id="custAlphaVal">0.72</span>)</span>
+          <input type="range" id="custAlpha" min="0.45" max="0.95" step="0.01" value="0.72" oninput="applyCustomLive()" />
+        </label>
+        <button class="btn btn-primary" onclick="saveAndCloseCustomTheme()">Save Custom Theme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI STUDENT SAHAYAK MODAL -->
+  <div id="aiSahayakModal" class="modal-bg hidden">
+    <div class="modal-card" style="max-width:500px;">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="pill ok">✨ AI STUDENT SAHAYAK</span>
+        <button class="btn btn-sm" onclick="toggleAiModal(false)">✕</button>
+      </div>
+      <h3 style="margin:4px 0;">Ask Anything About Pune Rooms, Mess &amp; Study</h3>
+      <p class="muted" style="margin-top:0;">Searches your live database instantly (or connect optional Gemini API key below).</p>
+
+      <div id="aiReplyBox" class="stat-box" style="min-height:90px;max-height:220px;overflow-y:auto;margin-bottom:10px;font-size:13.5px;">
+        Namaste! Try asking: <em>"Katraj madhe 5500 chya aat PG sang"</em>, <em>"Mess sang"</em>, or <em>"Deposit checklist"</em>.
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input id="aiPromptInput" placeholder="Ask about PG, budget, mess, bus..." onkeydown="if(event.key==='Enter') runAiSahayak()" />
+        <button class="btn btn-primary" onclick="runAiSahayak()">Ask</button>
+      </div>
+
+      <details style="font-size:12px;color:var(--muted);">
+        <summary style="cursor:pointer;">Optional: Connect Gemini API Key for Full AI Chat</summary>
+        <input id="geminiKeyInput" type="password" style="margin-top:6px;" placeholder="Paste AIzaSy... Gemini API Key (saved locally)" onchange="localStorage.setItem('bt_gemini_key', this.value.trim())" />
+      </details>
+    </div>
+  </div>
 
   <!-- ACCOUNT LOGIN / SIGNUP / FORGOT PIN MODAL -->
   <div id="authModal" class="modal-bg">
     <div class="modal-card">
       <div class="row" style="margin-bottom:6px;">
-        <span class="pill" id="t_agePill">18+ INDIA ONLY • INSTANT PASS</span>
-        <button class="btn btn-sm" onclick="guestMode()" id="t_guestBtn">✕ Guest</button>
+        <span class="pill">18+ INDIA ONLY • INSTANT PASS</span>
+        <button class="btn btn-sm" onclick="guestMode()">✕ Guest</button>
       </div>
-      <h2 id="t_authTitle" style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
-      <p id="t_authSub" class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step (or use Master ID).</p>
+      <h2 style="margin:4px 0;">BOYSTRIBE Member Pass</h2>
+      <p class="muted" style="margin-top:0;">Create your instant <strong>BT-IND</strong> Member ID in 1 step (or use Master ID).</p>
 
       <div class="tabs-inline">
         <button id="tabSignupBtn" class="btn btn-primary" onclick="setMode('signup')">New ID</button>
@@ -299,12 +385,12 @@
         <input id="pinInput" type="password" maxlength="6" inputmode="numeric" placeholder="4-Digit Secret PIN (e.g. 1234 or 9999)" />
 
         <div id="loginForgotLinkRow" class="row hidden" style="justify-content:flex-end;">
-          <button type="button" class="link-btn" onclick="setMode('forgot')" id="t_forgotLink">Forgot PIN? Reset here</button>
+          <button type="button" class="link-btn" onclick="setMode('forgot')">Forgot PIN? Reset here</button>
         </div>
 
         <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);">
           <input type="checkbox" id="ageCheck" style="width:auto;margin-top:2px;" />
-          <span id="t_ageLabel">I confirm I am 18 years or older (self-declaration only; not legally verified ID).</span>
+          <span>I confirm I am 18 years or older (self-declaration only; not legally verified ID).</span>
         </label>
 
         <button id="submitAuthBtn" class="btn btn-primary" style="width:100%;padding:12px;" onclick="submitAuth()">Create Account &amp; Get ID</button>
@@ -317,14 +403,14 @@
   <div id="completeProfileModal" class="modal-bg hidden">
     <div class="modal-card">
       <div class="row">
-        <span class="pill ok" id="t_popBadge">WELCOME TO BOYSTRIBE</span>
-        <button class="btn btn-sm" onclick="closeCompletePopup()" id="t_skipBtn">Skip for Now</button>
+        <span class="pill ok">WELCOME TO BOYSTRIBE</span>
+        <button class="btn btn-sm" onclick="closeCompletePopup()">Skip for Now</button>
       </div>
       <h2 id="welcomePopupTitle" style="margin:10px 0 4px;">Your ID: BT-IND-000001</h2>
-      <p id="t_popSub" class="muted" style="margin-top:0;">Complete your profile (optional) to reach 100%.</p>
+      <p class="muted" style="margin-top:0;">Complete your profile (optional) to reach 100%.</p>
 
       <div class="row" style="font-size:12px;font-weight:700;">
-        <span id="t_popScoreLbl">Profile Completion</span>
+        <span>Profile Completion</span>
         <span id="popupPctText" style="color:var(--teal);">25%</span>
       </div>
       <div class="progress-wrap"><div id="popupPctBar" class="progress-fill" style="width:25%;"></div></div>
@@ -336,21 +422,21 @@
         <input id="popSkills" placeholder="Interests / Skills" oninput="calcPopupProgress()" />
         <input id="popBio" placeholder="Short Bio" oninput="calcPopupProgress()" />
         <div style="display:flex;gap:8px;margin-top:4px;">
-          <button class="btn" style="flex:1;" onclick="closeCompletePopup()" id="t_fillLaterBtn">Fill Later</button>
-          <button class="btn btn-primary" style="flex:1;" onclick="saveOptionalDetails()" id="t_savePopBtn">Save Details</button>
+          <button class="btn" style="flex:1;" onclick="closeCompletePopup()">Fill Later</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="saveOptionalDetails()">Save Details</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ROOM FULL DETAIL WINDOW + SAVE BOOKMARK + DIRECT CONTACT & WHATSAPP -->
+  <!-- ROOM FULL DETAIL WINDOW + RENT SPLIT CALCULATOR + 5-POINT SCAM GUARD -->
   <div id="roomDetailModal" class="modal-bg hidden">
-    <div class="modal-card" style="max-width:540px;">
+    <div class="modal-card" style="max-width:560px;">
       <div class="row" style="margin-bottom:8px;">
         <span class="pill" id="detTypeBadge">PG / Hostel</span>
         <div style="display:flex;gap:6px;">
           <button class="btn btn-sm btn-teal" id="saveRoomBookmarkBtn" onclick="toggleSaveRoom()">☆ Save</button>
-          <button class="btn btn-sm" onclick="closeRoomDetail()" id="t_backRoomsBtn">← Back</button>
+          <button class="btn btn-sm" onclick="closeRoomDetail()">← Back</button>
         </div>
       </div>
 
@@ -359,35 +445,62 @@
 
       <div class="grid-2" style="margin-bottom:12px;">
         <div class="stat-box">
-          <span class="muted" id="t_detRentLbl">Monthly Rent</span>
+          <span class="muted">Monthly Rent</span>
           <h3 id="detRent" style="margin:4px 0 0;color:var(--accent);">₹5,000 / month</h3>
         </div>
         <div class="stat-box">
-          <span class="muted" id="t_detDepLbl">Security Deposit</span>
+          <span class="muted">Security Deposit</span>
           <h3 id="detDeposit" style="margin:4px 0 0;color:var(--teal);">₹5,000</h3>
         </div>
         <div class="stat-box">
-          <span class="muted" id="t_detBedLbl">Available Beds</span>
+          <span class="muted">Available Beds</span>
           <h3 id="detBeds" style="margin:4px 0 0;">2 Beds</h3>
         </div>
         <div class="stat-box">
-          <span class="muted" id="t_detAreaLbl">Area &amp; City</span>
+          <span class="muted">Area &amp; City</span>
           <h3 id="detArea" style="margin:4px 0 0;">Area, City</h3>
         </div>
       </div>
 
-      <div class="stat-box" style="margin-bottom:14px;">
-        <strong id="t_mapsTitle">Google Maps Location:</strong>
-        <p class="muted" id="t_mapsSub" style="margin:4px 0 8px;">Open exact location in Google Maps.</p>
-        <a id="detMapsLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-teal" style="display:inline-block;text-decoration:none;"><span id="t_openMapsBtn">Open in Google Maps ↗</span></a>
+      <!-- RENT SPLIT CALCULATOR -->
+      <div class="stat-box" style="margin-bottom:12px;">
+        <div class="row">
+          <strong>Roommate Split Calculator</strong>
+          <select id="splitCount" class="compact" onchange="updateRentSplit()">
+            <option value="1">1 Person (Solo)</option>
+            <option value="2" selected>2 Roommates</option>
+            <option value="3">3 Roommates</option>
+            <option value="4">4 Roommates</option>
+          </select>
+        </div>
+        <p id="splitResultText" class="muted" style="margin:6px 0 0;">Per Person: ₹2,500/mo rent + ₹2,500 deposit</p>
+      </div>
+
+      <!-- 5-POINT DEPOSIT SCAM GUARD -->
+      <div class="stat-box" style="margin-bottom:12px;">
+        <strong>Before Paying Deposit — 5 Checkpoints:</strong>
+        <div style="display:grid;gap:4px;margin-top:6px;font-size:12px;color:var(--muted);">
+          <label><input type="checkbox" style="width:auto;" /> 1. Confirm written rent receipt / agreement</label>
+          <label><input type="checkbox" style="width:auto;" /> 2. Ask if electricity &amp; water bill are separate</label>
+          <label><input type="checkbox" style="width:auto;" /> 3. Confirm notice period &amp; deposit refund rule</label>
+          <label><input type="checkbox" style="width:auto;" /> 4. Check water timing &amp; Wi-Fi speed in person</label>
+          <label><input type="checkbox" style="width:auto;" /> 5. Never pay advance without visiting the room</label>
+        </div>
+      </div>
+
+      <div class="stat-box" style="margin-bottom:12px;">
+        <strong>Google Maps Location:</strong>
+        <div style="margin-top:6px;">
+          <a id="detMapsLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-teal" style="display:inline-block;text-decoration:none;">Open in Google Maps ↗</a>
+        </div>
       </div>
 
       <div class="card" style="background:var(--surface-2);padding:14px;">
-        <span class="pill ok" id="t_contactBadge">OWNER CONTACT &amp; WHATSAPP</span>
+        <span class="pill ok">OWNER CONTACT &amp; WHATSAPP</span>
         <h3 id="detPhoneText" style="margin:8px 0;">+91 9011028432</h3>
         <div style="display:flex;gap:8px;">
-          <a id="detCallBtn" href="#" class="btn" style="flex:1;text-align:center;text-decoration:none;"><span id="t_callBtn">Call Owner</span></a>
-          <a id="detWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;text-align:center;text-decoration:none;"><span id="t_waBtn">Chat on WhatsApp</span></a>
+          <a id="detCallBtn" href="#" onclick="logActivity('CALL_OWNER', selectedRoom?.title)" class="btn" style="flex:1;text-align:center;text-decoration:none;">Call Owner</a>
+          <a id="detWaBtn" href="#" target="_blank" rel="noopener" onclick="logActivity('CLICK_WHATSAPP', selectedRoom?.title)" class="btn btn-whatsapp" style="flex:1;text-align:center;text-decoration:none;">Chat on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -411,7 +524,14 @@
           <option value="mr">मराठी</option>
           <option value="hi">हिन्दी</option>
         </select>
-        <button class="btn btn-sm" onclick="document.body.classList.toggle('light')" id="t_themeBtn">Glass Mode</button>
+        <select id="themeSelect" class="compact" onchange="applyPresetTheme(this.value)">
+          <option value="ember">Ember Glass</option>
+          <option value="cobalt">Metro Cobalt</option>
+          <option value="kesari">Kesari Tribe</option>
+          <option value="frost">Frost Daylight</option>
+          <option value="custom">Custom</option>
+        </select>
+        <button class="btn btn-sm" onclick="toggleCustomThemeModal()">🎨</button>
         <button class="btn btn-sm btn-primary" id="headerAuthBtn" onclick="openAuth('login')">Login / ID</button>
       </div>
     </div>
@@ -420,18 +540,22 @@
   <main>
     <!-- 1. HOME VIEW -->
     <section id="view-home" class="view">
+      <div id="pinnedNoticeBanner" class="notice-bar">
+        📢 Welcome to BOYSTRIBE Pune! Always check the 5-point Deposit Checklist before paying any room advance.
+      </div>
+
       <div class="card glass-hero">
         <div class="row">
-          <span class="pill" id="t_heroPill">18+ STUDENT TRIBE • LIQUID GLASS</span>
+          <span class="pill">18+ STUDENT SUPER PLATFORM</span>
           <span class="pill ok" id="dbStatus">Live</span>
         </div>
-        <h1 id="heroTitle" style="margin:12px 0 6px;font-size:28px;line-height:1.18;">Find Your Space.
+        <h1 id="heroTitle" class="shimmer-headline" style="margin:12px 0 6px;font-size:30px;line-height:1.15;">Find Your Space.
 Build Your Tribe.</h1>
-        <p id="heroSub" class="muted" style="margin-bottom:16px;max-width:640px;">Verified PGs &amp; Hostels, Mess &amp; Tiffin, Roommate Match, Student Market, study communities, and live student news &amp; jobs.</p>
+        <p id="heroSub" class="muted" style="margin-bottom:16px;max-width:650px;">Verified PGs &amp; Hostels, Mess &amp; Tiffin, Roommate Match, Student Market, PMPML Bus Guide, Study Vault, and Mutual-Follow Chat.</p>
         <div class="row" style="justify-content:flex-start;">
           <button class="btn btn-primary" onclick="goTab('rooms')" id="t_ctaRooms">Explore Rooms &amp; PGs</button>
-          <button class="btn btn-teal" onclick="goTab('extras')" id="t_ctaExtras">Mess • Roommate • Market</button>
-          <button class="btn" onclick="goTab('chat')" id="t_ctaChat">Join Communities</button>
+          <button class="btn btn-teal" onclick="goTab('tools')" id="t_ctaTools">PMPML • Notes • 75% Calc</button>
+          <button class="btn" onclick="goTab('extras')" id="t_ctaExtras">Mess • Roommate • Market</button>
         </div>
       </div>
 
@@ -442,10 +566,10 @@ Build Your Tribe.</h1>
       </div>
 
       <div class="grid-2">
-        <div class="card"><span class="pill">ROOMS &amp; PGs</span><h3 style="margin:10px 0 4px;">Full Details + Maps + WhatsApp</h3><p class="muted">Filter by area &amp; rent, bookmark favorites, inspect details, and message owners.</p><button class="btn btn-sm" onclick="goTab('rooms')">Browse Rooms →</button></div>
-        <div class="card"><span class="pill">MESS • ROOMMATE • MARKET</span><h3 style="margin:10px 0 4px;">Daily Student Essentials</h3><p class="muted">Find Mess/Tiffin, match with flatmates, and buy/sell books, cycles &amp; room gear.</p><button class="btn btn-sm" onclick="goTab('extras')">Open Essentials →</button></div>
-        <div class="card"><span class="pill">STUDENT COMMUNITIES</span><h3 style="margin:10px 0 4px;">Study &amp; Mutual Private Chat</h3><p class="muted">Join study groups + unlock 1-to-1 private chat on mutual follow.</p><button class="btn btn-sm" onclick="goTab('chat')">Open Chat →</button></div>
-        <div class="card"><span class="pill">AUTO NEWS &amp; JOBS</span><h3 style="margin:10px 0 4px;">Live Auto-Updating Feed</h3><p class="muted">Real-time student news, internships &amp; job updates fetched automatically.</p><button class="btn btn-sm" onclick="goTab('news')">Open Feed →</button></div>
+        <div class="card"><span class="pill">ROOMS &amp; PGs</span><h3 style="margin:10px 0 4px;">Details + Split Calc + WhatsApp</h3><p class="muted">Filter by area &amp; budget, split rent with roommates, and contact owners directly.</p><button class="btn btn-sm" onclick="goTab('rooms')">Browse Rooms →</button></div>
+        <div class="card"><span class="pill">STUDENT TOOLS</span><h3 style="margin:10px 0 4px;">PMPML Bus • Notes • 75% Attendance</h3><p class="muted">Katraj/Pune bus guide, branch notes vault, attendance calculator &amp; Lost/Found.</p><button class="btn btn-sm" onclick="goTab('tools')">Open Tools →</button></div>
+        <div class="card"><span class="pill">DAILY ESSENTIALS</span><h3 style="margin:10px 0 4px;">Mess • Roommate • Student Market</h3><p class="muted">Find daily mess/tiffin, match with flatmates, and buy/sell books &amp; cycles.</p><button class="btn btn-sm" onclick="goTab('extras')">Open Essentials →</button></div>
+        <div class="card"><span class="pill">COMMUNITIES &amp; NEWS</span><h3 style="margin:10px 0 4px;">Mutual Chat &amp; Live News/Jobs</h3><p class="muted">Join study communities, chat privately on mutual follow, and read live job alerts.</p><button class="btn btn-sm" onclick="goTab('chat')">Open Chat →</button></div>
       </div>
     </section>
 
@@ -483,15 +607,14 @@ Build Your Tribe.</h1>
             <input id="rDeposit" type="number" placeholder="Deposit ₹ (e.g. 5000)" />
             <input id="rBeds" type="number" placeholder="Available Beds (e.g. 2)" />
             <input id="rPhone" placeholder="Owner WhatsApp / Phone (10 digits)" />
-            <button class="btn btn-primary" onclick="createRoom()" id="t_publishRoomBtn">Publish Listing</button>
+            <button class="btn btn-primary" onclick="createRoom()">Publish Listing</button>
           </div>
         </div>
       </div>
-
       <div id="roomsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 3. EXTRAS: MESS • ROOMMATE • MARKET -->
+    <!-- 3. DAILY ESSENTIALS: MESS • ROOMMATE • MARKET -->
     <section id="view-extras" class="view hidden">
       <div class="card">
         <div class="tabs-inline">
@@ -535,7 +658,74 @@ Build Your Tribe.</h1>
       </div>
     </section>
 
-    <!-- 4. CHAT VIEW -->
+    <!-- 4. STUDENT TOOLS HUB: PMPML BUS • NOTES VAULT • 75% ATTENDANCE • EXPENSE TRACKER • LOST & FOUND -->
+    <section id="view-tools" class="view hidden">
+      <div class="grid-2">
+        <!-- 75% ATTENDANCE CALCULATOR -->
+        <div class="card">
+          <span class="pill">75% ATTENDANCE CALCULATOR</span>
+          <h3 style="margin:8px 0 10px;">Lecture Bunk / Attend Check</h3>
+          <div class="grid-2">
+            <input id="attTotal" type="number" placeholder="Total Lectures Held (e.g. 40)" oninput="calcAttendance()" />
+            <input id="attPresent" type="number" placeholder="Lectures Attended (e.g. 28)" oninput="calcAttendance()" />
+          </div>
+          <p id="attResultText" class="muted" style="margin:10px 0 0;font-weight:700;">Enter lectures above to check your 75% status.</p>
+        </div>
+
+        <!-- DAILY STUDENT EXPENSE TRACKER -->
+        <div class="card">
+          <span class="pill ok">DAILY EXPENSE TRACKER</span>
+          <h3 style="margin:8px 0 10px;">Today's Pocket Money Log</h3>
+          <div style="display:flex;gap:8px;">
+            <input id="expLabel" placeholder="Item (Chai, Bus, Xerox)" />
+            <input id="expAmt" type="number" placeholder="₹" style="max-width:95px;" />
+            <button class="btn btn-primary btn-sm" onclick="addExpense()">Add</button>
+          </div>
+          <p id="expTotalText" style="margin:8px 0 4px;font-weight:800;color:var(--accent);">Total Spent: ₹0</p>
+          <div id="expList" class="muted" style="max-height:95px;overflow-y:auto;font-size:12px;"></div>
+        </div>
+      </div>
+
+      <!-- PMPML BUS ROUTE HELPER -->
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <div>
+            <span class="pill">PMPML PUNE BUS GUIDE</span>
+            <h3 style="margin:6px 0 0;">Quick Student Bus Routes</h3>
+          </div>
+          <input id="busSearch" placeholder="Search Katraj, Swargate, Kothrud, Shivajinagar..." style="max-width:290px;" oninput="renderBusRoutes()" />
+        </div>
+        <div id="busRoutesGrid" class="grid-2"></div>
+      </div>
+
+      <!-- STUDY NOTES & PYQ VAULT -->
+      <div class="card">
+        <span class="pill ok">NOTES &amp; PYQ VAULT</span>
+        <h3 style="margin:8px 0 10px;">Share or Open Study Links</h3>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <input id="vBranch" placeholder="Branch (CS/IT, Mech, B.Com, MPSC)" />
+          <input id="vTitle" placeholder="Topic / Subject Notes Title" />
+          <input id="vUrl" placeholder="Google Drive / PDF Link" />
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="addVaultItem()">+ Add Study Link</button>
+        <div id="vaultList" class="grid-2" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- LOST & FOUND BOARD -->
+      <div class="card">
+        <span class="pill danger">LOST &amp; FOUND BOARD</span>
+        <h3 style="margin:8px 0 10px;">Campus &amp; Bus Lost/Found</h3>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <select id="lfKind"><option value="LOST">LOST</option><option value="FOUND">FOUND</option></select>
+          <input id="lfItem" placeholder="Item (ID Card, Keys, Charger, Wallet)" />
+          <input id="lfArea" placeholder="Area &amp; Contact Number" />
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="addLostFound()">Post Alert</button>
+        <div id="lostFoundList" class="grid-2" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. CHAT VIEW -->
     <section id="view-chat" class="view hidden">
       <div class="card">
         <div class="tabs-inline" style="margin-bottom:10px;">
@@ -546,7 +736,7 @@ Build Your Tribe.</h1>
         <div id="communityChatPanel">
           <div class="row" style="margin-bottom:10px;">
             <select id="chatChannel" style="flex:1;" onchange="loadChatMessages()"></select>
-            <button class="btn btn-sm btn-teal" onclick="document.getElementById('newCommForm').classList.toggle('hidden')" id="t_createCommBtn">+ Create Community</button>
+            <button class="btn btn-sm btn-teal" onclick="document.getElementById('newCommForm').classList.toggle('hidden')">+ Create Community</button>
           </div>
           <p id="commDescText" class="muted" style="margin:0 0 10px;"></p>
 
@@ -562,7 +752,7 @@ Build Your Tribe.</h1>
           <div id="chatMessages" style="max-height:310px;overflow-y:auto;display:grid;gap:8px;margin-bottom:10px;"></div>
           <div style="display:flex;gap:8px;">
             <input id="chatText" placeholder="Message community..." onkeydown="if(event.key==='Enter') postChat()" />
-            <button class="btn btn-primary" onclick="postChat()" id="t_sendChatBtn">Send</button>
+            <button class="btn btn-primary" onclick="postChat()">Send</button>
           </div>
         </div>
 
@@ -583,26 +773,26 @@ Build Your Tribe.</h1>
       </div>
     </section>
 
-    <!-- 5. AUTO NEWS & JOBS VIEW -->
+    <!-- 6. AUTO NEWS & JOBS VIEW -->
     <section id="view-news" class="view hidden">
       <div class="card">
         <div class="row">
           <div>
             <span class="pill ok">AUTO-LIVE FEED • NO MANUAL UPDATE NEEDED</span>
-            <h3 id="t_newsTitle" style="margin:6px 0 2px;">Student News, Internships &amp; Jobs</h3>
-            <p id="t_newsSub" class="muted" style="margin:0;">Automatically fetches latest campus news &amp; job updates.</p>
+            <h3 style="margin:6px 0 2px;">Student News, Internships &amp; Jobs</h3>
+            <p class="muted" style="margin:0;">Automatically fetches latest campus news &amp; job updates.</p>
           </div>
-          <button class="btn btn-sm" onclick="fetchAutoNews()" id="t_refreshNewsBtn">Refresh Feed</button>
+          <button class="btn btn-sm" onclick="fetchAutoNews()">Refresh Feed</button>
         </div>
       </div>
       <div id="newsContainer" class="grid-2"></div>
     </section>
 
-    <!-- 6. PROFILE VIEW -->
+    <!-- 7. PROFILE VIEW -->
     <section id="view-profile" class="view hidden">
       <div class="card">
         <div class="row">
-          <span class="pill" id="profBadge">MEMBER PROFILE</span>
+          <span class="pill">MEMBER PROFILE</span>
           <button class="btn btn-sm btn-primary" id="profLoginBtn" onclick="openAuth('signup')">Create ID / Login</button>
         </div>
 
@@ -624,7 +814,7 @@ Build Your Tribe.</h1>
           </div>
 
           <div style="margin-top:14px;">
-            <strong id="t_avatarLbl" style="font-size:13px;">Choose Your Avatar (No photo upload):</strong>
+            <strong style="font-size:13px;">Choose Your Avatar (No photo upload):</strong>
             <div class="avatar-grid" id="avatarSelectorGrid"></div>
           </div>
 
@@ -635,46 +825,77 @@ Build Your Tribe.</h1>
             <input id="editSkills" placeholder="Skills &amp; Interests" />
             <input id="editBio" placeholder="Short Bio" />
             <div class="row" style="justify-content:flex-start;">
-              <button class="btn btn-primary" onclick="saveProfileFromTab()" id="t_saveProfBtn">Save Profile</button>
-              <button class="btn" onclick="copyMyId()" id="t_copyIdBtn">Copy ID</button>
-              <button class="btn" onclick="openAuth('forgot')" id="t_resetPinBtn">Reset PIN</button>
-              <button class="btn" onclick="logoutMember()" id="t_logoutBtn">Logout</button>
+              <button class="btn btn-primary" onclick="saveProfileFromTab()">Save Profile</button>
+              <button class="btn" onclick="copyMyId()">Copy ID</button>
+              <button class="btn" onclick="openAuth('forgot')">Reset PIN</button>
+              <button class="btn" onclick="logoutMember()">Logout</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. MASTER ADMIN CSV BULK UPLOAD STUDIO -->
+    <!-- 8. MASTER ADMIN CONTROL STUDIO (BT-MASTER-001) -->
     <section id="view-master" class="view hidden">
       <div class="card glass-hero">
-        <span class="pill">MASTER ADMIN STUDIO • BT-MASTER-001</span>
-        <h2 style="margin:8px 0 4px;">Bulk CSV Importer</h2>
-        <p class="muted" style="margin:0;">Upload a <strong>.csv</strong> file or paste CSV rows to bulk-insert directly into Supabase.</p>
+        <span class="pill">MASTER CONTROL STUDIO • BT-MASTER-001</span>
+        <h2 style="margin:8px 0 4px;">Full Platform Command Center</h2>
+        <p class="muted" style="margin:0;">View live user activity, ban/unban IDs, edit pinned notice, delete/manage listings, and bulk upload CSVs.</p>
       </div>
 
       <div class="card">
-        <div class="grid-2" style="margin-bottom:12px;">
-          <select id="csvTargetTable">
-            <option value="room_listings">Rooms / PG / Hostel (room_listings)</option>
-            <option value="mess_tiffin">Mess &amp; Tiffin (mess_tiffin)</option>
-            <option value="market_items">Student Market (market_items)</option>
-          </select>
-          <input type="file" id="csvFileInput" accept=".csv,text/csv" onchange="readCsvFile(this)" />
+        <div class="tabs-inline">
+          <button id="mTabLogs" class="btn btn-primary" onclick="switchMasterTab('logs')">Live User Activity</button>
+          <button id="mTabUsers" class="btn" onclick="switchMasterTab('users')">All Users &amp; Ban/Block</button>
+          <button id="mTabManage" class="btn" onclick="switchMasterTab('manage')">Notice &amp; Edit Rooms</button>
+          <button id="mTabCsv" class="btn" onclick="switchMasterTab('csv')">Bulk CSV Upload</button>
         </div>
 
-        <p class="muted" style="margin:0 0 6px;font-size:12px;">
-          <strong>CSV Format for Rooms:</strong> <code>Title, Area, Full Address, Monthly Rent, Deposit, Beds, Phone, Type</code><br/>
-          <strong>CSV Format for Mess:</strong> <code>Name, Area, Food Type, Monthly Price, Phone</code><br/>
-          <strong>CSV Format for Market:</strong> <code>Title, Price INR, Area, Phone</code>
-        </p>
+        <!-- TAB 1: LIVE USER ACTIVITY LOGS -->
+        <div id="masterPanelLogs">
+          <div class="row" style="margin-bottom:8px;">
+            <strong>Recent User Actions (Who did what &amp; when)</strong>
+            <button class="btn btn-sm" onclick="loadMasterDashboard()">Refresh Logs</button>
+          </div>
+          <div id="masterLogsList" style="display:grid;gap:8px;max-height:360px;overflow-y:auto;"></div>
+        </div>
 
-        <textarea id="csvRawText" rows="7" placeholder="Krushnakunj PG, Parvati, 41/315 Laxmi Nagar Pune, 7000, 7000, 2, 9011028432, PG / Hostel
-Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 8261099019, PG / Hostel"></textarea>
+        <!-- TAB 2: ALL USERS + BAN / UNBAN -->
+        <div id="masterPanelUsers" class="hidden">
+          <div id="masterUsersList" style="display:grid;gap:8px;max-height:380px;overflow-y:auto;"></div>
+        </div>
 
-        <div class="row" style="margin-top:12px;justify-content:flex-start;">
-          <button class="btn btn-primary" onclick="importCsvRows()">Upload CSV Rows to Database</button>
-          <span id="csvImportStatus" class="muted"></span>
+        <!-- TAB 3: PINNED NOTICE & ROOM MANAGEMENT -->
+        <div id="masterPanelManage" class="hidden">
+          <div class="stat-box" style="margin-bottom:12px;">
+            <strong>Update Home Page Pinned Notice:</strong>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <input id="masterNoticeInput" placeholder="Enter announcement for all students..." />
+              <button class="btn btn-primary btn-sm" onclick="savePinnedNotice()">Update Notice</button>
+            </div>
+          </div>
+          <strong>Manage Room Listings (Delete / Clean):</strong>
+          <div id="masterRoomsList" style="display:grid;gap:8px;margin-top:8px;max-height:300px;overflow-y:auto;"></div>
+        </div>
+
+        <!-- TAB 4: BULK CSV UPLOAD -->
+        <div id="masterPanelCsv" class="hidden">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="csvTargetTable">
+              <option value="room_listings">Rooms / PG / Hostel (room_listings)</option>
+              <option value="mess_tiffin">Mess &amp; Tiffin (mess_tiffin)</option>
+              <option value="market_items">Student Market (market_items)</option>
+            </select>
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" onchange="readCsvFile(this)" />
+          </div>
+          <p class="muted" style="font-size:12px;margin:0 0 6px;">
+            <strong>Rooms CSV:</strong> <code>Title, Area, Full Address, Monthly Rent, Deposit, Beds, Phone, Type</code>
+          </p>
+          <textarea id="csvRawText" rows="6" placeholder="Krushnakunj PG, Parvati, Laxmi Nagar Pune, 7000, 7000, 2, 9011028432, PG / Hostel"></textarea>
+          <div class="row" style="margin-top:10px;justify-content:flex-start;">
+            <button class="btn btn-primary" onclick="importCsvRows()">Upload CSV Rows</button>
+            <span id="csvImportStatus" class="muted"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -684,7 +905,7 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
     <div class="bottom-inner">
       <button class="nav-btn active" data-tab="home" onclick="goTab('home')" id="t_bHome">Home</button>
       <button class="nav-btn" data-tab="rooms" onclick="goTab('rooms')" id="t_bRooms">Rooms</button>
-      <button class="nav-btn" data-tab="extras" onclick="goTab('extras')" id="t_bExtras">More</button>
+      <button class="nav-btn" data-tab="tools" onclick="goTab('tools')" id="t_bTools">Tools</button>
       <button class="nav-btn" data-tab="chat" onclick="goTab('chat')" id="t_bChat">Chat</button>
       <button class="nav-btn" data-tab="profile" onclick="goTab('profile')" id="t_bProfile">Profile</button>
     </div>
@@ -703,7 +924,15 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       { id: 'av5', label: 'Hustler', short: 'HS', bg: 'linear-gradient(135deg,#eab308,#d97706)' }
     ];
 
-    // Fallback rooms so site NEVER looks empty even if DB is empty
+    const PMPML_ROUTES = [
+      { route: 'Route 11 / 24', path: 'Katraj ↔ Swargate ↔ Shivajinagar', note: 'Every 10 mins • Connects Bharati Vidyapeeth & city center' },
+      { route: 'Route 103', path: 'Katraj ↔ Kothrud Depot (via Paud Road)', note: 'Direct route for MIT / Kothrud students' },
+      { route: 'Route 291 / 292', path: 'Katraj ↔ Hadapsar / Magarpatta', note: 'Best for IT internship & part-time job commute' },
+      { route: 'Route 21', path: 'Swargate ↔ Sadashiv Peth ↔ Deccan', note: 'Study library & MPSC hub connector' },
+      { route: 'Route 144', path: 'Kothrud ↔ Pune Station (via FC Road)', note: 'Direct railway station & college belt route' },
+      { route: 'Route 208', path: 'Katraj ↔ Kondhwa / Vishwakarma Univ', note: 'Frequent student shuttle route' }
+    ];
+
     const FALLBACK_ROOMS = [
       { id: 'seed-1', title: 'Krushnakunj PG & Hostel', property_type: 'PG / Hostel', city: 'Pune', area: 'Parvati', full_address: '41/315, Laxmi Nagar, Parvati, Pune 411009', monthly_rent_inr: 7000, deposit_inr: 7000, available_beds: 2, owner_phone: '9011028432' },
       { id: 'seed-2', title: 'Shree Sainath Boys PG', property_type: 'PG / Hostel', city: 'Pune', area: 'Sadashiv Peth', full_address: '1st Floor, Aanand Shilp, Sadashiv Peth, Pune 411030', monthly_rent_inr: 5500, deposit_inr: 5500, available_beds: 2, owner_phone: '8261099019' },
@@ -714,6 +943,7 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
     let mode = 'signup';
     let member = JSON.parse(localStorage.getItem('bt_member') || 'null');
     let savedRoomIds = JSON.parse(localStorage.getItem('bt_saved_rooms') || '[]');
+    let expenses = JSON.parse(localStorage.getItem('bt_expenses') || '[]');
     let showSavedOnly = false;
     let allRooms = [];
     let allCommunities = [];
@@ -721,48 +951,86 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
     let activePrivatePeer = null;
     let navHistory = ['home'];
 
+    // MULTI-THEME + CUSTOM THEME ENGINE
+    const PRESET_THEMES = {
+      ember:  { light: false, accent: '#ff7a1a', glow: '#14b8a6', alpha: '0.72', bg: '#050811' },
+      cobalt: { light: false, accent: '#38bdf8', glow: '#2dd4bf', alpha: '0.74', bg: '#060d18' },
+      kesari: { light: false, accent: '#f59e0b', glow: '#f97316', alpha: '0.74', bg: '#0b0806' },
+      frost:  { light: true,  accent: '#ea580c', glow: '#0d9488', alpha: '0.84', bg: '#eef2f8' }
+    };
+
+    function applyPresetTheme(name) {
+      if (name === 'custom') { applyCustomLive(); return; }
+      const t = PRESET_THEMES[name] || PRESET_THEMES.ember;
+      document.body.classList.toggle('light', t.light);
+      document.documentElement.style.setProperty('--bg', t.bg);
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.documentElement.style.setProperty('--teal', t.glow);
+      document.documentElement.style.setProperty('--glass-alpha', t.alpha);
+      localStorage.setItem('bt_theme_pref', JSON.stringify({ preset: name }));
+    }
+
+    function toggleCustomThemeModal() { document.getElementById('customThemeModal').classList.toggle('hidden'); }
+
+    function applyCustomLive() {
+      const accent = document.getElementById('custAccent').value;
+      const glow = document.getElementById('custGlow').value;
+      const alpha = document.getElementById('custAlpha').value;
+      document.getElementById('custAlphaVal').textContent = alpha;
+      document.body.classList.remove('light');
+      document.documentElement.style.setProperty('--bg', '#050811');
+      document.documentElement.style.setProperty('--accent', accent);
+      document.documentElement.style.setProperty('--teal', glow);
+      document.documentElement.style.setProperty('--glass-alpha', alpha);
+      document.getElementById('themeSelect').value = 'custom';
+    }
+
+    function saveAndCloseCustomTheme() {
+      localStorage.setItem('bt_theme_pref', JSON.stringify({
+        preset: 'custom',
+        accent: document.getElementById('custAccent').value,
+        glow: document.getElementById('custGlow').value,
+        alpha: document.getElementById('custAlpha').value
+      }));
+      toggleCustomThemeModal();
+    }
+
+    (function initSavedTheme() {
+      const saved = JSON.parse(localStorage.getItem('bt_theme_pref') || 'null');
+      if (!saved) return;
+      if (saved.preset === 'custom') {
+        document.getElementById('custAccent').value = saved.accent || '#ff7a1a';
+        document.getElementById('custGlow').value = saved.glow || '#14b8a6';
+        document.getElementById('custAlpha').value = saved.alpha || '0.72';
+        applyCustomLive();
+      } else {
+        document.getElementById('themeSelect').value = saved.preset;
+        applyPresetTheme(saved.preset);
+      }
+    })();
+
+    // FULL LANGUAGE SWITCH
     const LANG_DICT = {
       en: {
         heroTitle: 'Find Your Space.\nBuild Your Tribe.',
-        heroSub: 'Verified PGs & Hostels, Mess & Tiffin, Roommate Match, Student Market, study communities, and live student news & jobs.',
-        ctaRooms: 'Explore Rooms & PGs', ctaExtras: 'Mess • Roommate • Market', ctaChat: 'Join Communities',
-        statRoomsLbl: 'Active Rooms & PGs', statCommLbl: 'Student Communities', statSavedLbl: 'Saved Rooms',
-        bHome: 'Home', bRooms: 'Rooms', bExtras: 'More', bChat: 'Chat', bProfile: 'Profile',
-        mHome: 'Home Hub', mRooms: 'Rooms & PG Directory', mExtras: 'Mess • Roommate • Market', mChat: 'Communities & Private Chat', mNews: 'Auto News & Jobs Feed', mProfile: 'My Profile & Avatars',
-        themeBtn: 'Glass Mode', filterHeading: 'Filter Rooms, PGs & Hostels', postRoomToggle: '+ Post New Room',
-        subCommBtn: 'Student Communities', subPrivBtn: 'Private Chat (Mutual Follow)', createCommBtn: '+ Create Community',
-        newsTitle: 'Student News, Internships & Jobs', newsSub: 'Automatically fetches latest campus news & job updates.', refreshNewsBtn: 'Refresh Feed',
-        avatarLbl: 'Choose Your Avatar (No photo upload):', saveProfBtn: 'Save Profile', copyIdBtn: 'Copy ID', resetPinBtn: 'Reset PIN', logoutBtn: 'Logout',
-        detRentLbl: 'Monthly Rent', detDepLbl: 'Security Deposit', detBedLbl: 'Available Beds', detAreaLbl: 'Area & City',
-        openMapsBtn: 'Open in Google Maps ↗', callBtn: 'Call Owner', waBtn: 'Chat on WhatsApp', backRoomsBtn: '← Back'
+        heroSub: 'Verified PGs & Hostels, Mess & Tiffin, Roommate Match, Student Market, PMPML Bus Guide, Study Vault, and Mutual-Follow Chat.',
+        ctaRooms: 'Explore Rooms & PGs', ctaTools: 'PMPML • Notes • 75% Calc', ctaExtras: 'Mess • Roommate • Market',
+        bHome: 'Home', bRooms: 'Rooms', bTools: 'Tools', bChat: 'Chat', bProfile: 'Profile',
+        mHome: 'Home Hub', mRooms: 'Rooms & PG Directory', mExtras: 'Mess • Roommate • Market', mTools: 'PMPML • Notes • 75% Calc', mChat: 'Communities & Private Chat', mNews: 'Auto News & Jobs Feed', mProfile: 'My Profile & Avatars'
       },
       mr: {
         heroTitle: 'तुमची जागा शोधा.\nतुमचा समुदाय घडवा.',
-        heroSub: 'PG व हॉस्टेल, मेस/टिफिन, रूममेट मॅच, स्टुडंट मार्केट, कम्युनिटी चॅट आणि लाईव्ह बातम्या व जॉब्स.',
-        ctaRooms: 'रूम व PG पहा', ctaExtras: 'मेस • रूममेट • मार्केट', ctaChat: 'कम्युनिटी जॉईन करा',
-        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statSavedLbl: 'सेव्ह केलेले रूम',
-        bHome: 'होम', bRooms: 'रूम', bExtras: 'इतर', bChat: 'चॅट', bProfile: 'प्रोफाइल',
-        mHome: 'होम डॅशबोर्ड', mRooms: 'रूम व PG यादी', mExtras: 'मेस • रूममेट • मार्केट', mChat: 'कम्युनिटी व प्रायव्हेट चॅट', mNews: 'लाईव्ह बातम्या व जॉब्स', mProfile: 'माझे प्रोफाइल व अवतार',
-        themeBtn: 'ग्लास मोड', filterHeading: 'रूम, PG आणि हॉस्टेल फिल्टर करा', postRoomToggle: '+ नवीन रूम टाका',
-        subCommBtn: 'विद्यार्थी कम्युनिटी', subPrivBtn: 'प्रायव्हेट चॅट (म्युच्युअल फॉलो)', createCommBtn: '+ नवीन कम्युनिटी',
-        newsTitle: 'विद्यार्थी बातम्या, इंटर्नशिप आणि जॉब्स', newsSub: 'ताज्या बातम्या आणि जॉब अपडेट्स आपोआप लोड होतात.', refreshNewsBtn: 'रिफ्रेश करा',
-        avatarLbl: 'तुमचा अवतार निवडा (फोटो अपलोड बंद):', saveProfBtn: 'प्रोफाइल सेव्ह करा', copyIdBtn: 'ID कॉपी करा', resetPinBtn: 'PIN बदला', logoutBtn: 'लॉगआउट',
-        detRentLbl: 'मासिक भाडे', detDepLbl: 'डिपॉझिट', detBedLbl: 'उपलब्ध बेड्स', detAreaLbl: 'परिसर व शहर',
-        openMapsBtn: 'Google Maps वर पहा ↗', callBtn: 'कॉल करा', waBtn: 'WhatsApp चॅट', backRoomsBtn: '← मागे'
+        heroSub: 'PG व हॉस्टेल, मेस/टिफिन, रूममेट मॅच, स्टुडंट मार्केट, PMPML बस गाईड, स्टडी नोट्स आणि म्युच्युअल चॅट.',
+        ctaRooms: 'रूम व PG पहा', ctaTools: 'बस • नोट्स • 75% कॅल्क', ctaExtras: 'मेस • रूममेट • मार्केट',
+        bHome: 'होम', bRooms: 'रूम', bTools: 'टूल्स', bChat: 'चॅट', bProfile: 'प्रोफाइल',
+        mHome: 'होम डॅशबोर्ड', mRooms: 'रूम व PG यादी', mExtras: 'मेस • रूममेट • मार्केट', mTools: 'PMPML • नोट्स • 75% कॅल्क', mChat: 'कम्युनिटी व प्रायव्हेट चॅट', mNews: 'लाईव्ह बातम्या व जॉब्स', mProfile: 'माझे प्रोफाइल व अवतार'
       },
       hi: {
         heroTitle: 'अपनी जगह खोजें।\nअपना ट्राइब बनाएं।',
-        heroSub: 'PG व हॉस्टल, मेस/टिफिन, रूममेट मैच, स्टूडेंट मार्केट, कम्युनिटी चैट और लाइव न्यूज़ व जॉब्स।',
-        ctaRooms: 'रूम व PG देखें', ctaExtras: 'मेस • रूममेट • मार्केट', ctaChat: 'कम्युनिटी जॉइन करें',
-        statRoomsLbl: 'सक्रिय रूम व PG', statCommLbl: 'स्टडी कम्युनिटीज', statSavedLbl: 'सेव किए रूम',
-        bHome: 'होम', bRooms: 'रूम', bExtras: 'अन्य', bChat: 'चैट', bProfile: 'प्रोफाइल',
-        mHome: 'होम डैशबोर्ड', mRooms: 'रूम व PG लिस्ट', mExtras: 'मेस • रूममेट • मार्केट', mChat: 'कम्युनिटी व प्राइवेट चैट', mNews: 'लाइव न्यूज़ व जॉब्स', mProfile: 'मेरी प्रोफाइल व अवतार',
-        themeBtn: 'ग्लास मोड', filterHeading: 'रूम, PG और हॉस्टल फ़िल्टर करें', postRoomToggle: '+ नया रूम जोड़ें',
-        subCommBtn: 'स्टूडेंट कम्युनिटी', subPrivBtn: 'प्राइवेट चैट (म्यूचुअल फॉलो)', createCommBtn: '+ नई कम्युनिटी',
-        newsTitle: 'स्टूडेंट न्यूज़, इंटर्नशिप और जॉब्स', newsSub: 'ताज़ा न्यूज़ और जॉब अपडेट्स ऑटोमैटिक लोड होते हैं।', refreshNewsBtn: 'रिफ्रेश करें',
-        avatarLbl: 'अपना अवतार चुनें (फ़ोटो अपलोड नहीं):', saveProfBtn: 'प्रोफाइल सेव करें', copyIdBtn: 'ID कॉपी करें', resetPinBtn: 'PIN रीसेट', logoutBtn: 'लॉगआउट',
-        detRentLbl: 'मासिक किराया', detDepLbl: 'डिपॉज़िट', detBedLbl: 'उपलब्ध बेड', detAreaLbl: 'एरिया व शहर',
-        openMapsBtn: 'Google Maps में देखें ↗', callBtn: 'कॉल करें', waBtn: 'WhatsApp चैट', backRoomsBtn: '← वापस'
+        heroSub: 'PG व हॉस्टल, मेस/टिफिन, रूममेट मैच, स्टूडेंट मार्केट, PMPML बस गाइड, स्टडी नोट्स और म्यूचुअल चैट।',
+        ctaRooms: 'रूम व PG देखें', ctaTools: 'बस • नोट्स • 75% कैल्क', ctaExtras: 'मेस • रूममेट • मार्केट',
+        bHome: 'होम', bRooms: 'रूम', bTools: 'टूल्स', bChat: 'चैट', bProfile: 'प्रोफाइल',
+        mHome: 'होम डैशबोर्ड', mRooms: 'रूम व PG लिस्ट', mExtras: 'मेस • रूममेट • मार्केट', mTools: 'PMPML • नोट्स • 75% कैल्क', mChat: 'कम्युनिटी व प्राइवेट चैट', mNews: 'लाइव न्यूज़ व जॉब्स', mProfile: 'मेरी प्रोफाइल व अवतार'
       }
     };
 
@@ -772,6 +1040,18 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
         const el = document.getElementById(key === 'heroTitle' ? 'heroTitle' : (key === 'heroSub' ? 'heroSub' : 't_' + key));
         if (el) el.innerText = d[key];
       });
+    }
+
+    // ACTIVITY LOGGER FOR MASTER STUDIO
+    async function logActivity(action_type, details) {
+      try {
+        await sb.from('activity_logs').insert([{
+          member_code: member?.member_code || 'GUEST',
+          member_name: member?.display_name || 'Guest User',
+          action_type,
+          details: String(details || '').slice(0, 140)
+        }]);
+      } catch (e) {}
     }
 
     function toggleDrawer(open) {
@@ -788,11 +1068,14 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       document.querySelectorAll('.nav-btn, .drawer-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'chat') loadFollowMembers();
       if (tab === 'extras') loadExtras();
+      if (tab === 'tools') loadToolsData();
+      if (tab === 'master') loadMasterDashboard();
     }
 
     function goBack() {
       if (!document.getElementById('roomDetailModal').classList.contains('hidden')) { closeRoomDetail(); return; }
       if (!document.getElementById('completeProfileModal').classList.contains('hidden')) { closeCompletePopup(); return; }
+      if (!document.getElementById('aiSahayakModal').classList.contains('hidden')) { toggleAiModal(false); return; }
       if (navHistory.length > 1) { navHistory.pop(); goTab(navHistory[navHistory.length - 1], false); }
       else goTab('home', false);
     }
@@ -836,15 +1119,18 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
           member = data;
           localStorage.setItem('bt_member', JSON.stringify(member));
           document.getElementById('authModal').classList.add('hidden');
+          logActivity('SIGNUP', `New ID created in ${city}`);
           openCompleteProfilePopup();
         } else if (mode === 'login') {
           const identifier = document.getElementById('loginId').value.trim();
           if (!identifier) { msg.textContent = 'Enter Member ID or Name.'; return; }
           const { data, error } = await sb.from('tribe_members').select('*').or(`member_code.ilike.${identifier},display_name.ilike.${identifier}`).eq('pin_code', pin).limit(1);
           if (error || !data || data.length === 0) { msg.textContent = 'Invalid ID/Name or PIN.'; return; }
+          if (data[0].is_banned) { msg.textContent = 'This ID has been suspended by Master Admin.'; return; }
           member = data[0];
           localStorage.setItem('bt_member', JSON.stringify(member));
           document.getElementById('authModal').classList.add('hidden');
+          logActivity('LOGIN', `Logged in (${member.member_code})`);
           if (!member.is_master && computeCompletion(member) < 100) openCompleteProfilePopup();
         } else if (mode === 'forgot') {
           const identifier = document.getElementById('forgotId').value.trim();
@@ -981,7 +1267,69 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
     function copyMyId() { if (member) { navigator.clipboard?.writeText(member.member_code); alert('Copied: ' + member.member_code); } }
     function logoutMember() { member = null; localStorage.removeItem('bt_member'); updateProfileUI(); }
 
-    // MASTER CSV IMPORTER
+    // MASTER STUDIO FUNCTIONS
+    function switchMasterTab(t) {
+      ['logs', 'users', 'manage', 'csv'].forEach(k => {
+        document.getElementById('masterPanel' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== t);
+        document.getElementById('mTab' + k.charAt(0).toUpperCase() + k.slice(1)).className = k === t ? 'btn btn-primary' : 'btn';
+      });
+    }
+
+    async function loadMasterDashboard() {
+      const [logsRes, usersRes, noticeRes] = await Promise.all([
+        sb.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(50),
+        sb.from('tribe_members').select('*').order('created_at', { ascending: false }).limit(60),
+        sb.from('site_settings').select('value').eq('key', 'pinned_notice').single()
+      ]);
+
+      document.getElementById('masterLogsList').innerHTML = (logsRes.data || []).map(l => `
+        <div class="stat-box row">
+          <div><span class="pill">${l.action_type}</span> <strong>${l.member_name}</strong> (${l.member_code})<br/><span class="muted">${l.details}</span></div>
+          <span class="muted" style="font-size:11px;">${new Date(l.created_at).toLocaleString('en-IN')}</span>
+        </div>
+      `).join('') || '<div class="muted">No activity logs yet.</div>';
+
+      document.getElementById('masterUsersList').innerHTML = (usersRes.data || []).map(u => `
+        <div class="stat-box row">
+          <div>
+            <strong>${u.display_name}</strong> (${u.member_code}) ${u.is_banned ? '<span class="pill danger">BANNED</span>' : '<span class="pill ok">ACTIVE</span>'}<br/>
+            <span class="muted" style="font-size:12px;">${u.city || ''} • Profile: ${computeCompletion(u)}%</span>
+          </div>
+          ${u.is_master ? '<span class="pill">MASTER</span>' : `<button class="btn btn-sm ${u.is_banned ? 'btn-teal' : 'btn-danger'}" onclick="toggleBanUser('${u.member_code}', ${Boolean(u.is_banned)})">${u.is_banned ? 'Unban ID' : 'Ban User'}</button>`}
+        </div>
+      `).join('');
+
+      if (noticeRes.data) document.getElementById('masterNoticeInput').value = noticeRes.data.value;
+
+      document.getElementById('masterRoomsList').innerHTML = allRooms.map(r => `
+        <div class="stat-box row">
+          <div><strong>${parseTitleAndAddress(r).name}</strong> <span class="muted">(${r.area} • ₹${r.monthly_rent_inr})</span></div>
+          ${String(r.id).startsWith('seed-') ? '<span class="muted">Default</span>' : `<button class="btn btn-sm btn-danger" onclick="deleteRoomMaster('${r.id}')">Delete</button>`}
+        </div>
+      `).join('');
+    }
+
+    async function toggleBanUser(code, currentlyBanned) {
+      await sb.from('tribe_members').update({ is_banned: !currentlyBanned }).eq('member_code', code);
+      logActivity('MASTER_BAN_TOGGLE', `${currentlyBanned ? 'Unbanned' : 'Banned'} ${code}`);
+      loadMasterDashboard();
+    }
+
+    async function savePinnedNotice() {
+      const val = document.getElementById('masterNoticeInput').value.trim();
+      if (!val) return;
+      await sb.from('site_settings').upsert({ key: 'pinned_notice', value: val });
+      document.getElementById('pinnedNoticeBanner').textContent = '📢 ' + val;
+      alert('Pinned notice updated!');
+    }
+
+    async function deleteRoomMaster(roomId) {
+      if (!confirm('Delete this listing?')) return;
+      await sb.from('room_listings').delete().eq('id', roomId);
+      loadAllData();
+      loadMasterDashboard();
+    }
+
     function readCsvFile(input) {
       const file = input.files?.[0];
       if (!file) return;
@@ -1013,22 +1361,9 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
           };
         }
         if (target === 'mess_tiffin') {
-          return {
-            name: cols[0] || 'Student Mess',
-            area: cols[1] || 'Pune',
-            food_type: cols[2] || 'Veg / Both',
-            monthly_price_inr: parseInt(cols[3] || '3200', 10) || 3200,
-            phone: cols[4] || null
-          };
+          return { name: cols[0] || 'Student Mess', area: cols[1] || 'Pune', food_type: cols[2] || 'Veg / Both', monthly_price_inr: parseInt(cols[3] || '3200', 10) || 3200, phone: cols[4] || null };
         }
-        return {
-          seller_code: member?.member_code || 'BT-MASTER-001',
-          seller_name: member?.display_name || 'Master Admin',
-          title: cols[0] || 'Student Item',
-          price_inr: parseInt(cols[1] || '0', 10) || 0,
-          area: cols[2] || 'Pune',
-          phone: cols[3] || null
-        };
+        return { seller_code: member?.member_code || 'BT-MASTER-001', seller_name: member?.display_name || 'Master Admin', title: cols[0] || 'Student Item', price_inr: parseInt(cols[1] || '0', 10) || 0, area: cols[2] || 'Pune', phone: cols[3] || null };
       });
 
       const { error } = await sb.from(target).insert(rows);
@@ -1039,7 +1374,7 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       loadExtras();
     }
 
-    // ROOMS + SAVED
+    // ROOMS + SPLIT CALCULATOR
     function updateSavedCounters() {
       document.getElementById('savedCountBtn').textContent = savedRoomIds.length;
       document.getElementById('statSaved').textContent = savedRoomIds.length;
@@ -1058,12 +1393,8 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       else savedRoomIds.push(id);
       localStorage.setItem('bt_saved_rooms', JSON.stringify(savedRoomIds));
       updateSavedCounters();
-      syncSaveBtnLabel(id);
+      document.getElementById('saveRoomBookmarkBtn').textContent = savedRoomIds.includes(id) ? '★ Saved' : '☆ Save';
       renderFilteredRooms();
-    }
-
-    function syncSaveBtnLabel(id) {
-      document.getElementById('saveRoomBookmarkBtn').textContent = savedRoomIds.includes(String(id)) ? '★ Saved' : '☆ Save';
     }
 
     function parseTitleAndAddress(room) {
@@ -1110,7 +1441,8 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       const r = allRooms.find(x => String(x.id) === String(roomId));
       if (!r) return;
       selectedRoom = r;
-      syncSaveBtnLabel(r.id);
+      logActivity('VIEW_ROOM', r.title);
+      document.getElementById('saveRoomBookmarkBtn').textContent = savedRoomIds.includes(String(r.id)) ? '★ Saved' : '☆ Save';
       const parsed = parseTitleAndAddress(r);
       document.getElementById('detTypeBadge').textContent = r.property_type;
       document.getElementById('detTitle').textContent = parsed.name;
@@ -1124,7 +1456,16 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       document.getElementById('detPhoneText').textContent = `+91 ${phone}`;
       document.getElementById('detCallBtn').href = `tel:+91${phone}`;
       document.getElementById('detWaBtn').href = `https://wa.me/91${phone}?text=${encodeURIComponent('Hi, I found ' + parsed.name + ' on BOYSTRIBE.')}`;
+      updateRentSplit();
       document.getElementById('roomDetailModal').classList.remove('hidden');
+    }
+
+    function updateRentSplit() {
+      if (!selectedRoom) return;
+      const count = parseInt(document.getElementById('splitCount').value || '2', 10);
+      const perRent = Math.ceil(selectedRoom.monthly_rent_inr / count);
+      const perDep = Math.ceil((selectedRoom.deposit_inr || selectedRoom.monthly_rent_inr) / count);
+      document.getElementById('splitResultText').textContent = `Per Person (${count} sharing): ₹${perRent}/month rent + ₹${perDep} deposit`;
     }
 
     function closeRoomDetail() { document.getElementById('roomDetailModal').classList.add('hidden'); }
@@ -1140,11 +1481,140 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       const owner_phone = document.getElementById('rPhone').value.trim();
       if (!title || !area || !monthly_rent_inr) { alert('Fill title, area, and rent.'); return; }
       await sb.from('room_listings').insert([{ title, area, full_address, monthly_rent_inr, deposit_inr, available_beds, owner_phone, show_phone: true }]);
+      logActivity('CREATE_ROOM', `${title} (${area})`);
       document.getElementById('addRoomBox').classList.add('hidden');
       loadAllData();
     }
 
-    // EXTRAS
+    // STUDENT TOOLS: ATTENDANCE • EXPENSE • BUS • VAULT • LOST/FOUND
+    function calcAttendance() {
+      const total = parseInt(document.getElementById('attTotal').value || '0', 10);
+      const present = parseInt(document.getElementById('attPresent').value || '0', 10);
+      const out = document.getElementById('attResultText');
+      if (!total || present < 0 || present > total) { out.textContent = 'Enter valid lecture numbers.'; return; }
+      const pct = ((present / total) * 100).toFixed(1);
+      if (present / total >= 0.75) {
+        const canBunk = Math.floor((present - 0.75 * total) / 0.75);
+        out.style.color = 'var(--teal)';
+        out.textContent = `Current: ${pct}% (Safe!) — You can bunk up to ${canBunk} lecture(s).`;
+      } else {
+        const need = Math.ceil((0.75 * total - present) / 0.25);
+        out.style.color = 'var(--accent)';
+        out.textContent = `Current: ${pct}% (Low!) — Attend next ${need} lecture(s) straight to hit 75%.`;
+      }
+    }
+
+    function renderExpenses() {
+      const sum = expenses.reduce((a, b) => a + b.amt, 0);
+      document.getElementById('expTotalText').textContent = `Total Spent: ₹${sum}`;
+      document.getElementById('expList').innerHTML = expenses.slice(0, 8).map(e => `• ${e.label}: ₹${e.amt}`).join('<br/>') || 'No entries yet.';
+    }
+
+    function addExpense() {
+      const label = document.getElementById('expLabel').value.trim();
+      const amt = parseInt(document.getElementById('expAmt').value || '0', 10);
+      if (!label || !amt) return;
+      expenses.unshift({ label, amt });
+      localStorage.setItem('bt_expenses', JSON.stringify(expenses));
+      document.getElementById('expLabel').value = '';
+      document.getElementById('expAmt').value = '';
+      renderExpenses();
+    }
+
+    function renderBusRoutes() {
+      const q = (document.getElementById('busSearch').value || '').toLowerCase();
+      const list = PMPML_ROUTES.filter(b => !q || b.route.toLowerCase().includes(q) || b.path.toLowerCase().includes(q) || b.note.toLowerCase().includes(q));
+      document.getElementById('busRoutesGrid').innerHTML = list.map(b => `
+        <div class="stat-box"><span class="pill ok">${b.route}</span><h4 style="margin:6px 0 2px;">${b.path}</h4><span class="muted" style="font-size:12px;">${b.note}</span></div>
+      `).join('');
+    }
+
+    async function addVaultItem() {
+      if (!member) { openAuth('signup'); return; }
+      const branch = document.getElementById('vBranch').value.trim() || 'General';
+      const title = document.getElementById('vTitle').value.trim();
+      const resource_url = document.getElementById('vUrl').value.trim();
+      if (!title || !resource_url) return;
+      await sb.from('study_vault').insert([{ branch, title, resource_url, posted_by: member.member_code }]);
+      document.getElementById('vTitle').value = '';
+      document.getElementById('vUrl').value = '';
+      loadToolsData();
+    }
+
+    async function addLostFound() {
+      if (!member) { openAuth('signup'); return; }
+      const kind = document.getElementById('lfKind').value;
+      const item_title = document.getElementById('lfItem').value.trim();
+      const area = document.getElementById('lfArea').value.trim();
+      if (!item_title || !area) return;
+      await sb.from('lost_found').insert([{ kind, item_title, area, posted_by: member.display_name }]);
+      document.getElementById('lfItem').value = '';
+      loadToolsData();
+    }
+
+    async function loadToolsData() {
+      renderExpenses();
+      renderBusRoutes();
+      const [vRes, lfRes] = await Promise.all([
+        sb.from('study_vault').select('*').order('created_at', { ascending: false }).limit(20),
+        sb.from('lost_found').select('*').order('created_at', { ascending: false }).limit(20)
+      ]);
+      document.getElementById('vaultList').innerHTML = (vRes.data || []).map(v => `
+        <div class="stat-box"><span class="pill ok">${v.branch}</span><h4 style="margin:6px 0 4px;">${v.title}</h4><a href="${v.resource_url}" target="_blank" rel="noopener" class="btn btn-sm" style="display:inline-block;text-decoration:none;">Open Notes ↗</a></div>
+      `).join('') || '<div class="muted">No study notes added yet.</div>';
+
+      document.getElementById('lostFoundList').innerHTML = (lfRes.data || []).map(x => `
+        <div class="stat-box"><span class="pill ${x.kind === 'LOST' ? 'danger' : 'ok'}">${x.kind}</span><h4 style="margin:6px 0 2px;">${x.item_title}</h4><span class="muted">${x.area} • ${x.posted_by}</span></div>
+      `).join('') || '<div class="muted">No lost &amp; found posts yet.</div>';
+    }
+
+    // AI STUDENT SAHAYAK
+    function toggleAiModal(open) {
+      document.getElementById('aiSahayakModal').classList.toggle('hidden', !open);
+      document.getElementById('geminiKeyInput').value = localStorage.getItem('bt_gemini_key') || '';
+    }
+
+    async function runAiSahayak() {
+      const q = document.getElementById('aiPromptInput').value.trim();
+      const box = document.getElementById('aiReplyBox');
+      if (!q) return;
+      box.innerHTML = 'Thinking...';
+      const lower = q.toLowerCase();
+
+      // Smart local database search first
+      if (lower.includes('pg') || lower.includes('room') || lower.includes('hostel') || lower.includes('katraj') || lower.includes('kothrud')) {
+        const matches = allRooms.filter(r =>
+          lower.includes(r.area.toLowerCase()) || lower.includes('pg') || lower.includes('room')
+        ).slice(0, 4);
+        box.innerHTML = `<strong>Matching Rooms on BOYSTRIBE:</strong><br/>` + matches.map(m =>
+          `• <strong>${parseTitleAndAddress(m).name}</strong> (${m.area}) — ₹${m.monthly_rent_inr}/mo`
+        ).join('<br/>');
+        return;
+      }
+
+      if (lower.includes('deposit') || lower.includes('scam') || lower.includes('check')) {
+        box.innerHTML = `<strong>5 Deposit Checkpoints:</strong><br/>1. Written rent receipt<br/>2. Confirm electricity/water rules<br/>3. Lock-in &amp; refund terms<br/>4. Check Wi-Fi &amp; water in person<br/>5. Never pay advance without visiting.`;
+        return;
+      }
+
+      const apiKey = localStorage.getItem('bt_gemini_key');
+      if (apiKey) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'You are BOYSTRIBE Student Helper for Pune students. Answer briefly and helpfully: ' + q }] }] })
+          });
+          const data = await res.json();
+          const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (ans) { box.innerText = ans; return; }
+        } catch (e) {}
+      }
+
+      box.innerHTML = `I searched BOYSTRIBE for "<strong>${q}</strong>". Check the <strong>Rooms</strong> tab for verified PGs, <strong>Tools</strong> tab for PMPML buses &amp; 75% attendance calculator, or paste a free Gemini API key above for full AI chat!`;
+    }
+
+    // EXTRAS: MESS • ROOMMATE • MARKET
     function switchExtraTab(t) {
       document.getElementById('extraPanelMess').classList.toggle('hidden', t !== 'mess');
       document.getElementById('extraPanelRoommate').classList.toggle('hidden', t !== 'roommate');
@@ -1250,7 +1720,9 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
       const raw = document.getElementById('chatText').value.trim();
       if (!raw) return;
       const clean = raw.replace(/\b(bc|mc|bsdk|chutiya|gandu|madarchod|behenchod|fuck|shit|bitch)\b/gi, '***');
-      await sb.from('chat_messages').insert([{ room_slug: document.getElementById('chatChannel').value || 'pune-general', sender_code: member.member_code, sender_name: member.display_name, body: clean }]);
+      const slug = document.getElementById('chatChannel').value || 'pune-general';
+      await sb.from('chat_messages').insert([{ room_slug: slug, sender_code: member.member_code, sender_name: member.display_name, body: clean }]);
+      logActivity('SEND_CHAT', `#${slug}: ${clean}`);
       document.getElementById('chatText').value = '';
       loadChatMessages();
     }
@@ -1333,9 +1805,13 @@ Shree Sainath Boys PG, Sadashiv Peth, Aanand Shilp Pune, 5500, 5500, 2, 82610990
 
     async function loadAllData() {
       updateSavedCounters();
-      const { data, error } = await sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(80);
-      document.getElementById('dbStatus').textContent = error ? 'Fallback Live' : 'Liquid DB Live';
-      allRooms = (data && data.length) ? data : FALLBACK_ROOMS;
+      const [roomsRes, noticeRes] = await Promise.all([
+        sb.from('room_listings').select('*').order('created_at', { ascending: false }).limit(80),
+        sb.from('site_settings').select('value').eq('key', 'pinned_notice').single()
+      ]);
+      document.getElementById('dbStatus').textContent = roomsRes.error ? 'Fallback Live' : 'Liquid DB Live';
+      allRooms = (roomsRes.data && roomsRes.data.length) ? roomsRes.data : FALLBACK_ROOMS;
+      if (noticeRes.data?.value) document.getElementById('pinnedNoticeBanner').textContent = '📢 ' + noticeRes.data.value;
       document.getElementById('statRooms').textContent = allRooms.length;
       renderFilteredRooms();
       loadCommunities();
