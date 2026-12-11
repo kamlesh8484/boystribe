@@ -34,7 +34,56 @@ const [toast,setToast] = useState('');
 
   useEffect(()=>{ document.documentElement.dataset.theme=theme; localStorage.setItem('bt_theme',theme); },[theme]);
   useEffect(()=>{ const found=modules.find(m=>m.id===location.pathname.replace('/',''))?.id; if(found) setActive(found); else if(location.pathname==='/' || location.pathname==='/boystribe/') setActive('home'); },[location.pathname]);
-  useEffect(()=>{ if(!supabase) return; supabase.auth.getSession().then(({data})=>{ const u=data.session?.user; if(u) setUser({name:u.user_metadata?.full_name || u.email?.split('@')[0] || 'Student',email:u.email || ''}); }); const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,session)=>{const u=session?.user;setUser(u?{name:u.user_metadata?.full_name || u.email?.split('@')[0] || 'Student',email:u.email || ''}:null);}); return ()=>subscription.unsubscribe(); },[]);
+  
+useEffect(() => {
+  if (!supabase) {
+    setIsAdmin(false);
+    return;
+  }
+
+  let active = true;
+
+  const syncSession = async (session: any) => {
+    const u = session?.user;
+
+    if (!u) {
+      setUser(null);
+      setIsAdmin(false);
+      return;
+    }
+
+    setUser({
+      name: u.user_metadata?.full_name || u.email?.split('@')[0] || 'Student',
+      email: u.email || ''
+    });
+
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', u.id)
+      .maybeSingle();
+
+    if (active) {
+      setIsAdmin(!error && profile?.role === 'admin');
+    }
+  };
+
+  supabase.auth.getSession().then(({ data }) => {
+    void syncSession(data.session);
+  });
+
+  const { data: { subscription } } =
+    supabase.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => {
+        void syncSession(session);
+      }, 0);
+    });
+
+  return () => {
+    active = false;
+    subscription.unsubscribe();
+  };
+}, []);
   useEffect(()=>{ if(!toast) return; const t=window.setTimeout(()=>setToast(''),2800); return ()=>window.clearTimeout(t); },[toast]);
   useEffect(()=>{localStorage.setItem('bt_saved',JSON.stringify(saved));},[saved]);
 
