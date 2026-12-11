@@ -132,6 +132,86 @@ function PageContent({active,saved,setSaved,notify,onGo,user,onAuth,theme,setThe
   }
 }
 
+function StudentDirectory({
+  user,
+  onAuth
+}: {
+  user: { name: string; email: string } | null;
+  onAuth: () => void;
+}) {
+  const [students, setStudents] = useState<StudentDirectoryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    getStudentDirectory()
+      .then(data => {
+        if (!cancelled) setStudents(data);
+      })
+      .catch(err => {
+        if (!cancelled) {
+          setError(err.message || 'Unable to load students.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  if (!user) {
+    return (
+      <section className="panel">
+        <h2>Student Directory</h2>
+        <p>Please sign in to discover students.</p>
+        <button className="button button-primary" onClick={onAuth}>
+          Sign in
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <section className="panel">
+      <div className="section-kicker">BOYSTRIBE COMMUNITY</div>
+      <h2>Student Directory</h2>
+      <p>Discover students across the community.</p>
+
+      {loading && <p>Loading students...</p>}
+
+      {error && <p role="alert">{error}</p>}
+
+      {!loading && !error && students.length === 0 && (
+        <p>No students found.</p>
+      )}
+
+      {!loading && !error && students.map((student, index) => (
+        <div
+          key={student.member_code || index}
+          style={{
+            padding: '16px 0',
+            borderBottom: '1px solid var(--border)'
+          }}
+        >
+          <h3>{student.display_name}</h3>
+          <p>Member ID: {student.member_code}</p>
+          <p>City: {student.city}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function Dashboard({onGo,notify}:{onGo:(id:PageId)=>void;notify:(s:string)=>void}) {
   return <>
     <section className="hero-panel"><div className="hero-content"><div className="hero-chip"><Sparkles size={13}/> THE STUDENT SUPER PLATFORM</div><h2>Your next chapter<br/><em>starts here.</em></h2><p>Find a place to stay, meet your people, discover opportunities and take control of your student life — all in one place.</p><div className="hero-actions"><button className="button button-hero" onClick={()=>onGo('rooms')}>Explore accommodation <ArrowRight size={16}/></button><button className="hero-link" onClick={()=>onGo('community')}>Discover the community</button></div><div className="hero-proof"><span><ShieldCheck size={15}/> Student-first platform</span><span><Zap size={15}/> Simple everyday tools</span></div></div><div className="hero-art"><div className="orb orb-one"/><div className="orb orb-two"/><div className="floating-card fc-one"><span className="fc-icon orange"><House size={16}/></span><div><b>Find your stay</b><small>PGs, hostels & rooms</small></div><ArrowDownRight size={16}/></div><div className="floating-card fc-two"><span className="fc-icon teal"><Users size={16}/></span><div><b>Meet your tribe</b><small>People who get you</small></div><span className="online-pips"><i/><i/><i/></span></div><div className="hero-monogram">BT<span>.</span></div><div className="hero-caption">BETTER TOGETHER.</div></div><div className="hero-grid-lines"/></section>
