@@ -28,6 +28,7 @@ export const modules = [
   { id:'lost', label:'Lost & Found', group:'Connect', icon:'Search', desc:'Report or find missing items' },
   { id:'jobs', label:'Jobs & Internships', group:'Career', icon:'BriefcaseBusiness', desc:'Discover student opportunities' },
   { id:'ai', label:'AI Sahayak', group:'Assistant', icon:'Sparkles', desc:'Student-life helper' },
+  { id:'student-directory', label:'Student Directory', group:'Connect', icon:'Users', desc:'Discover students across the community' },
   { id:'profile', label:'My Profile', group:'Account', icon:'CircleUserRound', desc:'Manage your member profile' },
   { id:'settings', label:'Preferences', group:'Account', icon:'Settings2', desc:'Themes, language and privacy' },
 ];
