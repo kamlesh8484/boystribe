@@ -127,7 +127,7 @@ function PageContent({active,saved,setSaved,notify,onGo,user,onAuth,theme,setThe
     case 'settings': return <Settings theme={theme} setTheme={setTheme} notify={notify}/>;
     case 'profile': return <Profile user={user} onAuth={onAuth}/>;
     case 'ai': return <AiSahayak notify={notify}/>;
-    case 'student-directory': return <StudentDirectory />;
+    case 'student-directory': return <StudentDirectory user={user} onAuth={onAuth} />;
     default: return <ModuleLanding id={active} notify={notify} onGo={onGo}/>;
   }
 }
