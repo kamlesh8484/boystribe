@@ -56,7 +56,10 @@ useEffect(() => {
       name: u.user_metadata?.full_name || u.email?.split('@')[0] || 'Student',
       email: u.email || ''
     });
-
+if (!supabase) {
+  setIsAdmin(false);
+  return;
+}
     const { data: profile, error } = await supabase
       .from('profiles')
       .select('role')
