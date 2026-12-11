@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { demoListings, modules, type Listing } from './data/demo';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
+import { getStudentDirectory, type StudentDirectoryItem } from './lib/studentDirectory';
 
 type Theme = 'midnight' | 'royal' | 'graphite' | 'light';
 type PageId = typeof modules[number]['id'];
